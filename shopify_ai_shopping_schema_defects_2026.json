@@ -1,0 +1,2569 @@
+{
+  "name": "shopify_ai_shopping_schema_defects_2026",
+  "title": "Shopify AI-Shopping Schema & Merchant Center Defect Taxonomy 2026",
+  "version": "1.0.0",
+  "generated_at": "2026-12-12T03:31:28Z",
+  "publisher": "Play Rockets LLC",
+  "license": "CC-BY-4.0",
+  "homepage": "https://agentcartfix.com/directory",
+  "description": "Structured taxonomy of 42 ecommerce structured-data, Google Merchant Center and AI-crawler defect patterns that stop products from being quoted by Google Shopping, Google AI Mode, ChatGPT shopping and Perplexity shopping. Each entry has symptom, cause, detection steps, fix steps, before/after JSON-LD, a machine-checkable test predicate and a canonical playbook URL.",
+  "source": {
+    "playbooks": "AgentCartFix playbooks.py (the same records that render agentcartfix.com/directory)",
+    "predicates": "AgentCartFix passive_scanner.py, score version vf-score-1.1"
+  },
+  "conventions": {
+    "IN_STOCK": [
+      "InStock",
+      "OnlineOnly",
+      "LimitedAvailability",
+      "PreOrder",
+      "BackOrder",
+      "PreSale"
+    ],
+    "price_tolerance": 0.005,
+    "variant_pairing": "catalog variant <-> JSON-LD Offer by ?variant=<id> in offer url/@id, then by a SKU that is unique on both sides; never guessed",
+    "ld": "flattened Product JSON-LD summary of the product page (Product node plus hasVariant children and their offers; AggregateOffer.offers expanded)",
+    "catalog": "Shopify /products.json product with its variants",
+    "exposure_weight": "fixed share of SKU list price counted as exposed by the scanner (prioritisation proxy, not a revenue forecast)"
+  },
+  "categories": {
+    "offer-truth": "Offer & Inventory Truth",
+    "identifiers": "Identifiers & Product Content",
+    "markup-integrity": "Structured Data Integrity",
+    "policies": "Shipping, Returns & Seller",
+    "crawler-access": "AI Crawler Access",
+    "agent-discovery": "Feeds & Agent Discovery"
+  },
+  "counts": {
+    "defects": 42,
+    "by_category": {
+      "offer-truth": 10,
+      "identifiers": 7,
+      "markup-integrity": 9,
+      "policies": 4,
+      "crawler-access": 6,
+      "agent-discovery": 6
+    },
+    "by_severity": {
+      "critical": 6,
+      "high": 14,
+      "medium": 16,
+      "low": 6
+    },
+    "automated_predicates": 32,
+    "manual_predicates": 10
+  },
+  "detector_codes": {
+    "no_product_jsonld": {
+      "scope": "sku",
+      "severity": "critical",
+      "exposure_weight": 1.0,
+      "why": "No schema.org Product JSON-LD on the product page; agents cannot read a machine-verifiable offer.",
+      "predicate": "no application/ld+json block on the product page yields a node whose @type includes Product (searching @graph, arrays and nesting) AND no block failed to parse"
+    },
+    "invalid_jsonld": {
+      "scope": "sku",
+      "severity": "critical",
+      "exposure_weight": 1.0,
+      "why": "A JSON-LD block on the page is not valid JSON and is discarded by parsers.",
+      "predicate": "count(application/ld+json blocks where JSON.parse throws) > 0"
+    },
+    "missing_offer_price": {
+      "scope": "sku",
+      "severity": "critical",
+      "exposure_weight": 0.9,
+      "why": "Offer has no machine-readable price; the SKU cannot be quoted or compared.",
+      "predicate": "ld.present AND first offer has no numeric price (offer.price ?? offer.lowPrice ?? offer.priceSpecification.price)"
+    },
+    "missing_price_currency": {
+      "scope": "sku",
+      "severity": "critical",
+      "exposure_weight": 0.9,
+      "why": "Offer has no priceCurrency; price is ambiguous and the offer is rejected by merchant feeds.",
+      "predicate": "ld.present AND NOT /^[A-Z]{3}$/.test(offer.priceCurrency ?? offer.priceSpecification.priceCurrency)"
+    },
+    "price_mismatch": {
+      "scope": "sku",
+      "severity": "critical",
+      "exposure_weight": 0.8,
+      "why": "JSON-LD price differs from the catalog price; mismatched prices cause feed disapproval.",
+      "predicate": "ld.present AND price present AND (exists variant paired to its own Offer (by ?variant= id, then SKU unique on both sides) with abs(catalog.variant.price - offer.price) > 0.005 OR (catalog.variant_prices non-empty AND no JSON-LD offer price is within 0.005 of any catalog variant price))"
+    },
+    "missing_availability": {
+      "scope": "sku",
+      "severity": "high",
+      "exposure_weight": 0.7,
+      "why": "Offer has no availability; agents will not recommend an item they cannot confirm is in stock.",
+      "predicate": "ld.present AND first offer availability does not normalize to a schema.org ItemAvailability value"
+    },
+    "availability_mismatch": {
+      "scope": "sku",
+      "severity": "high",
+      "exposure_weight": 0.6,
+      "why": "JSON-LD availability contradicts the catalog stock state.",
+      "predicate": "ld.present AND availability present AND (exists paired variant with catalog.available != (offer.availability in IN_STOCK) OR (catalog.available != null AND any(offer in IN_STOCK) != any(catalog variant available)))"
+    },
+    "invalid_gtin": {
+      "scope": "sku",
+      "severity": "high",
+      "exposure_weight": 0.5,
+      "why": "GTIN fails its check digit; product matching against shopping graphs fails.",
+      "predicate": "ld.gtin non-empty (gtin | gtin13 | gtin12 | gtin14 | gtin8 on Product, hasVariant or first offer) AND GS1 mod-10 check digit fails"
+    },
+    "missing_product_identifier": {
+      "scope": "sku",
+      "severity": "high",
+      "exposure_weight": 0.5,
+      "why": "No GTIN and no MPN; the SKU cannot be matched to a known product and is down-ranked.",
+      "predicate": "ld.present AND ld.gtin empty AND ld.mpn empty"
+    },
+    "missing_brand": {
+      "scope": "sku",
+      "severity": "medium",
+      "exposure_weight": 0.4,
+      "why": "No brand; Google Merchant Center requires brand for most new products.",
+      "predicate": "ld.present AND brand empty on Product and hasVariant nodes"
+    },
+    "missing_image": {
+      "scope": "sku",
+      "severity": "medium",
+      "exposure_weight": 0.3,
+      "why": "No product image in structured data; listing is ineligible for rich product results.",
+      "predicate": "ld.present AND image empty on Product and hasVariant nodes"
+    },
+    "missing_description": {
+      "scope": "sku",
+      "severity": "medium",
+      "exposure_weight": 0.3,
+      "why": "No description in structured data; agents lack text to match shopper intent.",
+      "predicate": "ld.present AND description empty on Product and hasVariant nodes"
+    },
+    "missing_shipping_details": {
+      "scope": "sku",
+      "severity": "medium",
+      "exposure_weight": 0.25,
+      "why": "No OfferShippingDetails; agents cannot state delivery cost or time.",
+      "predicate": "ld.present AND no offer has a shippingDetails object (OfferShippingDetails)"
+    },
+    "missing_return_policy": {
+      "scope": "sku",
+      "severity": "medium",
+      "exposure_weight": 0.25,
+      "why": "No MerchantReturnPolicy markup; agents cannot state return terms.",
+      "predicate": "ld.present AND neither any offer nor the Product has a hasMerchantReturnPolicy object"
+    },
+    "missing_sku": {
+      "scope": "sku",
+      "severity": "low",
+      "exposure_weight": 0.2,
+      "why": "No SKU; variant-level offers cannot be addressed reliably.",
+      "predicate": "ld.present AND sku empty on Product, hasVariant nodes and first offer"
+    },
+    "robots_unreachable": {
+      "scope": "site",
+      "severity": null,
+      "exposure_weight": null,
+      "why": "robots.txt could not be fetched; crawler access could not be confirmed.",
+      "predicate": "GET /robots.txt status NOT IN (200, 404)"
+    },
+    "ai_crawler_blocked": {
+      "scope": "site",
+      "severity": null,
+      "exposure_weight": null,
+      "why": "robots.txt blocks this AI shopping crawler from product pages.",
+      "predicate": "robots.txt (status 200) disallows any sampled product path for a user-agent in [GPTBot, OAI-SearchBot, ClaudeBot, Claude-SearchBot, PerplexityBot]"
+    },
+    "catalog_feed_unavailable": {
+      "scope": "site",
+      "severity": null,
+      "exposure_weight": null,
+      "why": "/products.json is not publicly readable; no machine-readable catalog sample.",
+      "predicate": "GET /products.json?limit=N&page=1 is not 200 or returns an empty products array"
+    },
+    "missing_llms_txt": {
+      "scope": "site",
+      "severity": null,
+      "exposure_weight": null,
+      "why": "No /llms.txt catalog summary for LLM agents.",
+      "predicate": "GET /llms.txt is not 200 or the body is blank"
+    },
+    "missing_agent_commerce_manifest": {
+      "scope": "site",
+      "severity": null,
+      "exposure_weight": null,
+      "why": "No /.well-known/agent-commerce.json agent commerce manifest.",
+      "predicate": "GET /.well-known/agent-commerce.json is not 200, is blank, or is not valid JSON"
+    }
+  },
+  "defects": [
+    {
+      "id": "ACF-001",
+      "slug": "shopify-jsonld-offer-price-drift",
+      "title": "Fix mismatched value (page crawl) [price] by Shopify variant",
+      "category": "offer-truth",
+      "category_label": "Offer & Inventory Truth",
+      "severity": "critical",
+      "surfaces": [
+        "Google Merchant Center",
+        "ChatGPT shopping",
+        "Perplexity shopping"
+      ],
+      "summary": "The Offer price in your Shopify product JSON-LD differs from the live variant price, so crawlers and shopping agents see two prices for one item and may distrust or drop the offer.",
+      "symptom": "Merchant Center flags a price mismatch found when crawling the landing page, or an AI answer quotes a price the cart never charges. The price in the raw HTML JSON-LD does not equal the price shown after selecting the same variant.",
+      "cause": "Many themes print a single Offer from product.selected_or_first_available_variant or product.price_min, while the visible price follows the variant chosen via ?variant= or JavaScript. Discount, currency-conversion or B2B pricing apps often rewrite the visible price in the browser without touching the server-rendered JSON-LD. Snippets left behind by an old SEO app can also keep a stale price after a price change.",
+      "detect_steps": [
+        "Fetch the raw HTML with curl -s https://STORE/products/HANDLE and extract every script type=application/ld+json block; note each offers.price together with its sku.",
+        "Compare with https://STORE/products/HANDLE.js (variant prices in cents) or /products/HANDLE.json (decimal strings) for the same variant IDs.",
+        "Repeat with ?variant=VARIANT_ID for a non-default variant and confirm the JSON-LD Offer follows the selected variant.",
+        "In Merchant Center, review item issues for price mismatches reported from the landing page crawl."
+      ],
+      "fix_steps": [
+        "Emit one Offer per variant (or a ProductGroup with hasVariant), taking price from variant.price rather than product.price_min or a hard-coded value.",
+        "Render the number as a plain decimal, for example {{ variant.price | divided_by: 100.0 }}, so it is in the presentment currency without symbols.",
+        "If an app changes prices in the browser, move the price to a server-side source (Shopify discounts or Markets price lists) or have the app update the structured data too.",
+        "Remove stale app or legacy snippets so exactly one Product block states the price."
+      ],
+      "example_before": "{\n  \"@type\": \"Product\",\n  \"name\": \"Trail Jacket\",\n  \"offers\": {\n    \"@type\": \"Offer\",\n    \"price\": \"149.00\",\n    \"priceCurrency\": \"USD\"\n  }\n}",
+      "example_after": "{\n  \"@type\": \"Product\",\n  \"name\": \"Trail Jacket\",\n  \"offers\": [\n    {\"@type\": \"Offer\", \"sku\": \"TJ-S\", \"price\": \"129.00\",\n     \"priceCurrency\": \"USD\", \"url\": \"https://store.example/products/trail-jacket?variant=111\"},\n    {\"@type\": \"Offer\", \"sku\": \"TJ-L\", \"price\": \"149.00\",\n     \"priceCurrency\": \"USD\", \"url\": \"https://store.example/products/trail-jacket?variant=222\"}\n  ]\n}",
+      "faq": [
+        {
+          "q": "Is a one-cent difference really a problem?",
+          "a": "Treat any difference as a defect. Consumers compare values mechanically, and you should not rely on any unpublished tolerance."
+        },
+        {
+          "q": "Should the JSON-LD price include tax?",
+          "a": "It should match the price shown on the page and in your feed. Merchant Center rules differ by country: US prices exclude sales tax, while many other countries expect VAT-inclusive prices."
+        },
+        {
+          "q": "Does every Shopify theme have this issue?",
+          "a": "No. It depends on the theme version and installed apps, so check the rendered HTML instead of assuming. Apps that change prices in the browser are a frequent source of drift."
+        }
+      ],
+      "related_slugs": [
+        "sold-out-variants-marked-instock",
+        "opengraph-price-conflicts-schema",
+        "merchant-center-feed-vs-onpage-mismatch"
+      ],
+      "test_predicate": {
+        "type": "automated",
+        "detector_code": "price_mismatch",
+        "scope": "sku",
+        "expression": "ld.present AND price present AND (exists variant paired to its own Offer (by ?variant= id, then SKU unique on both sides) with abs(catalog.variant.price - offer.price) > 0.005 OR (catalog.variant_prices non-empty AND no JSON-LD offer price is within 0.005 of any catalog variant price))",
+        "engine": "AgentCartFix passive scanner vf-score-1.1"
+      },
+      "playbook_url": "https://agentcartfix.com/directory/shopify-jsonld-offer-price-drift"
+    },
+    {
+      "id": "ACF-002",
+      "slug": "sold-out-variants-marked-instock",
+      "title": "Shopify sold-out variants shown in stock on Google",
+      "category": "offer-truth",
+      "category_label": "Offer & Inventory Truth",
+      "severity": "critical",
+      "surfaces": [
+        "Google Merchant Center",
+        "ChatGPT shopping",
+        "Perplexity shopping"
+      ],
+      "summary": "Sold-out variants still declare https://schema.org/InStock in JSON-LD, so agents recommend sizes or colors that cannot be bought and Merchant Center can flag availability mismatches.",
+      "symptom": "The add-to-cart button says Sold out for a size, but the structured data still says InStock. Shoppers arriving from an AI answer or a Shopping listing land on an unavailable variant.",
+      "cause": "Themes often hard-code InStock or derive it from product.available, which is true when any single variant is available, and then apply it to every Offer. A second pattern is variants set to continue selling when out of stock: variant.available is true even at zero inventory, so the markup claims InStock for what is really a backorder.",
+      "detect_steps": [
+        "Read https://STORE/products/HANDLE.js and list variants where available is false.",
+        "For each of those variant IDs, check the matching Offer (by sku or url) in the raw HTML JSON-LD and confirm availability is not InStock.",
+        "In Shopify admin, filter inventory for variants with quantity 0 and 'Continue selling when out of stock' enabled; these need BackOrder or PreOrder, not InStock."
+      ],
+      "fix_steps": [
+        "Compute availability per variant: {% if variant.available %}https://schema.org/InStock{% else %}https://schema.org/OutOfStock{% endif %}.",
+        "For oversell-enabled variants with variant.inventory_quantity <= 0, output https://schema.org/BackOrder (or PreOrder for unreleased stock) instead of InStock.",
+        "Never derive per-Offer availability from product.available.",
+        "Re-check after inventory syncs from an ERP or 3PL app, since those can flip availability between crawls."
+      ],
+      "example_before": "\"offers\": [\n  {\"@type\": \"Offer\", \"sku\": \"TEE-S\", \"price\": \"25.00\",\n   \"availability\": \"https://schema.org/InStock\"},\n  {\"@type\": \"Offer\", \"sku\": \"TEE-XL\", \"price\": \"25.00\",\n   \"availability\": \"https://schema.org/InStock\"}\n]",
+      "example_after": "\"offers\": [\n  {\"@type\": \"Offer\", \"sku\": \"TEE-S\", \"price\": \"25.00\",\n   \"availability\": \"https://schema.org/InStock\"},\n  {\"@type\": \"Offer\", \"sku\": \"TEE-XL\", \"price\": \"25.00\",\n   \"availability\": \"https://schema.org/OutOfStock\"}\n]",
+      "faq": [
+        {
+          "q": "Should I remove sold-out variants from the markup entirely?",
+          "a": "Keeping them with OutOfStock is accurate and keeps the variant set consistent. Removing them is also acceptable if the page does not offer them, but do not mark them InStock."
+        },
+        {
+          "q": "What does product.available mean in Liquid?",
+          "a": "It is true if at least one variant is available. It is a product-level flag and is wrong as a per-Offer value."
+        },
+        {
+          "q": "How fast do agents pick up an availability change?",
+          "a": "That depends on each crawler and feed schedule and is not guaranteed. Keeping the page markup correct at all times is the only part you control."
+        }
+      ],
+      "related_slugs": [
+        "preorder-backorder-availability-values",
+        "offer-availability-missing-or-invalid",
+        "shopify-jsonld-offer-price-drift"
+      ],
+      "test_predicate": {
+        "type": "automated",
+        "detector_code": "availability_mismatch",
+        "scope": "sku",
+        "expression": "ld.present AND availability present AND (exists paired variant with catalog.available != (offer.availability in IN_STOCK) OR (catalog.available != null AND any(offer in IN_STOCK) != any(catalog variant available)))",
+        "engine": "AgentCartFix passive scanner vf-score-1.1"
+      },
+      "playbook_url": "https://agentcartfix.com/directory/sold-out-variants-marked-instock"
+    },
+    {
+      "id": "ACF-003",
+      "slug": "offer-availability-missing-or-invalid",
+      "title": "Offer Availability Missing or Not a Schema.org Value",
+      "category": "offer-truth",
+      "category_label": "Offer & Inventory Truth",
+      "severity": "high",
+      "surfaces": [
+        "Google Merchant Center",
+        "Google Search",
+        "ChatGPT shopping"
+      ],
+      "summary": "Offers that omit availability, or use free text such as 'in stock' or true, leave agents unable to tell whether a product can be bought. Use a schema.org ItemAvailability value per Offer.",
+      "symptom": "Rich result tests show Offer warnings about availability, and agent answers hedge on whether the item is in stock even though the product page clearly shows an add-to-cart button.",
+      "cause": "Hand-written theme snippets frequently drop availability or print Liquid booleans (true/false) or translated labels. Schema.org defines availability as an ItemAvailability enumeration such as InStock, OutOfStock, PreOrder or BackOrder, and Google documents the full https://schema.org/ URL form.",
+      "detect_steps": [
+        "Extract JSON-LD from the raw HTML and list Offers where availability is absent.",
+        "Flag values that are not schema.org ItemAvailability members, for example 'in stock', 'available', true or a localized word.",
+        "Run the page through Google's Rich Results Test and the Schema Markup Validator (validator.schema.org) and read the Offer warnings."
+      ],
+      "fix_steps": [
+        "Add availability to every Offer using the full URL form, for example https://schema.org/InStock.",
+        "Map Shopify variant state to the enumeration in Liquid rather than printing variant.available directly.",
+        "Keep display text (translated 'In stock' labels) in the HTML only; structured data values stay language-independent."
+      ],
+      "example_before": "{\n  \"@type\": \"Offer\",\n  \"price\": \"39.00\",\n  \"priceCurrency\": \"EUR\",\n  \"availability\": \"Auf Lager\"\n}",
+      "example_after": "{\n  \"@type\": \"Offer\",\n  \"price\": \"39.00\",\n  \"priceCurrency\": \"EUR\",\n  \"availability\": \"https://schema.org/InStock\"\n}",
+      "faq": [
+        {
+          "q": "Is 'InStock' without the URL accepted?",
+          "a": "Some parsers resolve it, but the full https://schema.org/InStock form is what Google documents and is unambiguous for every consumer."
+        },
+        {
+          "q": "Which values exist besides InStock and OutOfStock?",
+          "a": "Schema.org ItemAvailability also includes PreOrder, BackOrder, PreSale, SoldOut, Discontinued, LimitedAvailability, InStoreOnly, OnlineOnly, MadeToOrder and Reserved."
+        },
+        {
+          "q": "Does availability need to be on the Product or the Offer?",
+          "a": "On the Offer. Availability describes a specific offer to sell, so each variant Offer carries its own value."
+        }
+      ],
+      "related_slugs": [
+        "sold-out-variants-marked-instock",
+        "preorder-backorder-availability-values",
+        "missing-offer-price-in-jsonld"
+      ],
+      "test_predicate": {
+        "type": "automated",
+        "detector_code": "missing_availability",
+        "scope": "sku",
+        "expression": "ld.present AND first offer availability does not normalize to a schema.org ItemAvailability value",
+        "engine": "AgentCartFix passive scanner vf-score-1.1"
+      },
+      "playbook_url": "https://agentcartfix.com/directory/offer-availability-missing-or-invalid"
+    },
+    {
+      "id": "ACF-004",
+      "slug": "missing-offer-price-in-jsonld",
+      "title": "Product JSON-LD With No Offer Price",
+      "category": "offer-truth",
+      "category_label": "Offer & Inventory Truth",
+      "severity": "critical",
+      "surfaces": [
+        "Google Merchant Center",
+        "Google Search",
+        "ChatGPT shopping",
+        "Perplexity shopping"
+      ],
+      "summary": "A Product block without an Offer price, or with only an AggregateOffer range, cannot support merchant listing experiences and gives shopping agents nothing concrete to quote or compare.",
+      "symptom": "Google's Rich Results Test reports the product as ineligible for merchant listings, and AI shopping answers describe the product but omit its price or show a range.",
+      "cause": "Some themes output Product with name, image and description but no offers, often because the Offer block was wrapped in a condition that fails (for example only when a compare-at price exists). Others output AggregateOffer with lowPrice/highPrice; Google documents AggregateOffer for product snippets, but merchant listings need an Offer with a price.",
+      "detect_steps": [
+        "Extract the Product JSON-LD and confirm offers exists and is an Offer (or list of Offers), not only AggregateOffer.",
+        "Confirm each Offer has a numeric price and a priceCurrency.",
+        "Run the URL in the Rich Results Test and check whether Merchant listings is detected or reported invalid."
+      ],
+      "fix_steps": [
+        "Output an Offer per purchasable variant with price and priceCurrency.",
+        "Remove Liquid conditions that skip the offers block for certain products.",
+        "Keep AggregateOffer only as an addition for snippet ranges, never as the only offer on a product page that sells directly."
+      ],
+      "example_before": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Product\",\n  \"name\": \"Ceramic Pour-Over\",\n  \"offers\": {\n    \"@type\": \"AggregateOffer\",\n    \"lowPrice\": \"34.00\",\n    \"highPrice\": \"48.00\"\n  }\n}",
+      "example_after": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Product\",\n  \"name\": \"Ceramic Pour-Over\",\n  \"offers\": [\n    {\"@type\": \"Offer\", \"sku\": \"PO-01\", \"price\": \"34.00\", \"priceCurrency\": \"USD\",\n     \"availability\": \"https://schema.org/InStock\"},\n    {\"@type\": \"Offer\", \"sku\": \"PO-02\", \"price\": \"48.00\", \"priceCurrency\": \"USD\",\n     \"availability\": \"https://schema.org/InStock\"}\n  ]\n}",
+      "faq": [
+        {
+          "q": "What about quote-only or price-on-request products?",
+          "a": "Do not invent a price or use 0. Those products are not good candidates for merchant listing markup; describe them without an Offer price."
+        },
+        {
+          "q": "Can I keep AggregateOffer?",
+          "a": "Yes, as an addition when useful for snippets, but direct-sale product pages should also expose concrete Offers."
+        },
+        {
+          "q": "Is a missing price the same as an invalid price?",
+          "a": "No. A present but malformed price such as '$1,299.00' is a separate formatting defect with its own fix."
+        }
+      ],
+      "related_slugs": [
+        "price-formatted-as-currency-string",
+        "missing-pricecurrency-shopify-markets",
+        "no-product-jsonld-on-product-pages"
+      ],
+      "test_predicate": {
+        "type": "automated",
+        "detector_code": "missing_offer_price",
+        "scope": "sku",
+        "expression": "ld.present AND first offer has no numeric price (offer.price ?? offer.lowPrice ?? offer.priceSpecification.price)",
+        "engine": "AgentCartFix passive scanner vf-score-1.1"
+      },
+      "playbook_url": "https://agentcartfix.com/directory/missing-offer-price-in-jsonld"
+    },
+    {
+      "id": "ACF-005",
+      "slug": "missing-pricecurrency-shopify-markets",
+      "title": "priceCurrency Missing or Wrong on Shopify Markets",
+      "category": "offer-truth",
+      "category_label": "Offer & Inventory Truth",
+      "severity": "high",
+      "surfaces": [
+        "Google Merchant Center",
+        "Google Search",
+        "ChatGPT shopping"
+      ],
+      "summary": "With Shopify Markets, the page can show CAD or EUR while JSON-LD omits priceCurrency or hard-codes the shop currency, so a converted price is labeled with the wrong currency for agents and crawlers.",
+      "symptom": "A Canadian market URL shows CA$54.00, but the structured data says 54.00 USD or has no currency at all. Merchant Center may report currency or price mismatches for market-specific feeds.",
+      "cause": "Older snippets print shop.currency, which is the store base currency, while Liquid prices on a market URL are in the presentment currency. Some snippets omit priceCurrency entirely, assuming the dollar sign in the visible price is enough. Each localized URL (for example /en-ca/products/HANDLE) renders its own graph, so every one must be self-consistent.",
+      "detect_steps": [
+        "Fetch the same product at the primary domain and at each market subfolder or domain (for example /en-ca/products/HANDLE).",
+        "For each response, compare offers.priceCurrency with the currency shown on the page and confirm it is a three-letter ISO 4217 code.",
+        "Confirm the hreflang alternates point to URLs whose markup uses that market's currency, not the base currency."
+      ],
+      "fix_steps": [
+        "Set priceCurrency from the presentment currency, for example {{ cart.currency.iso_code | json }}, not shop.currency.",
+        "Always output priceCurrency next to price on every Offer.",
+        "Make sure each market URL describes only the price and currency shown at that URL; do not mix currencies inside one graph."
+      ],
+      "example_before": "<!-- page shows CA$54.00 on /en-ca/ -->\n\"offers\": {\n  \"@type\": \"Offer\",\n  \"price\": \"54.00\",\n  \"priceCurrency\": \"USD\"\n}",
+      "example_after": "<!-- page shows CA$54.00 on /en-ca/ -->\n\"offers\": {\n  \"@type\": \"Offer\",\n  \"price\": \"54.00\",\n  \"priceCurrency\": \"CAD\"\n}",
+      "faq": [
+        {
+          "q": "Can I just use the currency symbol in the price?",
+          "a": "No. Schema.org says to use priceCurrency with a standard code instead of ambiguous symbols such as '$' in the value."
+        },
+        {
+          "q": "Should one page list prices in several currencies?",
+          "a": "Avoid it. Each localized URL should state the single currency it actually charges."
+        },
+        {
+          "q": "Does Shopify convert Liquid prices automatically on market URLs?",
+          "a": "Liquid money values are rendered in the presentment currency for the active market, which is why the currency code must come from the same context."
+        }
+      ],
+      "related_slugs": [
+        "price-formatted-as-currency-string",
+        "shopify-jsonld-offer-price-drift",
+        "variant-url-parameter-duplicate-offers"
+      ],
+      "test_predicate": {
+        "type": "automated",
+        "detector_code": "missing_price_currency",
+        "scope": "sku",
+        "expression": "ld.present AND NOT /^[A-Z]{3}$/.test(offer.priceCurrency ?? offer.priceSpecification.priceCurrency)",
+        "engine": "AgentCartFix passive scanner vf-score-1.1"
+      },
+      "playbook_url": "https://agentcartfix.com/directory/missing-pricecurrency-shopify-markets"
+    },
+    {
+      "id": "ACF-006",
+      "slug": "price-formatted-as-currency-string",
+      "title": "Offer Price Formatted as a Currency String",
+      "category": "offer-truth",
+      "category_label": "Offer & Inventory Truth",
+      "severity": "high",
+      "surfaces": [
+        "Google Search",
+        "Google Merchant Center",
+        "ChatGPT shopping"
+      ],
+      "summary": "Prices like \"$1,299.00\" or \"1.299,00\" in JSON-LD are not valid schema.org numbers. Parsers either reject them or misread thousands separators, so the Offer effectively has no usable price.",
+      "symptom": "Validators warn about an invalid price value, or a 1,299 product is read as 1.299. The problem usually appears only on higher-priced items or in stores with European money formats.",
+      "cause": "The Liquid money filters format values with the shop's money format, which can include symbols, thousands separators or a comma as the decimal mark. Schema.org asks for '.' as the decimal separator, no readability separators, and the currency in priceCurrency rather than as a symbol in the value.",
+      "detect_steps": [
+        "Extract every offers.price and check it against the pattern ^[0-9]+(\\.[0-9]+)?$.",
+        "Search the theme for ld+json snippets using | money, | money_with_currency or | money_without_currency on price fields.",
+        "Test a product priced at 1000 or more in the store currency, since separators only appear above that threshold."
+      ],
+      "fix_steps": [
+        "Use {{ variant.price | divided_by: 100.0 }} to output a plain decimal number.",
+        "Remove currency symbols from price and set priceCurrency to the ISO 4217 code.",
+        "Never apply the money filters inside structured data blocks."
+      ],
+      "example_before": "\"offers\": {\n  \"@type\": \"Offer\",\n  \"price\": \"$1,299.00\",\n  \"priceCurrency\": \"USD\"\n}",
+      "example_after": "\"offers\": {\n  \"@type\": \"Offer\",\n  \"price\": \"1299.00\",\n  \"priceCurrency\": \"USD\"\n}",
+      "faq": [
+        {
+          "q": "Should price be a JSON number or a string?",
+          "a": "Either \"1299.00\" or 1299.00 is accepted by common validators. What matters is that the value contains only digits and a single '.' decimal separator."
+        },
+        {
+          "q": "Why does money_without_currency still break?",
+          "a": "It drops the symbol but keeps the shop money format, which can include thousands separators or a comma decimal mark."
+        },
+        {
+          "q": "Does this also affect og:price:amount?",
+          "a": "Often yes, because themes reuse the same filter for Open Graph tags. Fix both so they agree."
+        }
+      ],
+      "related_slugs": [
+        "missing-offer-price-in-jsonld",
+        "opengraph-price-conflicts-schema",
+        "missing-pricecurrency-shopify-markets"
+      ],
+      "test_predicate": {
+        "type": "automated",
+        "detector_code": "missing_offer_price",
+        "scope": "sku",
+        "expression": "ld.present AND first offer has no numeric price (offer.price ?? offer.lowPrice ?? offer.priceSpecification.price)",
+        "engine": "AgentCartFix passive scanner vf-score-1.1"
+      },
+      "playbook_url": "https://agentcartfix.com/directory/price-formatted-as-currency-string"
+    },
+    {
+      "id": "ACF-007",
+      "slug": "expired-pricevaliduntil-in-offers",
+      "title": "Expired priceValidUntil Dates in Product Offers",
+      "category": "offer-truth",
+      "category_label": "Offer & Inventory Truth",
+      "severity": "medium",
+      "surfaces": [
+        "Google Search",
+        "Google Merchant Center"
+      ],
+      "summary": "A priceValidUntil date in the past tells consumers the price has already expired. Google notes product snippets may not display in that case, and agents may treat the offer as stale.",
+      "symptom": "Rich result reports show a priceValidUntil warning on many products at once, often after a year rollover, even though nothing about pricing changed.",
+      "cause": "Themes and SEO apps commonly hard-code a literal date or compute one at build time, then never update it. The property is optional and only meaningful when a price genuinely ends on a known date, such as a scheduled sale.",
+      "detect_steps": [
+        "Extract offers.priceValidUntil from the JSON-LD and compare it with today's date.",
+        "Search the theme code for priceValidUntil to find hard-coded dates or date math in Liquid.",
+        "Check whether the products with the property actually have a scheduled price change."
+      ],
+      "fix_steps": [
+        "Remove priceValidUntil from regular-price Offers.",
+        "When a sale has a real end date, output it from a stored value (for example a product metafield) in ISO 8601 format.",
+        "Remove the property automatically once the date passes, rather than rolling it forward."
+      ],
+      "example_before": "\"offers\": {\n  \"@type\": \"Offer\",\n  \"price\": \"64.00\",\n  \"priceCurrency\": \"USD\",\n  \"priceValidUntil\": \"2023-12-31\"\n}",
+      "example_after": "\"offers\": {\n  \"@type\": \"Offer\",\n  \"price\": \"64.00\",\n  \"priceCurrency\": \"USD\"\n}",
+      "faq": [
+        {
+          "q": "Is priceValidUntil required?",
+          "a": "No. It is optional in schema.org and in Google's product documentation."
+        },
+        {
+          "q": "Can I set it far in the future to be safe?",
+          "a": "That states something untrue about your pricing. Omit it unless the price really ends on that date."
+        },
+        {
+          "q": "Does an expired date block Merchant Center items?",
+          "a": "Merchant Center uses the feed for item data; the expired date mainly affects how page markup is interpreted. Fix it anyway, since it misrepresents the offer."
+        }
+      ],
+      "related_slugs": [
+        "sale-price-strikethrough-markup",
+        "shopify-jsonld-offer-price-drift"
+      ],
+      "test_predicate": {
+        "type": "manual",
+        "detector_code": null,
+        "scope": null,
+        "expression": "not auto-detected by the passive scanner; apply the detect steps in order",
+        "steps": [
+          "Extract offers.priceValidUntil from the JSON-LD and compare it with today's date.",
+          "Search the theme code for priceValidUntil to find hard-coded dates or date math in Liquid.",
+          "Check whether the products with the property actually have a scheduled price change."
+        ]
+      },
+      "playbook_url": "https://agentcartfix.com/directory/expired-pricevaliduntil-in-offers"
+    },
+    {
+      "id": "ACF-008",
+      "slug": "sale-price-strikethrough-markup",
+      "title": "Sale Prices and Compare-At Prices in Offer Markup",
+      "category": "offer-truth",
+      "category_label": "Offer & Inventory Truth",
+      "severity": "high",
+      "surfaces": [
+        "Google Search",
+        "Google Merchant Center",
+        "ChatGPT shopping"
+      ],
+      "summary": "When a Shopify compare-at price ends up in offers.price, structured data states the old price as current. The current price belongs in price; the original can be a StrikethroughPrice specification.",
+      "symptom": "The page shows $59 crossed out and $42 as the sale price, but agents or rich results quote $59, or the markup contains two Offers with different prices for the same variant.",
+      "cause": "Theme snippets sometimes use variant.compare_at_price when it exists, or emit one Offer for each price. In schema.org, Offer.price is the price the buyer pays now. Google documents sale pricing with a priceSpecification of type UnitPriceSpecification whose priceType is https://schema.org/StrikethroughPrice. Note the Merchant Center feed is the opposite convention: price is the regular price and sale_price is the discounted one.",
+      "detect_steps": [
+        "Find variants where compare_at_price is greater than price in /products/HANDLE.json.",
+        "Check that offers.price in JSON-LD equals the lower, current price for those variants.",
+        "Check for duplicate Offers with the same sku but different prices."
+      ],
+      "fix_steps": [
+        "Set offers.price to variant.price (the current price).",
+        "If you show the original price, add priceSpecification with priceType StrikethroughPrice and the compare_at_price value.",
+        "Only output a strikethrough price that reflects a genuine previous selling price, consistent with your local pricing rules.",
+        "In the Merchant Center feed, send the regular price in price and the discounted price in sale_price."
+      ],
+      "example_before": "\"offers\": {\n  \"@type\": \"Offer\",\n  \"price\": \"59.00\",\n  \"priceCurrency\": \"USD\"\n}",
+      "example_after": "\"offers\": {\n  \"@type\": \"Offer\",\n  \"price\": \"42.00\",\n  \"priceCurrency\": \"USD\",\n  \"priceSpecification\": {\n    \"@type\": \"UnitPriceSpecification\",\n    \"priceType\": \"https://schema.org/StrikethroughPrice\",\n    \"price\": \"59.00\",\n    \"priceCurrency\": \"USD\"\n  }\n}",
+      "faq": [
+        {
+          "q": "Will Google always show the strikethrough?",
+          "a": "No. Display is at Google's discretion; the markup only makes the information available."
+        },
+        {
+          "q": "Why is the feed convention different?",
+          "a": "Merchant Center defines price as the regular price and sale_price as the temporary discounted price. Schema.org Offer.price is simply what the buyer pays now."
+        },
+        {
+          "q": "Can I use SalePrice as priceType?",
+          "a": "Schema.org defines several PriceTypeEnumeration values, but Google documents StrikethroughPrice for showing the original price, so use that for the higher value."
+        }
+      ],
+      "related_slugs": [
+        "shopify-jsonld-offer-price-drift",
+        "expired-pricevaliduntil-in-offers",
+        "merchant-center-feed-vs-onpage-mismatch"
+      ],
+      "test_predicate": {
+        "type": "automated",
+        "detector_code": "price_mismatch",
+        "scope": "sku",
+        "expression": "ld.present AND price present AND (exists variant paired to its own Offer (by ?variant= id, then SKU unique on both sides) with abs(catalog.variant.price - offer.price) > 0.005 OR (catalog.variant_prices non-empty AND no JSON-LD offer price is within 0.005 of any catalog variant price))",
+        "engine": "AgentCartFix passive scanner vf-score-1.1"
+      },
+      "playbook_url": "https://agentcartfix.com/directory/sale-price-strikethrough-markup"
+    },
+    {
+      "id": "ACF-009",
+      "slug": "preorder-backorder-availability-values",
+      "title": "Pre-Order and Backorder Availability in JSON-LD",
+      "category": "offer-truth",
+      "category_label": "Offer & Inventory Truth",
+      "severity": "medium",
+      "surfaces": [
+        "Google Merchant Center",
+        "ChatGPT shopping",
+        "Perplexity shopping"
+      ],
+      "summary": "Pre-order and backorder products marked InStock promise immediate shipping that you cannot meet. Schema.org has PreOrder and BackOrder values, and Merchant Center expects an availability date for both.",
+      "symptom": "Customers who bought from an agent recommendation complain about a 6-week wait, or Merchant Center flags availability or missing availability date issues on pre-order items.",
+      "cause": "Pre-order apps on Shopify typically enable overselling and change the button text in the browser, while the theme JSON-LD still derives InStock from variant.available. Schema.org provides https://schema.org/PreOrder and https://schema.org/BackOrder plus Offer.availabilityStarts for the expected date. Merchant Center requires availability_date when availability is preorder or backorder.",
+      "detect_steps": [
+        "List variants using a pre-order app or selling plan and check their JSON-LD availability.",
+        "Check whether the page text (for example 'Ships in March') contradicts an InStock value.",
+        "In the Merchant Center feed, verify preorder/backorder items carry availability_date."
+      ],
+      "fix_steps": [
+        "Output https://schema.org/PreOrder for items not yet released and https://schema.org/BackOrder for temporarily out-of-stock items you still accept orders for.",
+        "Add availabilityStarts with the expected ship or release date when you know it.",
+        "Send the same state and date in the Merchant Center feed via availability and availability_date.",
+        "Switch the value back to InStock when stock arrives; automate it from the inventory or app state."
+      ],
+      "example_before": "\"offers\": {\n  \"@type\": \"Offer\",\n  \"price\": \"220.00\",\n  \"priceCurrency\": \"USD\",\n  \"availability\": \"https://schema.org/InStock\"\n}",
+      "example_after": "\"offers\": {\n  \"@type\": \"Offer\",\n  \"price\": \"220.00\",\n  \"priceCurrency\": \"USD\",\n  \"availability\": \"https://schema.org/PreOrder\",\n  \"availabilityStarts\": \"2027-03-01\"\n}",
+      "faq": [
+        {
+          "q": "What is the difference between PreOrder and PreSale?",
+          "a": "In schema.org, PreOrder means it can be ordered before release, while PreSale means it is available to buy before general availability, for example to a limited audience."
+        },
+        {
+          "q": "Is availability_date required in Merchant Center?",
+          "a": "Yes, Google requires it when availability is set to preorder or backorder."
+        },
+        {
+          "q": "What if I do not know the restock date?",
+          "a": "Use BackOrder without a date in the page markup if that is honest, but Merchant Center still requires a date for backorder items in the feed."
+        }
+      ],
+      "related_slugs": [
+        "sold-out-variants-marked-instock",
+        "offer-availability-missing-or-invalid",
+        "openai-acp-product-feed-fields"
+      ],
+      "test_predicate": {
+        "type": "automated",
+        "detector_code": "availability_mismatch",
+        "scope": "sku",
+        "expression": "ld.present AND availability present AND (exists paired variant with catalog.available != (offer.availability in IN_STOCK) OR (catalog.available != null AND any(offer in IN_STOCK) != any(catalog variant available)))",
+        "engine": "AgentCartFix passive scanner vf-score-1.1"
+      },
+      "playbook_url": "https://agentcartfix.com/directory/preorder-backorder-availability-values"
+    },
+    {
+      "id": "ACF-010",
+      "slug": "subscription-selling-plan-pricing",
+      "title": "Subscription and Selling Plan Prices in Offer Markup",
+      "category": "offer-truth",
+      "category_label": "Offer & Inventory Truth",
+      "severity": "medium",
+      "surfaces": [
+        "Google Merchant Center",
+        "ChatGPT shopping",
+        "Google Search"
+      ],
+      "summary": "Subscription apps show a 'subscribe and save' price beside the one-time price. If JSON-LD states the discounted recurring price as the Offer price, agents quote a price a one-time buyer cannot pay.",
+      "symptom": "An AI answer says the coffee costs $17, but the one-time price is $20 and $17 only applies with a recurring subscription. Merchant Center may flag the page price as inconsistent with the feed.",
+      "cause": "Shopify selling plans expose per-plan prices through variant.selling_plan_allocations, and some apps or themes push the first allocation price into the structured data. For subscription-only products (product.requires_selling_plan is true) there is no one-time price at all. Support for recurring-price properties such as UnitPriceSpecification billingDuration varies between consumers.",
+      "detect_steps": [
+        "Identify products with selling plans and compare the JSON-LD price with the one-time purchase price.",
+        "Check product.requires_selling_plan for subscription-only products and see what the markup claims.",
+        "Compare the feed price for those products with the page markup."
+      ],
+      "fix_steps": [
+        "When a one-time purchase exists, set Offer.price to the one-time price.",
+        "For subscription-only products, state the amount charged per order and clearly describe the billing cycle on the page; do not present a first-order promotional rate as the standing price.",
+        "Keep subscription discounts in visible page content rather than replacing the base Offer price."
+      ],
+      "example_before": "<!-- one-time price $20.00, subscribe price $17.00 -->\n\"offers\": {\n  \"@type\": \"Offer\",\n  \"price\": \"17.00\",\n  \"priceCurrency\": \"USD\"\n}",
+      "example_after": "<!-- one-time price $20.00, subscribe price $17.00 -->\n\"offers\": {\n  \"@type\": \"Offer\",\n  \"price\": \"20.00\",\n  \"priceCurrency\": \"USD\"\n}",
+      "faq": [
+        {
+          "q": "Can schema.org describe recurring billing?",
+          "a": "Yes, UnitPriceSpecification has properties such as billingDuration and billingIncrement, but do not assume shopping surfaces use them."
+        },
+        {
+          "q": "Should I list both prices as two Offers?",
+          "a": "Avoid two Offers with different prices for the same SKU and seller unless they are clearly different offers; consumers may pick either one."
+        },
+        {
+          "q": "Does Merchant Center accept subscription prices?",
+          "a": "Merchant Center has specific rules and attributes for some subscription categories. Check the current Merchant Center help pages for your product type before submitting recurring prices."
+        }
+      ],
+      "related_slugs": [
+        "shopify-jsonld-offer-price-drift",
+        "sale-price-strikethrough-markup",
+        "merchant-center-feed-vs-onpage-mismatch"
+      ],
+      "test_predicate": {
+        "type": "automated",
+        "detector_code": "price_mismatch",
+        "scope": "sku",
+        "expression": "ld.present AND price present AND (exists variant paired to its own Offer (by ?variant= id, then SKU unique on both sides) with abs(catalog.variant.price - offer.price) > 0.005 OR (catalog.variant_prices non-empty AND no JSON-LD offer price is within 0.005 of any catalog variant price))",
+        "engine": "AgentCartFix passive scanner vf-score-1.1"
+      },
+      "playbook_url": "https://agentcartfix.com/directory/subscription-selling-plan-pricing"
+    },
+    {
+      "id": "ACF-011",
+      "slug": "invalid-gtin-check-digit",
+      "title": "Invalid Shopify GTIN? Check the barcode digit",
+      "category": "identifiers",
+      "category_label": "Identifiers & Product Content",
+      "severity": "high",
+      "surfaces": [
+        "Google Merchant Center",
+        "Google Search",
+        "ChatGPT shopping"
+      ],
+      "summary": "A GTIN with a wrong check digit, a dropped leading zero or a SKU pasted into the barcode field is worse than no GTIN: Merchant Center can disapprove it and agents cannot match the product to its listings.",
+      "symptom": "Merchant Center reports invalid or incorrect GTIN values, or a product is matched to the wrong catalog item. The Shopify barcode field holds 11 digits, letters or internal codes.",
+      "cause": "Shopify's barcode field accepts any text, so it often contains SKUs, supplier codes or spreadsheet-damaged numbers (a 12-digit UPC with its leading zero removed). GTIN-8, -12, -13 and -14 all end with a mod-10 check digit calculated with alternating weights of 3 and 1 from the right. Numbers in GS1 restricted-circulation ranges (for example in-store codes starting with 2) are not globally unique product identifiers.",
+      "detect_steps": [
+        "Export variant barcodes from Shopify (Products > Export) and keep only values that are 8, 12, 13 or 14 digits.",
+        "Validate each check digit, for example in Python: d=[int(c) for c in g]; ok=(10-sum(x*(3 if i%2==0 else 1) for i,x in enumerate(reversed(d[:-1])))%10)%10==d[-1].",
+        "Flag 11-digit values (likely a UPC that lost its leading zero) and values containing letters or spaces.",
+        "Compare the barcode against the manufacturer's packaging or GS1 data for a sample of products."
+      ],
+      "fix_steps": [
+        "Correct values from the manufacturer or your GS1 allocation; restore lost leading zeros.",
+        "Clear the barcode field where the value is not a GTIN; move internal codes to SKU.",
+        "In JSON-LD use gtin (or gtin12/gtin13/gtin14 matching the length) only for values that pass the check digit.",
+        "For products that genuinely have no GTIN, omit it and use identifier_exists in the feed."
+      ],
+      "example_before": "{\n  \"@type\": \"Product\",\n  \"name\": \"Steel Bottle 750ml\",\n  \"sku\": \"SB-750\",\n  \"gtin13\": \"4006381333932\"\n}",
+      "example_after": "{\n  \"@type\": \"Product\",\n  \"name\": \"Steel Bottle 750ml\",\n  \"sku\": \"SB-750\",\n  \"gtin13\": \"4006381333931\"\n}",
+      "faq": [
+        {
+          "q": "Can I just generate a valid-looking GTIN?",
+          "a": "No. A GTIN must be assigned by the brand owner through GS1. A made-up number with a correct check digit still identifies the wrong product or nothing."
+        },
+        {
+          "q": "Is a 12-digit UPC valid as a GTIN?",
+          "a": "Yes. It is a GTIN-12 and can also be expressed as GTIN-14 by adding leading zeros; the check digit stays the same."
+        },
+        {
+          "q": "Should ISBNs go in the GTIN field?",
+          "a": "ISBN-13 values are GTIN-13 numbers (978 or 979 prefixes), so they can be used as gtin13 for books."
+        }
+      ],
+      "related_slugs": [
+        "productgroup-variants-missing-gtin",
+        "identifier-exists-false-custom-goods",
+        "missing-sku-in-product-offers"
+      ],
+      "test_predicate": {
+        "type": "automated",
+        "detector_code": "invalid_gtin",
+        "scope": "sku",
+        "expression": "ld.gtin non-empty (gtin | gtin13 | gtin12 | gtin14 | gtin8 on Product, hasVariant or first offer) AND GS1 mod-10 check digit fails",
+        "engine": "AgentCartFix passive scanner vf-score-1.1"
+      },
+      "playbook_url": "https://agentcartfix.com/directory/invalid-gtin-check-digit"
+    },
+    {
+      "id": "ACF-012",
+      "slug": "productgroup-variants-missing-gtin",
+      "title": "Shopify variants missing GTIN in Merchant Center",
+      "category": "identifiers",
+      "category_label": "Identifiers & Product Content",
+      "severity": "high",
+      "surfaces": [
+        "Google Merchant Center",
+        "Google Search",
+        "ChatGPT shopping"
+      ],
+      "summary": "In a ProductGroup with hasVariant, each variant Product needs its own identifiers and the group needs productGroupID and variesBy. A single GTIN on the parent cannot identify a specific size or color.",
+      "symptom": "Agents describe the product family but cannot say whether a specific size is in stock or match it to a barcode. Rich result tests report missing identifiers on variants.",
+      "cause": "Themes that adopted ProductGroup often copy only the first variant's barcode onto the group, or omit gtin and sku on child variants. Google's variant structured data uses a ProductGroup with productGroupID, variesBy (for example https://schema.org/size and https://schema.org/color) and hasVariant Products, each with its own Offer and identifiers.",
+      "detect_steps": [
+        "Extract the ProductGroup node and count hasVariant entries against the variant count in /products/HANDLE.js.",
+        "For each variant Product, check gtin (or gtin13 etc.), sku, the varying attributes (size, color) and an Offer.",
+        "Confirm variesBy lists the attributes that actually differ and productGroupID is stable (for example the Shopify product ID)."
+      ],
+      "fix_steps": [
+        "Emit one variant Product per Shopify variant with sku from variant.sku, gtin from variant.barcode (when valid), and the option values.",
+        "Set productGroupID on the group and optionally inProductGroupWithID on each variant.",
+        "List variesBy using schema.org property URLs such as https://schema.org/size and https://schema.org/color.",
+        "Give each variant its own Offer with url ?variant=ID, price and availability."
+      ],
+      "example_before": "{\n  \"@type\": \"ProductGroup\",\n  \"name\": \"Merino Crew\",\n  \"gtin13\": \"0614141000036\",\n  \"hasVariant\": [\n    {\"@type\": \"Product\", \"name\": \"Merino Crew S\"},\n    {\"@type\": \"Product\", \"name\": \"Merino Crew M\"}\n  ]\n}",
+      "example_after": "{\n  \"@type\": \"ProductGroup\",\n  \"name\": \"Merino Crew\",\n  \"productGroupID\": \"7712345\",\n  \"variesBy\": [\"https://schema.org/size\"],\n  \"hasVariant\": [\n    {\"@type\": \"Product\", \"name\": \"Merino Crew S\", \"size\": \"S\", \"sku\": \"MC-S\",\n     \"gtin13\": \"0614141000036\", \"offers\": {\"@type\": \"Offer\", \"price\": \"80.00\", \"priceCurrency\": \"USD\"}},\n    {\"@type\": \"Product\", \"name\": \"Merino Crew M\", \"size\": \"M\", \"sku\": \"MC-M\",\n     \"gtin13\": \"0614141000043\", \"offers\": {\"@type\": \"Offer\", \"price\": \"80.00\", \"priceCurrency\": \"USD\"}}\n  ]\n}",
+      "faq": [
+        {
+          "q": "Do I have to switch from Product to ProductGroup?",
+          "a": "No. A Product with an Offer per variant is still valid. ProductGroup is useful when variants have their own identifiers and attributes you want to expose explicitly."
+        },
+        {
+          "q": "Which variesBy values does Google document?",
+          "a": "Google lists schema.org properties such as size, color, material, pattern, suggestedAge and suggestedGender."
+        },
+        {
+          "q": "Can two variants share a GTIN?",
+          "a": "Generally no. Different sizes or colors sold as separate trade items get separate GTINs from the brand owner."
+        }
+      ],
+      "related_slugs": [
+        "invalid-gtin-check-digit",
+        "missing-sku-in-product-offers",
+        "variant-url-parameter-duplicate-offers"
+      ],
+      "test_predicate": {
+        "type": "automated",
+        "detector_code": "missing_product_identifier",
+        "scope": "sku",
+        "expression": "ld.present AND ld.gtin empty AND ld.mpn empty",
+        "engine": "AgentCartFix passive scanner vf-score-1.1"
+      },
+      "playbook_url": "https://agentcartfix.com/directory/productgroup-variants-missing-gtin"
+    },
+    {
+      "id": "ACF-013",
+      "slug": "identifier-exists-false-custom-goods",
+      "title": "identifier_exists=false for Custom and Handmade Goods",
+      "category": "identifiers",
+      "category_label": "Identifiers & Product Content",
+      "severity": "medium",
+      "surfaces": [
+        "Google Merchant Center",
+        "ChatGPT shopping"
+      ],
+      "summary": "Handmade, custom, private-label or vintage goods often have no GTIN. The correct response is to say so (identifier_exists=no in Merchant Center) and supply brand, not to invent a barcode.",
+      "symptom": "Merchant Center warns about missing GTINs for products you make yourself, and staff are tempted to fill the barcode field with random numbers or SKUs to clear the warning.",
+      "cause": "Merchant Center asks for a GTIN whenever the manufacturer assigned one. When no GTIN exists, Google provides the identifier_exists attribute so the item is not treated as missing data. Structured data has no direct equivalent; you simply omit gtin and include brand and, if one exists, mpn. Store-issued gift cards and made-to-order items fall in the same category.",
+      "detect_steps": [
+        "List products without a barcode in the Shopify export and classify them: made by you, custom, vintage, bundle, gift card, or resold branded goods.",
+        "For resold branded goods, the manufacturer usually has a GTIN; those are real gaps to fill.",
+        "Check the Merchant Center feed for identifier_exists on the genuinely unidentified items."
+      ],
+      "fix_steps": [
+        "For items with no manufacturer GTIN, set identifier_exists to no in the feed (via your feed app or supplemental feed).",
+        "In JSON-LD, omit gtin entirely; keep brand (your own brand for in-house goods) and sku.",
+        "Add mpn only if the manufacturer actually assigned a part number.",
+        "Do not use identifier_exists=no for products that do have a GTIN; supply the GTIN instead."
+      ],
+      "example_before": "{\n  \"@type\": \"Product\",\n  \"name\": \"Hand-thrown Mug, Ash Glaze\",\n  \"sku\": \"MUG-ASH\",\n  \"gtin\": \"000000000000\"\n}",
+      "example_after": "{\n  \"@type\": \"Product\",\n  \"name\": \"Hand-thrown Mug, Ash Glaze\",\n  \"sku\": \"MUG-ASH\",\n  \"brand\": {\"@type\": \"Brand\", \"name\": \"Kiln & Co\"}\n}",
+      "faq": [
+        {
+          "q": "Is a missing GTIN a problem for handmade goods?",
+          "a": "Not if you declare it. Google describes identifier_exists=no for products without a GTIN or without both brand and MPN."
+        },
+        {
+          "q": "Can I use my SKU as the MPN?",
+          "a": "Only if you are the manufacturer and that number is the part number you assign. Do not relabel retailer SKUs as MPNs for resold goods."
+        },
+        {
+          "q": "Are gift cards treated the same way?",
+          "a": "Store gift cards normally have no manufacturer GTIN. Check Merchant Center policies for whether you can list them at all before adding them to a feed."
+        }
+      ],
+      "related_slugs": [
+        "invalid-gtin-check-digit",
+        "missing-brand-in-product-schema",
+        "openai-acp-product-feed-fields"
+      ],
+      "test_predicate": {
+        "type": "automated",
+        "detector_code": "missing_product_identifier",
+        "scope": "sku",
+        "expression": "ld.present AND ld.gtin empty AND ld.mpn empty",
+        "engine": "AgentCartFix passive scanner vf-score-1.1"
+      },
+      "playbook_url": "https://agentcartfix.com/directory/identifier-exists-false-custom-goods"
+    },
+    {
+      "id": "ACF-014",
+      "slug": "missing-brand-in-product-schema",
+      "title": "Missing or Wrong Brand in Shopify Product Schema",
+      "category": "identifiers",
+      "category_label": "Identifiers & Product Content",
+      "severity": "medium",
+      "surfaces": [
+        "Google Merchant Center",
+        "Google Search",
+        "ChatGPT shopping",
+        "Perplexity shopping"
+      ],
+      "summary": "Without a brand, agents cannot answer brand-specific shopping queries or disambiguate similar items. Shopify vendor is often used as brand, but vendor can be a supplier or dropship partner, not the brand.",
+      "symptom": "Product markup has no brand, or the brand reads 'Acme Wholesale Ltd' or your store's legal entity for third-party branded products. Merchant Center reports missing brand.",
+      "cause": "Many themes map product.vendor straight into brand, and the vendor field is used inconsistently: sometimes the supplier, sometimes the warehouse, sometimes empty. Schema.org expects brand to be a Brand or Organization. Merchant Center requires brand for most new products, with limited exceptions such as books, music and movies.",
+      "detect_steps": [
+        "Check JSON-LD for brand and confirm it is an object with a name, not missing or an empty string.",
+        "Export products and review distinct vendor values; flag supplier names, store names and blanks.",
+        "Compare against the brand shown on the product packaging or title."
+      ],
+      "fix_steps": [
+        "Store the real brand in a dedicated field (vendor if you keep it clean, otherwise a product metafield).",
+        "Output brand as {\"@type\": \"Brand\", \"name\": \"...\"}.",
+        "For in-house products, use your own brand name consistently, matching your Organization markup."
+      ],
+      "example_before": "{\n  \"@type\": \"Product\",\n  \"name\": \"Ultralight Tent 2P\",\n  \"brand\": \"Global Outdoor Supply\"\n}",
+      "example_after": "{\n  \"@type\": \"Product\",\n  \"name\": \"Ultralight Tent 2P\",\n  \"brand\": {\"@type\": \"Brand\", \"name\": \"Ridgeline\"}\n}",
+      "faq": [
+        {
+          "q": "Can brand be a plain string?",
+          "a": "Many parsers accept it, but schema.org expects Brand or Organization, so the object form is the safer choice."
+        },
+        {
+          "q": "What if I sell unbranded generic goods?",
+          "a": "Merchant Center allows identifier_exists=no for items without brand and MPN, but if you sell under any store brand, use that brand."
+        },
+        {
+          "q": "Does the brand need to match my feed?",
+          "a": "Yes. Keep the same brand string in page markup, the Merchant Center feed and any agent feed."
+        }
+      ],
+      "related_slugs": [
+        "identifier-exists-false-custom-goods",
+        "seller-organization-markup-missing",
+        "invalid-gtin-check-digit"
+      ],
+      "test_predicate": {
+        "type": "automated",
+        "detector_code": "missing_brand",
+        "scope": "sku",
+        "expression": "ld.present AND brand empty on Product and hasVariant nodes",
+        "engine": "AgentCartFix passive scanner vf-score-1.1"
+      },
+      "playbook_url": "https://agentcartfix.com/directory/missing-brand-in-product-schema"
+    },
+    {
+      "id": "ACF-015",
+      "slug": "missing-sku-in-product-offers",
+      "title": "Missing SKU in Shopify Product and Offer Markup",
+      "category": "identifiers",
+      "category_label": "Identifiers & Product Content",
+      "severity": "medium",
+      "surfaces": [
+        "Google Merchant Center",
+        "ChatGPT shopping"
+      ],
+      "summary": "Without a SKU on each variant, agents and feed tools cannot reliably tie a page Offer to a feed item or order line. Blank Shopify SKUs and a single product-level SKU are the usual causes.",
+      "symptom": "JSON-LD shows no sku, or every variant Offer repeats the first variant's SKU. Reconciling page data with the Merchant Center or agent feed requires guessing by title.",
+      "cause": "Shopify does not require variant.sku, so many catalogs leave it blank, especially after CSV imports. Themes also tend to place sku on the Product from the selected variant instead of on each variant or Offer. SKU is your own merchant identifier, distinct from GTIN and MPN.",
+      "detect_steps": [
+        "Export products and count variants with an empty SKU column.",
+        "Check JSON-LD for sku on each variant Product or Offer, and look for duplicate SKUs across variants.",
+        "Compare page SKUs with the IDs or SKUs in your shopping feeds."
+      ],
+      "fix_steps": [
+        "Assign a unique SKU to every variant in Shopify admin or via bulk edit.",
+        "Output sku from variant.sku on each Offer or variant Product.",
+        "Keep SKU format stable; changing SKUs breaks history in feeds and analytics."
+      ],
+      "example_before": "\"offers\": [\n  {\"@type\": \"Offer\", \"price\": \"18.00\", \"priceCurrency\": \"USD\"},\n  {\"@type\": \"Offer\", \"price\": \"18.00\", \"priceCurrency\": \"USD\"}\n]",
+      "example_after": "\"offers\": [\n  {\"@type\": \"Offer\", \"sku\": \"CND-SAGE\", \"price\": \"18.00\", \"priceCurrency\": \"USD\"},\n  {\"@type\": \"Offer\", \"sku\": \"CND-CEDAR\", \"price\": \"18.00\", \"priceCurrency\": \"USD\"}\n]",
+      "faq": [
+        {
+          "q": "Is SKU the same as the Shopify variant ID?",
+          "a": "No. The variant ID is Shopify's internal key; SKU is your merchant identifier. Feeds often use the variant ID as the item ID, which is fine, but SKU should still be set."
+        },
+        {
+          "q": "Can SKU equal the GTIN?",
+          "a": "It is allowed, but keeping them separate makes it clear which value is the global identifier and which is yours."
+        },
+        {
+          "q": "Does Google require sku?",
+          "a": "Google lists sku as recommended rather than required for product markup. It still helps any consumer that reconciles page data with feeds."
+        }
+      ],
+      "related_slugs": [
+        "productgroup-variants-missing-gtin",
+        "invalid-gtin-check-digit",
+        "openai-acp-product-feed-fields"
+      ],
+      "test_predicate": {
+        "type": "automated",
+        "detector_code": "missing_sku",
+        "scope": "sku",
+        "expression": "ld.present AND sku empty on Product, hasVariant nodes and first offer",
+        "engine": "AgentCartFix passive scanner vf-score-1.1"
+      },
+      "playbook_url": "https://agentcartfix.com/directory/missing-sku-in-product-offers"
+    },
+    {
+      "id": "ACF-016",
+      "slug": "product-images-protocol-relative-or-small",
+      "title": "Protocol-Relative or Tiny Product Image URLs",
+      "category": "identifiers",
+      "category_label": "Identifiers & Product Content",
+      "severity": "medium",
+      "surfaces": [
+        "Google Merchant Center",
+        "Google Search",
+        "ChatGPT shopping",
+        "Perplexity shopping"
+      ],
+      "summary": "Shopify URL filters return protocol-relative image URLs starting with //, and themes often request thumbnail sizes. Some consumers fail to resolve them or reject images below size minimums.",
+      "symptom": "Product markup has image values like //cdn.shopify.com/.../shirt_100x.jpg, product cards in AI answers show no image, or Merchant Center reports image-too-small issues.",
+      "cause": "Liquid filters such as image_url and the older img_url return URLs without a scheme. Inside JSON-LD there is no base URL context, so strict parsers treat them as invalid. Themes also reuse thumbnail sizes from the gallery markup. Merchant Center documents minimum image sizes of 100 x 100 pixels for most products and 250 x 250 for apparel.",
+      "detect_steps": [
+        "Extract image values from the Product JSON-LD and flag anything not starting with https://.",
+        "Check requested widths in the URL (width=, _100x) and fetch the image to confirm actual dimensions.",
+        "Confirm the image URL returns HTTP 200 without cookies and is not blocked by robots.txt."
+      ],
+      "fix_steps": [
+        "Prefix the scheme: \"https:{{ product.featured_image | image_url: width: 1200 }}\".",
+        "Request a large width (for example 1200 or more) for structured data, independent of gallery thumbnails.",
+        "Provide several images as an array when you have them, starting with the main product photo."
+      ],
+      "example_before": "\"image\": \"//cdn.shopify.com/s/files/1/0001/products/shirt_100x.jpg\"",
+      "example_after": "\"image\": [\n  \"https://cdn.shopify.com/s/files/1/0001/products/shirt.jpg?width=1200\",\n  \"https://cdn.shopify.com/s/files/1/0001/products/shirt-back.jpg?width=1200\"\n]",
+      "faq": [
+        {
+          "q": "Are protocol-relative URLs invalid?",
+          "a": "They are valid in HTML, where the page supplies the scheme, but structured data consumers may not resolve them. Absolute URLs avoid the ambiguity."
+        },
+        {
+          "q": "What size should images be?",
+          "a": "Merchant Center minimums are 100 x 100 (250 x 250 for apparel), but larger images, such as 800 pixels or more on a side, are generally recommended."
+        },
+        {
+          "q": "Do watermarks or promo overlays matter?",
+          "a": "Merchant Center image policies prohibit promotional overlays and watermarks on the main product image, so keep the structured data image clean."
+        }
+      ],
+      "related_slugs": [
+        "html-stuffed-product-description",
+        "no-product-jsonld-on-product-pages",
+        "merchant-center-feed-vs-onpage-mismatch"
+      ],
+      "test_predicate": {
+        "type": "automated",
+        "detector_code": "missing_image",
+        "scope": "sku",
+        "expression": "ld.present AND image empty on Product and hasVariant nodes",
+        "engine": "AgentCartFix passive scanner vf-score-1.1"
+      },
+      "playbook_url": "https://agentcartfix.com/directory/product-images-protocol-relative-or-small"
+    },
+    {
+      "id": "ACF-017",
+      "slug": "html-stuffed-product-description",
+      "title": "HTML-Stuffed or Empty Product Descriptions in JSON-LD",
+      "category": "identifiers",
+      "category_label": "Identifiers & Product Content",
+      "severity": "low",
+      "surfaces": [
+        "ChatGPT shopping",
+        "Perplexity shopping",
+        "Google Search"
+      ],
+      "summary": "Product descriptions copied raw into JSON-LD carry HTML tags, inline styles and broken quotes, or are empty because the real copy lives in a tabs app. Agents get noisy text or nothing to summarize.",
+      "symptom": "The description field contains <p><span style=...> fragments, entity soup such as &amp;nbsp;, or is an empty string, while the page itself shows rich product copy.",
+      "cause": "product.description in Liquid is HTML. Printing it into JSON-LD without strip_html leaves markup, and printing it without the json filter can break the JSON when the text contains quotes. Some stores keep the meaningful copy in metafields or app blocks, so product.description is blank.",
+      "detect_steps": [
+        "Extract description from the JSON-LD and check for <, > or HTML entities.",
+        "Flag empty descriptions and compare against the visible product copy.",
+        "Check the length; Merchant Center limits descriptions to 5000 characters."
+      ],
+      "fix_steps": [
+        "Output {{ product.description | strip_html | strip_newlines | truncate: 5000 | json }} (the json filter adds the quotes).",
+        "If the copy lives in a metafield or app, source the structured data description from that same text.",
+        "Write descriptions about the product itself; leave shipping promos and store-wide banners out."
+      ],
+      "example_before": "\"description\": \"<p><span style=\\\"font-weight:400\\\">Our best-selling&nbsp;linen shirt.</span></p>\"",
+      "example_after": "\"description\": \"Our best-selling linen shirt, garment-washed for a soft hand. 100% European flax linen.\"",
+      "faq": [
+        {
+          "q": "Does HTML in description make the JSON invalid?",
+          "a": "Not by itself if properly escaped, but unescaped quotes in attributes usually do, and the tags add noise for any consumer."
+        },
+        {
+          "q": "Should the description be keyword-heavy?",
+          "a": "No. Write an accurate description for shoppers. Keyword stuffing does not make structured data more useful."
+        },
+        {
+          "q": "Can the structured data description differ from the page?",
+          "a": "It should reflect content visible on the page, as Google's structured data guidelines require markup to represent the page content."
+        }
+      ],
+      "related_slugs": [
+        "invalid-json-in-liquid-ld-json",
+        "product-images-protocol-relative-or-small",
+        "llms-txt-commerce-catalog-summary"
+      ],
+      "test_predicate": {
+        "type": "automated",
+        "detector_code": "missing_description",
+        "scope": "sku",
+        "expression": "ld.present AND description empty on Product and hasVariant nodes",
+        "engine": "AgentCartFix passive scanner vf-score-1.1"
+      },
+      "playbook_url": "https://agentcartfix.com/directory/html-stuffed-product-description"
+    },
+    {
+      "id": "ACF-018",
+      "slug": "no-product-jsonld-on-product-pages",
+      "title": "No Product JSON-LD on Shopify Product Pages",
+      "category": "markup-integrity",
+      "category_label": "Structured Data Integrity",
+      "severity": "critical",
+      "surfaces": [
+        "Google Search",
+        "Google Merchant Center",
+        "ChatGPT shopping",
+        "Perplexity shopping"
+      ],
+      "summary": "Product pages that ship only Organization, BreadcrumbList or WebSite markup, or no JSON-LD at all, give crawlers and agents no machine-readable price, availability or identifiers to work with.",
+      "symptom": "View-source shows no script with type application/ld+json containing @type Product, and the Rich Results Test detects no product or merchant listing items.",
+      "cause": "Older, heavily customized or headless themes may never have included Product markup, or a theme migration dropped the snippet. Some themes use Microdata instead; Google supports Microdata but recommends JSON-LD, and many lightweight parsers only read JSON-LD.",
+      "detect_steps": [
+        "curl -s https://STORE/products/HANDLE | grep -c 'application/ld+json' to count JSON-LD blocks in the raw HTML.",
+        "Parse each block and check for a node with @type Product or ProductGroup (including inside @graph).",
+        "Check for itemtype=\"https://schema.org/Product\" Microdata, which indicates the data exists but in another syntax.",
+        "Run the Rich Results Test on two or three product URLs."
+      ],
+      "fix_steps": [
+        "Add a server-rendered Product (or ProductGroup) JSON-LD block to the product template.",
+        "Include name, image, description, sku, brand, identifiers and an Offer per variant with price, priceCurrency and availability.",
+        "If Microdata already exists, remove it when adding JSON-LD so the two do not disagree."
+      ],
+      "example_before": "<script type=\"application/ld+json\">\n{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\",\n \"itemListElement\": [ ... ]}\n</script>",
+      "example_after": "<script type=\"application/ld+json\">\n{\"@context\": \"https://schema.org\", \"@type\": \"Product\",\n \"name\": \"Linen Shirt\", \"sku\": \"LS-01\",\n \"brand\": {\"@type\": \"Brand\", \"name\": \"Harbor\"},\n \"offers\": {\"@type\": \"Offer\", \"price\": \"88.00\", \"priceCurrency\": \"USD\",\n   \"availability\": \"https://schema.org/InStock\"}}\n</script>",
+      "faq": [
+        {
+          "q": "Is Microdata good enough?",
+          "a": "Google supports it, but Google recommends JSON-LD and some agents and tools only parse JSON-LD. Pick one format and keep it accurate."
+        },
+        {
+          "q": "Do newer Shopify themes include Product markup?",
+          "a": "Many current themes do, some via Shopify's structured_data Liquid filter, but customizations and apps can remove or replace it. Always check the live HTML."
+        },
+        {
+          "q": "Does adding markup guarantee AI shopping inclusion?",
+          "a": "No. It makes your data readable; inclusion and ranking are decided by each platform."
+        }
+      ],
+      "related_slugs": [
+        "javascript-only-rendered-jsonld",
+        "invalid-json-in-liquid-ld-json",
+        "metafield-repair-vs-theme-liquid-edits"
+      ],
+      "test_predicate": {
+        "type": "automated",
+        "detector_code": "no_product_jsonld",
+        "scope": "sku",
+        "expression": "no application/ld+json block on the product page yields a node whose @type includes Product (searching @graph, arrays and nesting) AND no block failed to parse",
+        "engine": "AgentCartFix passive scanner vf-score-1.1"
+      },
+      "playbook_url": "https://agentcartfix.com/directory/no-product-jsonld-on-product-pages"
+    },
+    {
+      "id": "ACF-019",
+      "slug": "invalid-json-in-liquid-ld-json",
+      "title": "Invalid JSON in Liquid-Generated ld+json Blocks",
+      "category": "markup-integrity",
+      "category_label": "Structured Data Integrity",
+      "severity": "critical",
+      "surfaces": [
+        "Google Search",
+        "Google Merchant Center",
+        "ChatGPT shopping",
+        "Perplexity shopping"
+      ],
+      "summary": "One trailing comma or one unescaped quote in a product title makes the whole ld+json block unparseable. Consumers then discard it entirely, so the page behaves as if it had no structured data.",
+      "symptom": "The markup looks right in the theme editor, but validators report a parse error on some products only, typically ones whose titles contain inches (12\" Vinyl), quotes, backslashes or line breaks.",
+      "cause": "Liquid templates often wrap values in quotes manually, as in \"name\": \"{{ product.title }}\", which breaks when the value itself contains a quote. Loops that print a comma after every item leave a trailing comma, which JSON does not allow. HTML comments, Liquid whitespace tags or smart quotes pasted from a document can also corrupt the block.",
+      "detect_steps": [
+        "In the browser console: [...document.querySelectorAll('script[type=\"application/ld+json\"]')].map(s => { try { JSON.parse(s.textContent); return 'ok' } catch (e) { return e.message } }).",
+        "Test products whose titles or descriptions contain double quotes, backslashes or inch marks.",
+        "Search theme snippets for {% for %} loops that output a comma without an {% unless forloop.last %} guard."
+      ],
+      "fix_steps": [
+        "Use the json filter for every string value and drop the manual quotes: \"name\": {{ product.title | json }}.",
+        "Guard loop separators with {% unless forloop.last %},{% endunless %}.",
+        "Remove HTML comments and stray Liquid output from inside the script tag.",
+        "Re-validate a sample of products with special characters after every theme change."
+      ],
+      "example_before": "{\n  \"@type\": \"Product\",\n  \"name\": \"{{ product.title }}\",\n  \"image\": [\n    {% for img in product.images %}\"https:{{ img | image_url: width: 1200 }}\",{% endfor %}\n  ]\n}",
+      "example_after": "{\n  \"@type\": \"Product\",\n  \"name\": {{ product.title | json }},\n  \"image\": [\n    {% for img in product.images %}\"https:{{ img | image_url: width: 1200 }}\"{% unless forloop.last %},{% endunless %}{% endfor %}\n  ]\n}",
+      "faq": [
+        {
+          "q": "Does one broken block affect the others?",
+          "a": "Each script block is parsed separately, so other valid blocks can still be read. The broken block's data is lost."
+        },
+        {
+          "q": "Are JSON comments allowed in ld+json?",
+          "a": "No. JSON has no comment syntax, so any comment inside the block makes it invalid."
+        },
+        {
+          "q": "Why does it only fail on some products?",
+          "a": "The template is fine until a value contains a character that needs escaping, which is why the json filter matters for every string."
+        }
+      ],
+      "related_slugs": [
+        "no-product-jsonld-on-product-pages",
+        "html-stuffed-product-description",
+        "duplicate-product-jsonld-theme-and-app"
+      ],
+      "test_predicate": {
+        "type": "automated",
+        "detector_code": "invalid_jsonld",
+        "scope": "sku",
+        "expression": "count(application/ld+json blocks where JSON.parse throws) > 0",
+        "engine": "AgentCartFix passive scanner vf-score-1.1"
+      },
+      "playbook_url": "https://agentcartfix.com/directory/invalid-json-in-liquid-ld-json"
+    },
+    {
+      "id": "ACF-020",
+      "slug": "duplicate-product-jsonld-theme-and-app",
+      "title": "Duplicate Product JSON-LD From Theme and Apps",
+      "category": "markup-integrity",
+      "category_label": "Structured Data Integrity",
+      "severity": "high",
+      "surfaces": [
+        "Google Search",
+        "Google Merchant Center",
+        "ChatGPT shopping"
+      ],
+      "summary": "Theme, review app and SEO app can each print their own Product block. When they disagree on price, availability or rating, consumers must guess which one is authoritative, and may pick the stale one.",
+      "symptom": "The Rich Results Test lists two or three Product items for one URL, with different prices, ratings or availability. Fixing the theme snippet does not change what some tools report.",
+      "cause": "Shopify apps inject markup through app embeds or theme blocks without knowing what the theme already outputs. Review apps add Product plus aggregateRating, SEO apps add a full Product, and the theme keeps its own. Nodes that share an @id can be merged under the JSON-LD data model, but separate blocks without shared IDs describe separate items, and not every consumer merges them.",
+      "detect_steps": [
+        "Extract all JSON-LD blocks and count nodes with @type Product or ProductGroup.",
+        "Diff the competing nodes for price, availability, sku and aggregateRating.",
+        "Disable app embeds one at a time in the theme editor (App embeds panel) to attribute each block to its source."
+      ],
+      "fix_steps": [
+        "Choose one source of truth for Product markup and disable Product output in the other apps' settings.",
+        "If an app must add a rating, have it attach to the same node via a shared @id instead of a second Product.",
+        "Remove legacy snippets from uninstalled apps that remain in theme code."
+      ],
+      "example_before": "<script type=\"application/ld+json\">\n{\"@type\": \"Product\", \"name\": \"Desk Lamp\",\n \"offers\": {\"@type\": \"Offer\", \"price\": \"79.00\"}}\n</script>\n<script type=\"application/ld+json\">\n{\"@type\": \"Product\", \"name\": \"Desk Lamp\",\n \"offers\": {\"@type\": \"Offer\", \"price\": \"69.00\"},\n \"aggregateRating\": {\"@type\": \"AggregateRating\", \"ratingValue\": \"4.6\", \"reviewCount\": \"31\"}}\n</script>",
+      "example_after": "<script type=\"application/ld+json\">\n{\"@type\": \"Product\", \"@id\": \"https://store.example/products/desk-lamp#product\",\n \"name\": \"Desk Lamp\",\n \"offers\": {\"@type\": \"Offer\", \"price\": \"69.00\", \"priceCurrency\": \"USD\"},\n \"aggregateRating\": {\"@type\": \"AggregateRating\", \"ratingValue\": \"4.6\", \"reviewCount\": \"31\"}}\n</script>",
+      "faq": [
+        {
+          "q": "Is having two Product blocks a policy violation?",
+          "a": "Not in itself, but conflicting values for the same item make your data unreliable and can trigger mismatch issues."
+        },
+        {
+          "q": "What does @id do here?",
+          "a": "It gives a node a stable identifier so separate blocks can refer to the same entity. Consumers that implement JSON-LD merging combine nodes with the same @id."
+        },
+        {
+          "q": "Why did uninstalling the app not remove its markup?",
+          "a": "Some older apps wrote snippets directly into theme files, which remain after uninstalling. They must be removed from the theme code."
+        }
+      ],
+      "related_slugs": [
+        "aggregaterating-without-visible-reviews",
+        "product-nested-in-jsonld-graph",
+        "metafield-repair-vs-theme-liquid-edits"
+      ],
+      "test_predicate": {
+        "type": "manual",
+        "detector_code": null,
+        "scope": null,
+        "expression": "not auto-detected by the passive scanner; apply the detect steps in order",
+        "steps": [
+          "Extract all JSON-LD blocks and count nodes with @type Product or ProductGroup.",
+          "Diff the competing nodes for price, availability, sku and aggregateRating.",
+          "Disable app embeds one at a time in the theme editor (App embeds panel) to attribute each block to its source."
+        ]
+      },
+      "playbook_url": "https://agentcartfix.com/directory/duplicate-product-jsonld-theme-and-app"
+    },
+    {
+      "id": "ACF-021",
+      "slug": "product-nested-in-jsonld-graph",
+      "title": "Product Buried in @graph or mainEntity Nesting",
+      "category": "markup-integrity",
+      "category_label": "Structured Data Integrity",
+      "severity": "medium",
+      "surfaces": [
+        "ChatGPT shopping",
+        "Perplexity shopping",
+        "Microsoft Copilot"
+      ],
+      "summary": "Valid JSON-LD can place Product inside @graph or under WebPage.mainEntity. Google handles this, but simpler parsers that check only the top-level @type miss the product, so keep the structure shallow.",
+      "symptom": "Google's Rich Results Test finds the product, but a custom feed tool, a browser extension or a lightweight agent parser reports no Product on the page.",
+      "cause": "SEO plugins and headless frameworks often emit one block with @graph containing WebSite, Organization, WebPage, BreadcrumbList and Product, sometimes with Product only reachable as WebPage.mainEntity or as an @id reference. That is valid JSON-LD, but tools that read data['@type'] at the top level, or do not follow @id references, never see it.",
+      "detect_steps": [
+        "Parse each block and walk it recursively: top-level objects, arrays, @graph members and nested objects.",
+        "Check whether Product appears only as an @id reference ({\"@id\": \"...#product\"}) that must be resolved elsewhere.",
+        "Check for @type given as an array, such as [\"Product\", \"Thing\"], which naive string comparisons miss."
+      ],
+      "fix_steps": [
+        "Make the Product node a direct member of @graph (or its own top-level block) with its full properties inline.",
+        "Keep @type as a single string \"Product\" unless you have a reason for multiple types.",
+        "Use @id references for linking (for example offers.seller to Organization), not to hold the product's own data."
+      ],
+      "example_before": "{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\"@type\": \"WebPage\", \"@id\": \"https://store.example/products/kettle\",\n     \"mainEntity\": {\"@id\": \"https://store.example/products/kettle#product\"}},\n    {\"@type\": \"Organization\", \"@id\": \"https://store.example/#org\", \"name\": \"Brew Co\"}\n  ]\n}",
+      "example_after": "{\n  \"@context\": \"https://schema.org\",\n  \"@graph\": [\n    {\"@type\": \"WebPage\", \"@id\": \"https://store.example/products/kettle\",\n     \"mainEntity\": {\"@id\": \"https://store.example/products/kettle#product\"}},\n    {\"@type\": \"Product\", \"@id\": \"https://store.example/products/kettle#product\",\n     \"name\": \"Gooseneck Kettle\", \"sku\": \"GK-1\",\n     \"offers\": {\"@type\": \"Offer\", \"price\": \"95.00\", \"priceCurrency\": \"USD\"}}\n  ]\n}",
+      "faq": [
+        {
+          "q": "Is @graph wrong?",
+          "a": "No. It is standard JSON-LD and Google supports it. The risk is only with consumers that do not implement full JSON-LD processing."
+        },
+        {
+          "q": "In the before example, where is the Product?",
+          "a": "Nowhere. The WebPage references a #product @id that no node defines, which is a common plugin bug."
+        },
+        {
+          "q": "Should I flatten everything into separate script blocks?",
+          "a": "Not necessary. One @graph is fine as long as the Product node is complete and directly present."
+        }
+      ],
+      "related_slugs": [
+        "duplicate-product-jsonld-theme-and-app",
+        "no-product-jsonld-on-product-pages",
+        "seller-organization-markup-missing"
+      ],
+      "test_predicate": {
+        "type": "manual",
+        "detector_code": null,
+        "scope": null,
+        "expression": "not auto-detected by the passive scanner; apply the detect steps in order",
+        "steps": [
+          "Parse each block and walk it recursively: top-level objects, arrays, @graph members and nested objects.",
+          "Check whether Product appears only as an @id reference ({\"@id\": \"...#product\"}) that must be resolved elsewhere.",
+          "Check for @type given as an array, such as [\"Product\", \"Thing\"], which naive string comparisons miss."
+        ]
+      },
+      "playbook_url": "https://agentcartfix.com/directory/product-nested-in-jsonld-graph"
+    },
+    {
+      "id": "ACF-022",
+      "slug": "javascript-only-rendered-jsonld",
+      "title": "Product JSON-LD Injected Only by JavaScript",
+      "category": "markup-integrity",
+      "category_label": "Structured Data Integrity",
+      "severity": "high",
+      "surfaces": [
+        "ChatGPT shopping",
+        "Perplexity shopping",
+        "Google Merchant Center"
+      ],
+      "summary": "If Product JSON-LD only appears after client-side JavaScript runs, crawlers that read raw HTML never see it. Google can render JavaScript, but warns dynamic markup can make Shopping crawls less reliable.",
+      "symptom": "Browser developer tools show the JSON-LD in the Elements panel, but curl or view-source shows none. Headless storefronts and apps that inject markup via script tags are typical cases.",
+      "cause": "Single-page storefronts rendering on the client, and apps that build JSON-LD in the browser, place the block in the DOM after load. Google documents that it can read dynamically injected JSON-LD, but also notes that dynamically generated markup can make Shopping crawls less frequent and less reliable for fast-changing data like price and availability. Other crawlers do not document JavaScript execution, so you should not rely on it.",
+      "detect_steps": [
+        "Compare curl -s https://STORE/products/HANDLE | grep -c ld+json with the count in the rendered DOM.",
+        "Disable JavaScript in the browser and view the page source for the Product block.",
+        "Use the URL Inspection tool in Search Console to compare crawled HTML with the rendered HTML."
+      ],
+      "fix_steps": [
+        "Render the Product block on the server: in Liquid for Online Store themes, or during SSR for headless storefronts such as Hydrogen or Next.js.",
+        "Move app-generated markup to a server-rendered theme block or metafield output rather than a script that writes into the DOM.",
+        "After the change, confirm the block is present in the raw HTML response."
+      ],
+      "example_before": "<script>\n  const ld = document.createElement(\"script\");\n  ld.type = \"application/ld+json\";\n  ld.text = JSON.stringify(buildProductSchema(window.product));\n  document.head.appendChild(ld);\n</script>",
+      "example_after": "<script type=\"application/ld+json\">\n{\"@context\": \"https://schema.org\", \"@type\": \"Product\",\n \"name\": {{ product.title | json }},\n \"offers\": {\"@type\": \"Offer\", \"price\": \"{{ product.selected_or_first_available_variant.price | divided_by: 100.0 }}\",\n   \"priceCurrency\": {{ cart.currency.iso_code | json }}}}\n</script>",
+      "faq": [
+        {
+          "q": "Does Google read JavaScript-injected JSON-LD?",
+          "a": "Google documents that it can, after rendering. It also cautions that dynamic markup can make Shopping crawls less reliable."
+        },
+        {
+          "q": "Do AI crawlers execute JavaScript?",
+          "a": "Most AI vendors do not document JavaScript rendering for their crawlers. Treat server-rendered HTML as the only safe assumption."
+        },
+        {
+          "q": "Is Shopify Hydrogen affected?",
+          "a": "Only if the markup is built on the client. Hydrogen renders on the server by default, so include the JSON-LD in the server-rendered route output."
+        }
+      ],
+      "related_slugs": [
+        "no-product-jsonld-on-product-pages",
+        "waf-bot-protection-blocks-ai-crawlers",
+        "shopify-products-json-unavailable"
+      ],
+      "test_predicate": {
+        "type": "automated",
+        "detector_code": "no_product_jsonld",
+        "scope": "sku",
+        "expression": "no application/ld+json block on the product page yields a node whose @type includes Product (searching @graph, arrays and nesting) AND no block failed to parse",
+        "engine": "AgentCartFix passive scanner vf-score-1.1"
+      },
+      "playbook_url": "https://agentcartfix.com/directory/javascript-only-rendered-jsonld"
+    },
+    {
+      "id": "ACF-023",
+      "slug": "opengraph-price-conflicts-schema",
+      "title": "Open Graph og:price Conflicts With Schema.org Offer",
+      "category": "markup-integrity",
+      "category_label": "Structured Data Integrity",
+      "severity": "medium",
+      "surfaces": [
+        "ChatGPT shopping",
+        "Perplexity shopping",
+        "Microsoft Copilot"
+      ],
+      "summary": "Shopify themes print og:price:amount and og:price:currency meta tags alongside JSON-LD. When they show a different price or format, any consumer reading both gets contradictory facts about the same product.",
+      "symptom": "Link previews and some tools show a different price from the JSON-LD, for example og:price:amount says 1,299.00 while the Offer says 1199.00, or Open Graph shows the lowest variant price only.",
+      "cause": "Shopify themes typically generate Open Graph product tags in a meta-tags snippet using product.price (the lowest variant price) with money_without_currency, which may include thousands separators. The JSON-LD is maintained separately, so the two drift when prices, defaults or formatting change.",
+      "detect_steps": [
+        "curl -s https://STORE/products/HANDLE | grep -Ei 'og:price|product:price' to read the Open Graph price tags.",
+        "Compare their amount and currency with offers.price and priceCurrency for the default variant.",
+        "Check that the amount is a plain decimal without thousands separators."
+      ],
+      "fix_steps": [
+        "Generate og:price:amount from the same variant and number formatting used in JSON-LD.",
+        "Output og:price:currency as the ISO 4217 code of the presentment currency.",
+        "When the URL has ?variant=, make both Open Graph and JSON-LD reflect that variant, or both reflect the default."
+      ],
+      "example_before": "<meta property=\"og:price:amount\" content=\"1,299.00\">\n<meta property=\"og:price:currency\" content=\"USD\">\n...\n\"offers\": {\"@type\": \"Offer\", \"price\": \"1199.00\", \"priceCurrency\": \"USD\"}",
+      "example_after": "<meta property=\"og:price:amount\" content=\"1199.00\">\n<meta property=\"og:price:currency\" content=\"USD\">\n...\n\"offers\": {\"@type\": \"Offer\", \"price\": \"1199.00\", \"priceCurrency\": \"USD\"}",
+      "faq": [
+        {
+          "q": "Which one do AI agents use?",
+          "a": "It varies and is not generally documented. Keeping both consistent removes the question."
+        },
+        {
+          "q": "Are og:price tags part of the core Open Graph protocol?",
+          "a": "Price tags come from product-specific extensions used by platforms such as Facebook and Pinterest rather than the basic og:title/og:image set."
+        },
+        {
+          "q": "Should I just delete the Open Graph price?",
+          "a": "You can, but social and messaging previews use it. Aligning it is usually better than removing it."
+        }
+      ],
+      "related_slugs": [
+        "shopify-jsonld-offer-price-drift",
+        "price-formatted-as-currency-string",
+        "duplicate-product-jsonld-theme-and-app"
+      ],
+      "test_predicate": {
+        "type": "automated",
+        "detector_code": "price_mismatch",
+        "scope": "sku",
+        "expression": "ld.present AND price present AND (exists variant paired to its own Offer (by ?variant= id, then SKU unique on both sides) with abs(catalog.variant.price - offer.price) > 0.005 OR (catalog.variant_prices non-empty AND no JSON-LD offer price is within 0.005 of any catalog variant price))",
+        "engine": "AgentCartFix passive scanner vf-score-1.1"
+      },
+      "playbook_url": "https://agentcartfix.com/directory/opengraph-price-conflicts-schema"
+    },
+    {
+      "id": "ACF-024",
+      "slug": "variant-url-parameter-duplicate-offers",
+      "title": "?variant= URLs, Canonicals and Duplicate Offers",
+      "category": "markup-integrity",
+      "category_label": "Structured Data Integrity",
+      "severity": "medium",
+      "surfaces": [
+        "Google Search",
+        "Google Merchant Center",
+        "ChatGPT shopping"
+      ],
+      "summary": "Shopify serves the same product at /products/HANDLE, ?variant=ID and /collections/X/products/HANDLE. If each URL describes offers differently, crawlers see duplicate or conflicting offers for one item.",
+      "symptom": "Search Console lists many duplicate product URLs, Merchant Center links point to variant URLs whose markup shows the default variant, or agents cite a collection-path URL with a different price.",
+      "cause": "Shopify sets the canonical to /products/HANDLE, but the page content and JSON-LD may change with ?variant=. Collection-aware product links (/collections/X/products/HANDLE) create more paths to the same item. If the Offer url always points at the canonical while the feed links a variant URL, or the variant URL shows default-variant markup, the data stops lining up.",
+      "detect_steps": [
+        "Fetch /products/HANDLE, /products/HANDLE?variant=ID and /collections/X/products/HANDLE and compare canonical tags and JSON-LD Offers.",
+        "Confirm the variant URL's markup reflects the selected variant's price and availability.",
+        "Check which URL your Merchant Center feed uses as link for each variant."
+      ],
+      "fix_steps": [
+        "Keep the canonical on /products/HANDLE for all variant and collection paths.",
+        "Describe all variants on the canonical page (Offer per variant or ProductGroup), each with url set to /products/HANDLE?variant=ID.",
+        "Switch internal links to /products/HANDLE where your theme offers that option.",
+        "Make sure each feed link points at a URL whose markup includes that variant's Offer."
+      ],
+      "example_before": "<link rel=\"canonical\" href=\"https://store.example/products/sneaker\">\n<!-- URL: /products/sneaker?variant=222 (size 11, out of stock) -->\n\"offers\": {\"@type\": \"Offer\", \"price\": \"120.00\",\n  \"availability\": \"https://schema.org/InStock\",\n  \"url\": \"https://store.example/products/sneaker\"}",
+      "example_after": "<link rel=\"canonical\" href=\"https://store.example/products/sneaker\">\n\"offers\": [\n  {\"@type\": \"Offer\", \"sku\": \"SN-10\", \"price\": \"120.00\", \"availability\": \"https://schema.org/InStock\",\n   \"url\": \"https://store.example/products/sneaker?variant=111\"},\n  {\"@type\": \"Offer\", \"sku\": \"SN-11\", \"price\": \"120.00\", \"availability\": \"https://schema.org/OutOfStock\",\n   \"url\": \"https://store.example/products/sneaker?variant=222\"}\n]",
+      "faq": [
+        {
+          "q": "Should each variant URL be canonical to itself?",
+          "a": "Shopify canonicalizes variants to the product URL by default, which is a reasonable setup when the canonical page describes every variant."
+        },
+        {
+          "q": "Do Shopify Markets add more duplicates?",
+          "a": "Market subfolders or domains are separate localized URLs linked with hreflang. Each should be self-consistent for its own currency rather than canonicalized to another market."
+        },
+        {
+          "q": "Are collection-path URLs harmful?",
+          "a": "They canonicalize to /products/HANDLE, but linking directly to the canonical path reduces duplicate crawling."
+        }
+      ],
+      "related_slugs": [
+        "productgroup-variants-missing-gtin",
+        "missing-pricecurrency-shopify-markets",
+        "merchant-center-feed-vs-onpage-mismatch"
+      ],
+      "test_predicate": {
+        "type": "manual",
+        "detector_code": null,
+        "scope": null,
+        "expression": "not auto-detected by the passive scanner; apply the detect steps in order",
+        "steps": [
+          "Fetch /products/HANDLE, /products/HANDLE?variant=ID and /collections/X/products/HANDLE and compare canonical tags and JSON-LD Offers.",
+          "Confirm the variant URL's markup reflects the selected variant's price and availability.",
+          "Check which URL your Merchant Center feed uses as link for each variant."
+        ]
+      },
+      "playbook_url": "https://agentcartfix.com/directory/variant-url-parameter-duplicate-offers"
+    },
+    {
+      "id": "ACF-025",
+      "slug": "aggregaterating-without-visible-reviews",
+      "title": "AggregateRating Markup Without Visible Reviews",
+      "category": "markup-integrity",
+      "category_label": "Structured Data Integrity",
+      "severity": "medium",
+      "surfaces": [
+        "Google Search",
+        "ChatGPT shopping",
+        "Perplexity shopping"
+      ],
+      "summary": "Rating markup must describe reviews shoppers can see on the page. Hard-coded, imported or zero-count AggregateRating values violate Google's guidelines and give agents false social proof to repeat.",
+      "symptom": "Every product shows ratingValue 5 with the same reviewCount, products with no reviews carry ratings, or the review widget loads on the page with numbers that differ from the markup.",
+      "cause": "Themes sometimes ship demo rating markup, review apps output ratings even when the visible widget is hidden, and migrations import counts from another platform without the reviews themselves. Google's guidelines require structured data to represent content visible to users, and AggregateRating needs ratingValue plus ratingCount or reviewCount. Markup that misrepresents page content can lead to a manual action.",
+      "detect_steps": [
+        "Compare aggregateRating.ratingValue and reviewCount with the review widget on the same page.",
+        "Look for identical rating values across many unrelated products.",
+        "Flag ratings on products whose visible review count is zero or whose widget is disabled."
+      ],
+      "fix_steps": [
+        "Output AggregateRating only when at least one review is visible on the page.",
+        "Source the numbers from the same data the visible widget uses, ideally from one app.",
+        "Remove demo or hard-coded rating snippets from the theme.",
+        "Do not mark up ratings collected for your store as a whole on individual product pages."
+      ],
+      "example_before": "\"aggregateRating\": {\n  \"@type\": \"AggregateRating\",\n  \"ratingValue\": \"5\",\n  \"reviewCount\": \"0\"\n}",
+      "example_after": "\"aggregateRating\": {\n  \"@type\": \"AggregateRating\",\n  \"ratingValue\": \"4.4\",\n  \"reviewCount\": \"27\",\n  \"bestRating\": \"5\"\n}",
+      "faq": [
+        {
+          "q": "Is a product with no reviews allowed to have AggregateRating?",
+          "a": "No. Without reviews there is nothing to aggregate, and the markup would not represent page content."
+        },
+        {
+          "q": "Do self-serving review rules apply to products?",
+          "a": "Google's self-serving review restriction targets LocalBusiness and Organization markup about the business itself. Product reviews are allowed when they are genuine and visible."
+        },
+        {
+          "q": "Can I show reviews imported from another site?",
+          "a": "Check Google's review snippet guidelines and your review app's terms. At minimum, the reviews must be visible on the page that carries the markup."
+        }
+      ],
+      "related_slugs": [
+        "duplicate-product-jsonld-theme-and-app",
+        "no-product-jsonld-on-product-pages"
+      ],
+      "test_predicate": {
+        "type": "manual",
+        "detector_code": null,
+        "scope": null,
+        "expression": "not auto-detected by the passive scanner; apply the detect steps in order",
+        "steps": [
+          "Compare aggregateRating.ratingValue and reviewCount with the review widget on the same page.",
+          "Look for identical rating values across many unrelated products.",
+          "Flag ratings on products whose visible review count is zero or whose widget is disabled."
+        ]
+      },
+      "playbook_url": "https://agentcartfix.com/directory/aggregaterating-without-visible-reviews"
+    },
+    {
+      "id": "ACF-026",
+      "slug": "metafield-repair-vs-theme-liquid-edits",
+      "title": "Reversible Metafield Repair vs Theme Liquid Edits",
+      "category": "markup-integrity",
+      "category_label": "Structured Data Integrity",
+      "severity": "low",
+      "surfaces": [
+        "Google Search",
+        "Google Merchant Center"
+      ],
+      "summary": "Hand-editing theme Liquid fixes structured data until the next theme update or switch. Storing repaired data in product metafields keeps it with the product, but it still needs one output point in the theme.",
+      "symptom": "A developer fixed the JSON-LD last year, the theme was updated, and every issue came back. Nobody can tell which version of the markup was live when a Merchant Center issue started.",
+      "cause": "Shopify theme updates install a new theme version, and customizations made directly in theme files must be reapplied. Edits are hard to audit and roll back. Product metafields live on the product resource, survive theme changes, and can be versioned by snapshotting their previous value, but a metafield does nothing until a theme block, snippet or app embed renders it.",
+      "detect_steps": [
+        "In the theme editor, compare your live theme's product snippet with the stock version of the same theme to find manual edits.",
+        "List which apps and snippets output JSON-LD and whether any read from metafields.",
+        "Check whether a rollback path exists for the last structured data change."
+      ],
+      "fix_steps": [
+        "Keep data (prices, identifiers, policies) in the catalog and metafields, and keep the theme snippet that renders it as small as possible.",
+        "Snapshot metafield values before every change so a single write can restore them.",
+        "Render metafield JSON-LD from one theme block or app embed, so a theme update requires re-adding one line, not re-doing the logic.",
+        "Validate the rendered page, not just the stored metafield, after every change."
+      ],
+      "example_before": "{% comment %} product-schema.liquid, edited by hand {% endcomment %}\n\"price\": \"{{ product.price | money_without_currency }}\",\n\"availability\": \"https://schema.org/InStock\",",
+      "example_after": "{% comment %} product-schema.liquid {% endcomment %}\n{%- if product.metafields.verifiedfix.jsonld -%}\n<script type=\"application/ld+json\">{{ product.metafields.verifiedfix.jsonld }}</script>\n{%- endif -%}",
+      "faq": [
+        {
+          "q": "Do metafields survive a theme switch?",
+          "a": "Yes, they are stored on the product, not in the theme. The new theme still needs to render them."
+        },
+        {
+          "q": "How do I roll back a metafield change?",
+          "a": "Restore the snapshot taken before the write, or delete the metafield if it did not exist before."
+        },
+        {
+          "q": "Is editing Liquid ever the right choice?",
+          "a": "For logic that belongs to presentation, yes. For data that must stay correct across theme changes, metafields or the catalog itself are more durable."
+        }
+      ],
+      "related_slugs": [
+        "no-product-jsonld-on-product-pages",
+        "duplicate-product-jsonld-theme-and-app",
+        "invalid-json-in-liquid-ld-json"
+      ],
+      "test_predicate": {
+        "type": "manual",
+        "detector_code": null,
+        "scope": null,
+        "expression": "not auto-detected by the passive scanner; apply the detect steps in order",
+        "steps": [
+          "In the theme editor, compare your live theme's product snippet with the stock version of the same theme to find manual edits.",
+          "List which apps and snippets output JSON-LD and whether any read from metafields.",
+          "Check whether a rollback path exists for the last structured data change."
+        ]
+      },
+      "playbook_url": "https://agentcartfix.com/directory/metafield-repair-vs-theme-liquid-edits"
+    },
+    {
+      "id": "ACF-027",
+      "slug": "missing-offer-shipping-details",
+      "title": "Missing OfferShippingDetails in Product Offers",
+      "category": "policies",
+      "category_label": "Shipping, Returns & Seller",
+      "severity": "high",
+      "surfaces": [
+        "Google Search",
+        "Google Merchant Center",
+        "ChatGPT shopping"
+      ],
+      "summary": "Shipping cost and delivery time are key shopping decisions, yet most Shopify product markup omits shippingDetails. Agents then cannot answer 'how much is shipping' or 'when will it arrive' from your page.",
+      "symptom": "Rich result reports list shippingDetails as a missing recommended field, and AI answers say shipping costs are unknown even though your shipping page lists clear rates.",
+      "cause": "Shopify shipping rates live in admin shipping profiles, and Liquid does not expose those rates to the product template, so themes cannot output them automatically. Schema.org models shipping with OfferShippingDetails: shippingRate (MonetaryAmount), shippingDestination (DefinedRegion with addressCountry) and deliveryTime (ShippingDeliveryTime with handlingTime and transitTime ranges in days).",
+      "detect_steps": [
+        "Check each Offer for shippingDetails and, inside it, shippingRate, shippingDestination and deliveryTime.",
+        "Compare any stated rate with your Shopify shipping profile and the shipping policy page (/policies/shipping-policy).",
+        "Confirm Merchant Center account shipping settings match what the page claims."
+      ],
+      "fix_steps": [
+        "Collect per-destination rates and handling/transit times from your shipping settings and fulfillment reality.",
+        "Add shippingDetails to each Offer, one OfferShippingDetails per destination country or region.",
+        "Express times as QuantitativeValue ranges with unitCode DAY.",
+        "Keep the same values in Merchant Center shipping settings to avoid contradictions."
+      ],
+      "example_before": "\"offers\": {\n  \"@type\": \"Offer\",\n  \"price\": \"45.00\",\n  \"priceCurrency\": \"USD\"\n}",
+      "example_after": "\"offers\": {\n  \"@type\": \"Offer\", \"price\": \"45.00\", \"priceCurrency\": \"USD\",\n  \"shippingDetails\": {\n    \"@type\": \"OfferShippingDetails\",\n    \"shippingRate\": {\"@type\": \"MonetaryAmount\", \"value\": \"0\", \"currency\": \"USD\"},\n    \"shippingDestination\": {\"@type\": \"DefinedRegion\", \"addressCountry\": \"US\"},\n    \"deliveryTime\": {\"@type\": \"ShippingDeliveryTime\",\n      \"handlingTime\": {\"@type\": \"QuantitativeValue\", \"minValue\": 0, \"maxValue\": 1, \"unitCode\": \"DAY\"},\n      \"transitTime\": {\"@type\": \"QuantitativeValue\", \"minValue\": 2, \"maxValue\": 5, \"unitCode\": \"DAY\"}}\n  }\n}",
+      "faq": [
+        {
+          "q": "Can I state free shipping only above a threshold?",
+          "a": "Schema.org can express conditions, and Google has documented threshold-related properties, but keep it simple and accurate. If the rate depends on order value, state the rate that applies to this item alone or use your Merchant Center settings."
+        },
+        {
+          "q": "Do I need one block per country?",
+          "a": "Use one OfferShippingDetails per destination with a distinct rate or delivery time; you can list several in an array."
+        },
+        {
+          "q": "Will Merchant Center use the page markup or account settings?",
+          "a": "Merchant Center shipping is configured in the account or feed. Make sure the page says the same thing so neither source looks wrong."
+        }
+      ],
+      "related_slugs": [
+        "missing-merchant-return-policy",
+        "seller-organization-markup-missing",
+        "openai-acp-product-feed-fields"
+      ],
+      "test_predicate": {
+        "type": "automated",
+        "detector_code": "missing_shipping_details",
+        "scope": "sku",
+        "expression": "ld.present AND no offer has a shippingDetails object (OfferShippingDetails)",
+        "engine": "AgentCartFix passive scanner vf-score-1.1"
+      },
+      "playbook_url": "https://agentcartfix.com/directory/missing-offer-shipping-details"
+    },
+    {
+      "id": "ACF-028",
+      "slug": "missing-merchant-return-policy",
+      "title": "No hasMerchantReturnPolicy in Product Markup",
+      "category": "policies",
+      "category_label": "Shipping, Returns & Seller",
+      "severity": "high",
+      "surfaces": [
+        "Google Search",
+        "Google Merchant Center",
+        "ChatGPT shopping"
+      ],
+      "summary": "A refund policy page in prose is not machine-readable. Without hasMerchantReturnPolicy on the Offer or your Organization, agents cannot say whether returns are free or how long the window is.",
+      "symptom": "Your store has /policies/refund-policy, but product markup has no return information and validators list hasMerchantReturnPolicy as a missing recommended field.",
+      "cause": "Shopify stores return terms as policy text, which themes do not translate into structured data. Schema.org MerchantReturnPolicy describes returns with applicableCountry, returnPolicyCategory (finite window, unlimited window or not permitted), merchantReturnDays, returnMethod and returnFees. Google supports it on Offers and, as a store-wide default, on Organization markup.",
+      "detect_steps": [
+        "Check each Offer for hasMerchantReturnPolicy and the homepage Organization markup for a store-wide policy.",
+        "Read /policies/refund-policy and note window length, fees, method and countries.",
+        "Confirm Merchant Center return settings match the policy page."
+      ],
+      "fix_steps": [
+        "Translate your actual policy into a MerchantReturnPolicy: country, category, days, method and fees.",
+        "Attach it to Organization for a store-wide default, or to each Offer where it differs by product.",
+        "Use https://schema.org/MerchantReturnNotPermitted for final-sale items instead of omitting the policy."
+      ],
+      "example_before": "\"offers\": {\n  \"@type\": \"Offer\",\n  \"price\": \"130.00\",\n  \"priceCurrency\": \"USD\"\n}",
+      "example_after": "\"offers\": {\n  \"@type\": \"Offer\", \"price\": \"130.00\", \"priceCurrency\": \"USD\",\n  \"hasMerchantReturnPolicy\": {\n    \"@type\": \"MerchantReturnPolicy\",\n    \"applicableCountry\": \"US\",\n    \"returnPolicyCategory\": \"https://schema.org/MerchantReturnFiniteReturnWindow\",\n    \"merchantReturnDays\": 30,\n    \"returnMethod\": \"https://schema.org/ReturnByMail\",\n    \"returnFees\": \"https://schema.org/FreeReturn\"\n  }\n}",
+      "faq": [
+        {
+          "q": "Can I just link to my refund policy page?",
+          "a": "MerchantReturnPolicy has a merchantReturnLink property, but the structured fields are what let consumers read the terms without parsing prose."
+        },
+        {
+          "q": "Organization-level or Offer-level?",
+          "a": "Use Organization for a store-wide default and Offer-level policies for exceptions. Google documents both."
+        },
+        {
+          "q": "What about final-sale items?",
+          "a": "Mark them with returnPolicyCategory MerchantReturnNotPermitted so the restriction is explicit."
+        }
+      ],
+      "related_slugs": [
+        "incomplete-return-policy-country-fees",
+        "missing-offer-shipping-details",
+        "seller-organization-markup-missing"
+      ],
+      "test_predicate": {
+        "type": "automated",
+        "detector_code": "missing_return_policy",
+        "scope": "sku",
+        "expression": "ld.present AND neither any offer nor the Product has a hasMerchantReturnPolicy object",
+        "engine": "AgentCartFix passive scanner vf-score-1.1"
+      },
+      "playbook_url": "https://agentcartfix.com/directory/missing-merchant-return-policy"
+    },
+    {
+      "id": "ACF-029",
+      "slug": "incomplete-return-policy-country-fees",
+      "title": "Incomplete MerchantReturnPolicy: Country, Days and Fees",
+      "category": "policies",
+      "category_label": "Shipping, Returns & Seller",
+      "severity": "medium",
+      "surfaces": [
+        "Google Search",
+        "Google Merchant Center"
+      ],
+      "summary": "A MerchantReturnPolicy without applicableCountry, a valid returnPolicyCategory or merchantReturnDays for a finite window is reported as invalid, so the return terms you did mark up may not be used.",
+      "symptom": "Validators report missing applicableCountry or merchantReturnDays inside hasMerchantReturnPolicy, or the policy states '30 days' as text in a field that expects a number.",
+      "cause": "Partial implementations copy a minimal example and fill only some fields, or put free text where an enumeration or number is expected. Google requires applicableCountry and returnPolicyCategory, and merchantReturnDays when the category is a finite window. returnPolicyCountry can state where items are returned to when it differs from the sale country. When returnFees is ReturnShippingFees, returnShippingFeesAmount states the charge.",
+      "detect_steps": [
+        "Extract hasMerchantReturnPolicy and check applicableCountry (ISO 3166-1 alpha-2), returnPolicyCategory (a schema.org URL) and merchantReturnDays (an integer).",
+        "Check returnFees is a schema.org value and that ReturnShippingFees includes returnShippingFeesAmount.",
+        "Compare countries covered with the markets you sell to."
+      ],
+      "fix_steps": [
+        "Set applicableCountry to the country code, or a list of codes, the policy covers.",
+        "Use an enumeration URL for returnPolicyCategory and a bare integer for merchantReturnDays.",
+        "If you charge for returns, use ReturnShippingFees with returnShippingFeesAmount as a MonetaryAmount.",
+        "Add returnPolicyCountry if returns go to a different country than the buyer's."
+      ],
+      "example_before": "\"hasMerchantReturnPolicy\": {\n  \"@type\": \"MerchantReturnPolicy\",\n  \"returnPolicyCategory\": \"30 day returns\",\n  \"returnFees\": \"customer pays\"\n}",
+      "example_after": "\"hasMerchantReturnPolicy\": {\n  \"@type\": \"MerchantReturnPolicy\",\n  \"applicableCountry\": [\"US\", \"CA\"],\n  \"returnPolicyCountry\": \"US\",\n  \"returnPolicyCategory\": \"https://schema.org/MerchantReturnFiniteReturnWindow\",\n  \"merchantReturnDays\": 30,\n  \"returnMethod\": \"https://schema.org/ReturnByMail\",\n  \"returnFees\": \"https://schema.org/ReturnShippingFees\",\n  \"returnShippingFeesAmount\": {\"@type\": \"MonetaryAmount\", \"value\": \"6.95\", \"currency\": \"USD\"}\n}",
+      "faq": [
+        {
+          "q": "Can one policy cover several countries?",
+          "a": "Yes, applicableCountry accepts a list. Use separate policies only where the terms actually differ."
+        },
+        {
+          "q": "Is merchantReturnDays needed for unlimited windows?",
+          "a": "No. With MerchantReturnUnlimitedWindow there is no day count; it is needed for finite windows."
+        },
+        {
+          "q": "Where does restocking fee information go?",
+          "a": "Schema.org has restockingFee on MerchantReturnPolicy. Include it only if you actually charge one."
+        }
+      ],
+      "related_slugs": [
+        "missing-merchant-return-policy",
+        "missing-offer-shipping-details"
+      ],
+      "test_predicate": {
+        "type": "automated",
+        "detector_code": "missing_return_policy",
+        "scope": "sku",
+        "expression": "ld.present AND neither any offer nor the Product has a hasMerchantReturnPolicy object",
+        "engine": "AgentCartFix passive scanner vf-score-1.1"
+      },
+      "playbook_url": "https://agentcartfix.com/directory/incomplete-return-policy-country-fees"
+    },
+    {
+      "id": "ACF-030",
+      "slug": "seller-organization-markup-missing",
+      "title": "Missing Seller and Organization Markup for DTC Stores",
+      "category": "policies",
+      "category_label": "Shipping, Returns & Seller",
+      "severity": "low",
+      "surfaces": [
+        "Google Search",
+        "ChatGPT shopping",
+        "Perplexity shopping"
+      ],
+      "summary": "Without Organization markup and an Offer seller, agents have to infer who sells the product, which matters for brands also sold on marketplaces. A clear seller also anchors store-wide return policies.",
+      "symptom": "Agents attribute your product to a marketplace reseller, or describe the seller with an outdated name. Your homepage has no Organization JSON-LD with name, url and logo.",
+      "cause": "Many themes output WebSite markup on the homepage but no Organization, and product Offers have no seller. Schema.org Offer.seller accepts an Organization or Person; Organization can carry name, url, logo, sameAs, contactPoint and a store-wide hasMerchantReturnPolicy. Agent feeds such as the OpenAI ACP product feed also ask for seller information.",
+      "detect_steps": [
+        "Check the homepage for an Organization (or OnlineStore, a schema.org subtype) node with name, url and logo.",
+        "Check product Offers for seller, either inline or as an @id reference to the Organization.",
+        "Verify sameAs links point to your own official profiles."
+      ],
+      "fix_steps": [
+        "Add Organization markup to the homepage with a stable @id such as https://STORE/#organization.",
+        "Reference it from each Offer: \"seller\": {\"@id\": \"https://STORE/#organization\"}.",
+        "Attach a store-wide hasMerchantReturnPolicy to the Organization if your terms are uniform."
+      ],
+      "example_before": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"WebSite\",\n  \"name\": \"Harbor\",\n  \"url\": \"https://store.example/\"\n}",
+      "example_after": "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Organization\",\n  \"@id\": \"https://store.example/#organization\",\n  \"name\": \"Harbor Goods\",\n  \"url\": \"https://store.example/\",\n  \"logo\": \"https://store.example/logo.png\",\n  \"sameAs\": [\"https://www.instagram.com/harborgoods\"]\n}",
+      "faq": [
+        {
+          "q": "Should I use OnlineStore instead of Organization?",
+          "a": "OnlineStore is a schema.org subtype of Organization, and Google documents it in its organization guidance. Either works; be consistent."
+        },
+        {
+          "q": "Does seller need to be on every Offer?",
+          "a": "It is optional but cheap when it is an @id reference, and it removes ambiguity about who sells the item."
+        },
+        {
+          "q": "Does Organization markup affect ranking?",
+          "a": "No ranking effect should be assumed. It helps consumers identify the business behind the site."
+        }
+      ],
+      "related_slugs": [
+        "missing-merchant-return-policy",
+        "missing-brand-in-product-schema",
+        "product-nested-in-jsonld-graph"
+      ],
+      "test_predicate": {
+        "type": "manual",
+        "detector_code": null,
+        "scope": null,
+        "expression": "not auto-detected by the passive scanner; apply the detect steps in order",
+        "steps": [
+          "Check the homepage for an Organization (or OnlineStore, a schema.org subtype) node with name, url and logo.",
+          "Check product Offers for seller, either inline or as an @id reference to the Organization.",
+          "Verify sameAs links point to your own official profiles."
+        ]
+      },
+      "playbook_url": "https://agentcartfix.com/directory/seller-organization-markup-missing"
+    },
+    {
+      "id": "ACF-031",
+      "slug": "robots-txt-blocks-ai-search-crawlers",
+      "title": "robots.txt Blocks OAI-SearchBot, PerplexityBot or ClaudeBot",
+      "category": "crawler-access",
+      "category_label": "AI Crawler Access",
+      "severity": "critical",
+      "surfaces": [
+        "ChatGPT shopping",
+        "Perplexity shopping",
+        "Microsoft Copilot"
+      ],
+      "summary": "A copy-pasted 'block AI bots' list often disallows search and retrieval crawlers such as OAI-SearchBot and PerplexityBot, not just training crawlers, removing your pages from the systems that power AI shopping answers.",
+      "symptom": "Your products never appear as cited sources in ChatGPT search or Perplexity answers, while competitors do. robots.txt contains Disallow: / under OAI-SearchBot, PerplexityBot or a broad User-agent list.",
+      "cause": "Blocklists circulated online group every AI-related user agent together. Under RFC 9309 a crawler obeys the group whose user-agent line matches it most specifically, and falls back to User-agent: * only if no group names it; so a named group with Disallow: / blocks that crawler regardless of your * rules. OpenAI documents OAI-SearchBot as the crawler for ChatGPT search features, and Perplexity documents PerplexityBot as its search indexer.",
+      "detect_steps": [
+        "curl -s https://STORE/robots.txt and list every User-agent group and its rules.",
+        "For GPTBot, OAI-SearchBot, ClaudeBot and PerplexityBot, find the group that applies to each (exact name match first, otherwise *) and test /products/HANDLE against it.",
+        "Remember the most specific Allow/Disallow path match wins within a group, and Allow wins a tie."
+      ],
+      "fix_steps": [
+        "Decide per crawler: you can keep training crawlers blocked while allowing search and retrieval crawlers.",
+        "Remove OAI-SearchBot and PerplexityBot from Disallow: / groups if you want visibility in those search experiences.",
+        "Keep Disallow rules for cart, checkout and account paths inside every named group, since named groups do not inherit the * rules."
+      ],
+      "example_before": "User-agent: GPTBot\nUser-agent: OAI-SearchBot\nUser-agent: PerplexityBot\nUser-agent: ClaudeBot\nDisallow: /\n\nUser-agent: *\nDisallow: /cart\nDisallow: /checkout",
+      "example_after": "User-agent: GPTBot\nUser-agent: ClaudeBot\nDisallow: /\n\nUser-agent: OAI-SearchBot\nUser-agent: PerplexityBot\nDisallow: /cart\nDisallow: /checkout\n\nUser-agent: *\nDisallow: /cart\nDisallow: /checkout",
+      "faq": [
+        {
+          "q": "Does blocking GPTBot also block ChatGPT search?",
+          "a": "No. OpenAI documents GPTBot and OAI-SearchBot as separate user agents controlled independently."
+        },
+        {
+          "q": "Does allowing a crawler guarantee my products appear?",
+          "a": "No. Allowing access only removes a barrier; selection and ranking are up to each platform."
+        },
+        {
+          "q": "Are user-agent names case-sensitive?",
+          "a": "RFC 9309 says user-agent matching is case-insensitive, but path matching in rules is case-sensitive."
+        }
+      ],
+      "related_slugs": [
+        "ai-training-vs-retrieval-crawler-tokens",
+        "shopify-robots-txt-liquid-overrides",
+        "waf-bot-protection-blocks-ai-crawlers"
+      ],
+      "test_predicate": {
+        "type": "automated",
+        "detector_code": "ai_crawler_blocked",
+        "scope": "site",
+        "expression": "robots.txt (status 200) disallows any sampled product path for a user-agent in [GPTBot, OAI-SearchBot, ClaudeBot, Claude-SearchBot, PerplexityBot]",
+        "engine": "AgentCartFix passive scanner vf-score-1.1"
+      },
+      "playbook_url": "https://agentcartfix.com/directory/robots-txt-blocks-ai-search-crawlers"
+    },
+    {
+      "id": "ACF-032",
+      "slug": "ai-training-vs-retrieval-crawler-tokens",
+      "title": "AI Training vs Search vs User-Triggered Crawler Tokens",
+      "category": "crawler-access",
+      "category_label": "AI Crawler Access",
+      "severity": "medium",
+      "surfaces": [
+        "ChatGPT shopping",
+        "Perplexity shopping",
+        "Google AI Mode"
+      ],
+      "summary": "AI vendors publish separate tokens for model training, search indexing and user-triggered fetches. Merchants who want to opt out of training while staying visible in AI search need to target each one.",
+      "symptom": "The team wants to block training use of product content but keep products discoverable in AI shopping answers, and is unsure which user agents to name.",
+      "cause": "OpenAI documents GPTBot (training), OAI-SearchBot (ChatGPT search) and ChatGPT-User (actions triggered by a user). Anthropic documents ClaudeBot (training), Claude-SearchBot (search quality) and Claude-User (user-requested fetches). Perplexity documents PerplexityBot (search indexing, stated as not used for foundation model training) and Perplexity-User. Google uses the Google-Extended token for Gemini training and grounding, separate from Search. Vendors state that user-triggered fetchers may not follow robots.txt the same way as automatic crawlers, so check each vendor's current page.",
+      "detect_steps": [
+        "List which of these tokens your robots.txt names and what each group allows.",
+        "Check each vendor's published crawler documentation for the current list of tokens, since vendors add and rename them.",
+        "Check server or CDN logs for these user agents and verify them against published IP ranges before trusting the header."
+      ],
+      "fix_steps": [
+        "Write separate groups: training tokens (GPTBot, ClaudeBot, Google-Extended) as you choose, search tokens (OAI-SearchBot, Claude-SearchBot, PerplexityBot) allowed to product pages.",
+        "Keep cart, checkout and account paths disallowed for every group.",
+        "Review the list periodically; new tokens are not covered by rules that name only old ones."
+      ],
+      "example_before": "User-agent: *\nDisallow: /",
+      "example_after": "User-agent: GPTBot\nUser-agent: ClaudeBot\nUser-agent: Google-Extended\nDisallow: /\n\nUser-agent: OAI-SearchBot\nUser-agent: Claude-SearchBot\nUser-agent: PerplexityBot\nDisallow: /checkout\n\nUser-agent: *\nDisallow: /checkout",
+      "faq": [
+        {
+          "q": "Is PerplexityBot a training crawler?",
+          "a": "Perplexity documents it as a crawler for surfacing and linking sites in its search results and states it is not used to crawl content for AI foundation models."
+        },
+        {
+          "q": "Can I block ChatGPT-User with robots.txt?",
+          "a": "OpenAI describes ChatGPT-User as acting on user requests and notes robots.txt may not apply in the same way. Check OpenAI's current documentation."
+        },
+        {
+          "q": "What about Copilot?",
+          "a": "Microsoft Copilot draws on Bing search results, so Bingbot access governs that path rather than a separate Copilot token."
+        }
+      ],
+      "related_slugs": [
+        "robots-txt-blocks-ai-search-crawlers",
+        "google-extended-does-not-control-search",
+        "waf-bot-protection-blocks-ai-crawlers"
+      ],
+      "test_predicate": {
+        "type": "automated",
+        "detector_code": "ai_crawler_blocked",
+        "scope": "site",
+        "expression": "robots.txt (status 200) disallows any sampled product path for a user-agent in [GPTBot, OAI-SearchBot, ClaudeBot, Claude-SearchBot, PerplexityBot]",
+        "engine": "AgentCartFix passive scanner vf-score-1.1"
+      },
+      "playbook_url": "https://agentcartfix.com/directory/ai-training-vs-retrieval-crawler-tokens"
+    },
+    {
+      "id": "ACF-033",
+      "slug": "google-extended-does-not-control-search",
+      "title": "Google-Extended Does Not Control Google Search or AI Mode",
+      "category": "crawler-access",
+      "category_label": "AI Crawler Access",
+      "severity": "medium",
+      "surfaces": [
+        "Google Search",
+        "Google AI Mode",
+        "Google Merchant Center"
+      ],
+      "summary": "Google-Extended controls use of your content for Gemini training and grounding, not crawling for Google Search. AI Overviews and AI Mode are Search features governed by Googlebot and normal Search controls.",
+      "symptom": "A merchant disallows Google-Extended expecting to leave AI Overviews, or blocks Googlebot to stop AI training and loses Search and Shopping visibility instead.",
+      "cause": "Google documents Google-Extended as a standalone product token, not a separate crawler: crawling is done by existing Google user agents, and the token only tells Google whether content may be used for Gemini model training and grounding. Google states it does not affect inclusion or ranking in Google Search. AI features in Search use Search crawling, so the relevant controls are Googlebot access and snippet controls such as nosnippet and max-snippet. Google Shopping crawls also use Storebot-Google.",
+      "detect_steps": [
+        "Check robots.txt for groups naming Googlebot, Storebot-Google or Google-Extended and what they disallow.",
+        "Use Search Console URL Inspection to confirm product pages are crawlable and indexable by Googlebot.",
+        "Look for nosnippet or max-snippet robots meta values that unintentionally restrict product snippets."
+      ],
+      "fix_steps": [
+        "Never block Googlebot or Storebot-Google on product pages if you want Search and Shopping visibility.",
+        "Use Google-Extended only for the Gemini training and grounding decision.",
+        "If you want to limit how content appears in Search features, use Google's documented snippet controls and accept they apply to Search snippets generally."
+      ],
+      "example_before": "# intended: opt out of AI Overviews\nUser-agent: Googlebot\nDisallow: /products/",
+      "example_after": "# opt out of Gemini training and grounding only\nUser-agent: Google-Extended\nDisallow: /\n\nUser-agent: Googlebot\nDisallow: /checkout",
+      "faq": [
+        {
+          "q": "Will blocking Google-Extended remove me from AI Overviews?",
+          "a": "No. Google states Google-Extended does not affect Search, and AI Overviews are a Search feature."
+        },
+        {
+          "q": "Is there a Google-Extended user agent in my logs?",
+          "a": "No. It is a robots.txt product token only; the requests come from existing Google crawlers."
+        },
+        {
+          "q": "What is Storebot-Google?",
+          "a": "A Google crawler used for shopping-related crawling, such as checking product pages. Blocking it can affect Shopping surfaces."
+        }
+      ],
+      "related_slugs": [
+        "ai-training-vs-retrieval-crawler-tokens",
+        "robots-txt-blocks-ai-search-crawlers",
+        "merchant-center-feed-vs-onpage-mismatch"
+      ],
+      "test_predicate": {
+        "type": "manual",
+        "detector_code": null,
+        "scope": null,
+        "expression": "not auto-detected by the passive scanner; apply the detect steps in order",
+        "steps": [
+          "Check robots.txt for groups naming Googlebot, Storebot-Google or Google-Extended and what they disallow.",
+          "Use Search Console URL Inspection to confirm product pages are crawlable and indexable by Googlebot.",
+          "Look for nosnippet or max-snippet robots meta values that unintentionally restrict product snippets."
+        ]
+      },
+      "playbook_url": "https://agentcartfix.com/directory/google-extended-does-not-control-search"
+    },
+    {
+      "id": "ACF-034",
+      "slug": "robots-txt-unreachable-server-errors",
+      "title": "robots.txt Unreachable: 5xx, Timeouts and Redirect Loops",
+      "category": "crawler-access",
+      "category_label": "AI Crawler Access",
+      "severity": "high",
+      "surfaces": [
+        "Google Search",
+        "ChatGPT shopping",
+        "Perplexity shopping",
+        "Microsoft Copilot"
+      ],
+      "summary": "Under RFC 9309, a robots.txt that returns a server error or cannot be reached is treated as complete disallow. A flaky edge or misrouted domain can silently stop compliant crawlers from fetching any page.",
+      "symptom": "Crawl activity drops to zero for a domain, Search Console reports robots.txt fetch errors, or curl returns 5xx, a timeout or an endless redirect for /robots.txt while the homepage loads.",
+      "cause": "RFC 9309 distinguishes 'unavailable' (4xx, crawler may access everything) from 'unreachable' (5xx or network errors, crawler must assume complete disallow). Crawlers should follow at least five consecutive redirects. Typical causes are a custom domain pointed at the wrong origin, a headless frontend without a robots.txt route, a WAF challenging the file, or redirects between www and apex that loop.",
+      "detect_steps": [
+        "curl -sS -o /dev/null -w '%{http_code} %{redirect_url}\\n' https://STORE/robots.txt for each hostname you use (apex, www, market domains).",
+        "Follow redirects with curl -sIL and count hops; more than five or a loop is a failure.",
+        "Confirm the body is plain text robots rules, not an HTML error or challenge page.",
+        "Check Search Console's robots.txt report for fetch failures over time."
+      ],
+      "fix_steps": [
+        "Serve /robots.txt with HTTP 200 and text/plain on every hostname that serves product pages.",
+        "On headless storefronts, add an explicit robots.txt route.",
+        "Exempt /robots.txt from WAF challenges and rate limits.",
+        "Collapse redirect chains to a single hop to the canonical host."
+      ],
+      "example_before": "$ curl -sI https://store.example/robots.txt\nHTTP/2 503\ncontent-type: text/html",
+      "example_after": "$ curl -sI https://store.example/robots.txt\nHTTP/2 200\ncontent-type: text/plain; charset=utf-8",
+      "faq": [
+        {
+          "q": "What if robots.txt returns 404?",
+          "a": "Under RFC 9309 a 4xx means the file is unavailable and crawlers may access any resource, so a 404 does not block crawling."
+        },
+        {
+          "q": "How long do crawlers treat a 5xx as full disallow?",
+          "a": "RFC 9309 says that if robots.txt stays unreachable for a reasonably long period, for example 30 days, crawlers may treat it as unavailable or keep using a cached copy. Individual crawlers implement this differently."
+        },
+        {
+          "q": "Is there a size limit?",
+          "a": "RFC 9309 requires crawlers to parse at least 500 kibibytes; content beyond what a crawler parses may be ignored."
+        }
+      ],
+      "related_slugs": [
+        "waf-bot-protection-blocks-ai-crawlers",
+        "robots-txt-blocks-ai-search-crawlers",
+        "shopify-robots-txt-liquid-overrides"
+      ],
+      "test_predicate": {
+        "type": "automated",
+        "detector_code": "robots_unreachable",
+        "scope": "site",
+        "expression": "GET /robots.txt status NOT IN (200, 404)",
+        "engine": "AgentCartFix passive scanner vf-score-1.1"
+      },
+      "playbook_url": "https://agentcartfix.com/directory/robots-txt-unreachable-server-errors"
+    },
+    {
+      "id": "ACF-035",
+      "slug": "waf-bot-protection-blocks-ai-crawlers",
+      "title": "Cloudflare and WAF Bot Protection Blocking AI Crawlers",
+      "category": "crawler-access",
+      "category_label": "AI Crawler Access",
+      "severity": "high",
+      "surfaces": [
+        "ChatGPT shopping",
+        "Perplexity shopping",
+        "Microsoft Copilot",
+        "Google Search"
+      ],
+      "summary": "robots.txt can allow OAI-SearchBot while a CDN or WAF answers it with a 403 or a JavaScript challenge. Crawlers cannot solve challenges, so pages are effectively blocked despite a permissive robots.txt.",
+      "symptom": "robots.txt looks correct, but firewall logs show challenges or blocks for AI crawler user agents, and AI search tools report they cannot access your site.",
+      "cause": "CDN and WAF products, including Cloudflare, offer settings that block or challenge AI crawlers and generic bot traffic, and those settings are separate from robots.txt. Rate limits, country blocks and challenge modes apply to verified crawlers too unless explicitly exempted. This mostly affects headless storefronts and sites with their own proxy in front of the origin.",
+      "detect_steps": [
+        "In your CDN or WAF dashboard, filter security events by user agent (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot) and check the action taken.",
+        "Check bot management settings for an AI-crawler block toggle or managed rule.",
+        "Spoofed curl -A tests are not conclusive, because good WAFs verify crawlers by IP; use the vendor's published IP ranges (OpenAI publishes JSON lists for its crawlers) to check log entries."
+      ],
+      "fix_steps": [
+        "Decide which AI crawlers you want, then configure the WAF to allow those verified bots on product and catalog paths.",
+        "Exempt /robots.txt, /products.json, /llms.txt and sitemaps from challenge pages.",
+        "Keep protections on cart, checkout and account paths.",
+        "Re-check after CDN plan or rule changes, which can reset bot settings."
+      ],
+      "example_before": "GET /products/trail-jacket\nUser-Agent: Mozilla/5.0 (compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot)\n-> 403 Forbidden (managed challenge)",
+      "example_after": "GET /products/trail-jacket\nUser-Agent: Mozilla/5.0 (compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot)\n-> 200 OK (verified bot allowed)",
+      "faq": [
+        {
+          "q": "Does Shopify itself block AI crawlers?",
+          "a": "Shopify operates its own edge protections that merchants do not configure directly. If you see blocks on a standard Shopify domain, compare results and contact Shopify support with evidence."
+        },
+        {
+          "q": "Can I allowlist by user agent only?",
+          "a": "User agents are easy to fake. Prefer the CDN's verified-bot features or the vendor's published IP ranges."
+        },
+        {
+          "q": "Will this affect Google too?",
+          "a": "Overly aggressive rules can challenge Googlebot as well. Most WAFs have a verified search engine category; make sure it is allowed."
+        }
+      ],
+      "related_slugs": [
+        "robots-txt-unreachable-server-errors",
+        "robots-txt-blocks-ai-search-crawlers",
+        "shopify-products-json-unavailable"
+      ],
+      "test_predicate": {
+        "type": "automated",
+        "detector_code": "ai_crawler_blocked",
+        "scope": "site",
+        "expression": "robots.txt (status 200) disallows any sampled product path for a user-agent in [GPTBot, OAI-SearchBot, ClaudeBot, Claude-SearchBot, PerplexityBot]",
+        "engine": "AgentCartFix passive scanner vf-score-1.1"
+      },
+      "playbook_url": "https://agentcartfix.com/directory/waf-bot-protection-blocks-ai-crawlers"
+    },
+    {
+      "id": "ACF-036",
+      "slug": "shopify-robots-txt-liquid-overrides",
+      "title": "Shopify robots.txt.liquid Overrides Blocking Products",
+      "category": "crawler-access",
+      "category_label": "AI Crawler Access",
+      "severity": "medium",
+      "surfaces": [
+        "Google Search",
+        "ChatGPT shopping",
+        "Perplexity shopping"
+      ],
+      "summary": "Shopify lets themes override robots.txt with a robots.txt.liquid template. Over-broad custom rules, such as disallowing /collections or /products paths to control filters, can block product discovery.",
+      "symptom": "robots.txt on your store differs from Shopify's defaults, contains Disallow rules for /products, /collections or ?variant=, or lacks the Sitemap line.",
+      "cause": "The robots.txt.liquid template replaces Shopify's generated file. Developers add rules to stop filter or sort URL crawling and write them too broadly, or rebuild the file from scratch and drop the default groups. Shopify's documentation recommends iterating robots.default_groups so platform defaults are preserved.",
+      "detect_steps": [
+        "Check the theme code for templates/robots.txt.liquid.",
+        "Compare live /robots.txt with a store using default rules: look for added Disallow lines covering product or collection paths.",
+        "Confirm the Sitemap: line pointing to /sitemap.xml is present."
+      ],
+      "fix_steps": [
+        "Rebuild the template around robots.default_groups and add only narrow, intentional rules.",
+        "Limit filter-blocking rules to parameter patterns (for example /collections/*?*filter*) rather than whole directories.",
+        "Add named AI crawler groups only after deciding policy per crawler."
+      ],
+      "example_before": "User-agent: *\nDisallow: /collections\nDisallow: /products/*?variant=\nDisallow: /cart",
+      "example_after": "{% for group in robots.default_groups %}\n  {{- group.user_agent }}\n  {%- for rule in group.rules -%}\n    {{ rule }}\n  {%- endfor -%}\n  {%- if group.sitemap != blank -%}\n    {{ group.sitemap }}\n  {%- endif -%}\n{% endfor %}",
+      "faq": [
+        {
+          "q": "Is customizing robots.txt on Shopify supported?",
+          "a": "Yes, via the robots.txt.liquid theme template. Shopify warns that incorrect edits can reduce traffic."
+        },
+        {
+          "q": "Should ?variant= URLs be disallowed?",
+          "a": "Usually not. Disallowing them prevents crawlers from reading variant-specific pages that feeds may link to; canonical tags already consolidate them."
+        },
+        {
+          "q": "How do I revert to Shopify's defaults?",
+          "a": "Delete the robots.txt.liquid template, and Shopify serves its default file again."
+        }
+      ],
+      "related_slugs": [
+        "robots-txt-blocks-ai-search-crawlers",
+        "robots-txt-unreachable-server-errors",
+        "variant-url-parameter-duplicate-offers"
+      ],
+      "test_predicate": {
+        "type": "automated",
+        "detector_code": "ai_crawler_blocked",
+        "scope": "site",
+        "expression": "robots.txt (status 200) disallows any sampled product path for a user-agent in [GPTBot, OAI-SearchBot, ClaudeBot, Claude-SearchBot, PerplexityBot]",
+        "engine": "AgentCartFix passive scanner vf-score-1.1"
+      },
+      "playbook_url": "https://agentcartfix.com/directory/shopify-robots-txt-liquid-overrides"
+    },
+    {
+      "id": "ACF-037",
+      "slug": "shopify-products-json-unavailable",
+      "title": "Shopify /products.json Disabled, Password-Gated or Empty",
+      "category": "agent-discovery",
+      "category_label": "Feeds & Agent Discovery",
+      "severity": "high",
+      "surfaces": [
+        "ChatGPT shopping",
+        "Perplexity shopping",
+        "Microsoft Copilot"
+      ],
+      "summary": "Shopify storefronts normally answer /products.json with the published catalog. When it is password-gated, blocked by an app or WAF, or empty, tools that read it for a quick catalog view get nothing.",
+      "symptom": "https://STORE/products.json redirects to /password, returns 403 or 404, returns an HTML page, or returns {\"products\": []} although the store has published products.",
+      "cause": "The endpoint lists products published to the Online Store sales channel, paginated with limit (up to 250) and page parameters. It is a widely used storefront endpoint rather than a formally versioned API, and it fails when the store is password-protected, when an app or proxy blocks it, on headless setups without the Online Store channel, or when products are only published to other channels.",
+      "detect_steps": [
+        "curl -s -o /dev/null -w '%{http_code}\\n' 'https://STORE/products.json?limit=1'.",
+        "If 200, check that the products array is non-empty and that variants include price and available.",
+        "Compare the count against published products in admin (Online Store channel availability)."
+      ],
+      "fix_steps": [
+        "Remove storefront password protection once the store is live.",
+        "Publish products to the Online Store sales channel if they should be discoverable.",
+        "Exempt /products.json from WAF challenges and app-level blocking if you want tools to read it.",
+        "Provide official feeds (Merchant Center, agent feeds) as the primary channel; treat /products.json as a convenience."
+      ],
+      "example_before": "$ curl -sI \"https://store.example/products.json?limit=1\"\nHTTP/2 302\nlocation: https://store.example/password",
+      "example_after": "$ curl -s \"https://store.example/products.json?limit=1\"\n{\"products\": [{\"handle\": \"trail-jacket\",\n  \"variants\": [{\"id\": 111, \"sku\": \"TJ-S\", \"price\": \"129.00\", \"available\": true}]}]}",
+      "faq": [
+        {
+          "q": "Is exposing /products.json a security risk?",
+          "a": "It only lists data already public on product pages for published products. It does not expose inventory counts, costs or customer data."
+        },
+        {
+          "q": "Can I disable it?",
+          "a": "Shopify does not provide a simple admin toggle; some apps or proxies block it. Weigh that against tools that rely on it."
+        },
+        {
+          "q": "Does Shopify document /products.json?",
+          "a": "It is a long-standing storefront behavior rather than a versioned, documented API with stability guarantees, so do not build critical integrations on it alone."
+        }
+      ],
+      "related_slugs": [
+        "openai-acp-product-feed-fields",
+        "mcp-catalog-endpoint-for-agents",
+        "waf-bot-protection-blocks-ai-crawlers"
+      ],
+      "test_predicate": {
+        "type": "automated",
+        "detector_code": "catalog_feed_unavailable",
+        "scope": "site",
+        "expression": "GET /products.json?limit=N&page=1 is not 200 or returns an empty products array",
+        "engine": "AgentCartFix passive scanner vf-score-1.1"
+      },
+      "playbook_url": "https://agentcartfix.com/directory/shopify-products-json-unavailable"
+    },
+    {
+      "id": "ACF-038",
+      "slug": "llms-txt-commerce-catalog-summary",
+      "title": "llms.txt for Store and Catalog Summaries",
+      "category": "agent-discovery",
+      "category_label": "Feeds & Agent Discovery",
+      "severity": "low",
+      "surfaces": [
+        "ChatGPT shopping",
+        "Perplexity shopping"
+      ],
+      "summary": "llms.txt is a community proposal (llmstxt.org) for a Markdown file at /llms.txt that summarizes a site for language models. It is not a ratified standard, and no specific engine is confirmed to use it for shopping.",
+      "symptom": "/llms.txt returns 404, or returns a long dump of every product URL with no structure, or an HTML page.",
+      "cause": "The llms.txt proposal describes a Markdown file with an H1 site name, a short blockquote summary, optional notes, and H2 sections listing links with short descriptions, plus an Optional section for less important links. It is cheap to publish, but its value depends entirely on whether a given tool reads it, which most vendors do not document.",
+      "detect_steps": [
+        "curl -s https://STORE/llms.txt and confirm HTTP 200 with Markdown text.",
+        "Check structure: one H1, a blockquote summary, H2 sections with Markdown link lists.",
+        "Check that linked URLs (collections, policies, feeds) resolve and are current."
+      ],
+      "fix_steps": [
+        "Write a concise file: store name, what you sell, key collections, policy links (shipping, returns), and catalog feed URLs.",
+        "Keep facts consistent with your structured data and policies; do not put prices that change often into the file.",
+        "On Shopify, publishing at the root path may need a URL redirect to a hosted file; verify the final URL returns text."
+      ],
+      "example_before": "<!DOCTYPE html>\n<html><head><title>404 Not Found</title></head>...",
+      "example_after": "# Harbor Goods\n\n> Direct-to-consumer linen apparel and home textiles, shipped from the US.\n\n## Catalog\n- [Shirts](https://store.example/collections/shirts): linen shirts, sizes XS-XXL\n- [Bedding](https://store.example/collections/bedding): linen sheets and duvet covers\n\n## Policies\n- [Shipping](https://store.example/policies/shipping-policy)\n- [Returns](https://store.example/policies/refund-policy)",
+      "faq": [
+        {
+          "q": "Is llms.txt a web standard?",
+          "a": "No. It is a community proposal published at llmstxt.org, not an IETF or W3C standard."
+        },
+        {
+          "q": "Does adding llms.txt improve AI rankings?",
+          "a": "There is no documented evidence of that. Treat it as a low-cost, low-certainty addition."
+        },
+        {
+          "q": "Does llms.txt replace robots.txt?",
+          "a": "No. robots.txt controls crawler access; llms.txt is only a content summary and grants or denies nothing."
+        }
+      ],
+      "related_slugs": [
+        "agent-commerce-manifest-well-known",
+        "shopify-products-json-unavailable",
+        "mcp-catalog-endpoint-for-agents"
+      ],
+      "test_predicate": {
+        "type": "automated",
+        "detector_code": "missing_llms_txt",
+        "scope": "site",
+        "expression": "GET /llms.txt is not 200 or the body is blank",
+        "engine": "AgentCartFix passive scanner vf-score-1.1"
+      },
+      "playbook_url": "https://agentcartfix.com/directory/llms-txt-commerce-catalog-summary"
+    },
+    {
+      "id": "ACF-039",
+      "slug": "agent-commerce-manifest-well-known",
+      "title": "/.well-known/agent-commerce.json Discovery Manifest",
+      "category": "agent-discovery",
+      "category_label": "Feeds & Agent Discovery",
+      "severity": "low",
+      "surfaces": [
+        "ChatGPT shopping",
+        "Perplexity shopping"
+      ],
+      "summary": "AgentCartFix checks /.well-known/agent-commerce.json as a forward-looking pointer to your catalog feeds and policies. It is not a ratified or registered standard, so treat it as optional and low priority.",
+      "symptom": "/.well-known/agent-commerce.json returns 404. Agents and tools have no single machine-readable place to find your feeds, policy URLs and contact details.",
+      "cause": "RFC 8615 reserves the /.well-known/ path for site-wide metadata, but agent-commerce.json is not, to our knowledge, a registered well-known URI or an adopted specification, and no AI shopping surface is documented as reading it. AgentCartFix checks for it because a single discovery document is a cheap way to point any reader at authoritative data.",
+      "detect_steps": [
+        "curl -s https://STORE/.well-known/agent-commerce.json and check for HTTP 200 and valid JSON.",
+        "Verify every URL in the manifest resolves (feeds, llms.txt, policies).",
+        "Confirm the file is served with a JSON content type and is not challenged by a WAF."
+      ],
+      "fix_steps": [
+        "Publish a small JSON document listing store name, canonical URL, catalog feed URLs, llms.txt and policy URLs.",
+        "Keep it factual and stable; do not duplicate fast-changing data such as prices.",
+        "On Shopify, test whether the path can be served or redirected; some /.well-known paths may not be configurable on hosted storefronts."
+      ],
+      "example_before": "$ curl -sI https://store.example/.well-known/agent-commerce.json\nHTTP/2 404",
+      "example_after": "{\n  \"name\": \"Harbor Goods\",\n  \"url\": \"https://store.example/\",\n  \"catalog\": [\"https://store.example/products.json\"],\n  \"llms_txt\": \"https://store.example/llms.txt\",\n  \"policies\": {\n    \"shipping\": \"https://store.example/policies/shipping-policy\",\n    \"returns\": \"https://store.example/policies/refund-policy\"\n  }\n}",
+      "faq": [
+        {
+          "q": "Is agent-commerce.json an official standard?",
+          "a": "No. It is a convention AgentCartFix checks for; no standards body has adopted it and no major engine is documented as reading it."
+        },
+        {
+          "q": "Why check for it at all?",
+          "a": "It costs little to publish and gives any agent a single pointer to your authoritative feeds and policies. Its severity is deliberately low."
+        },
+        {
+          "q": "Does this relate to OpenAI's Agentic Commerce Protocol?",
+          "a": "Not directly. ACP defines a product feed and checkout specification delivered to OpenAI, not a well-known file on your site."
+        }
+      ],
+      "related_slugs": [
+        "llms-txt-commerce-catalog-summary",
+        "openai-acp-product-feed-fields",
+        "mcp-catalog-endpoint-for-agents"
+      ],
+      "test_predicate": {
+        "type": "automated",
+        "detector_code": "missing_agent_commerce_manifest",
+        "scope": "site",
+        "expression": "GET /.well-known/agent-commerce.json is not 200, is blank, or is not valid JSON",
+        "engine": "AgentCartFix passive scanner vf-score-1.1"
+      },
+      "playbook_url": "https://agentcartfix.com/directory/agent-commerce-manifest-well-known"
+    },
+    {
+      "id": "ACF-040",
+      "slug": "openai-acp-product-feed-fields",
+      "title": "OpenAI Agentic Commerce Protocol Product Feed Fields",
+      "category": "agent-discovery",
+      "category_label": "Feeds & Agent Discovery",
+      "severity": "medium",
+      "surfaces": [
+        "ChatGPT shopping"
+      ],
+      "summary": "The OpenAI Agentic Commerce Protocol defines a product feed merchants submit for ChatGPT shopping and checkout. Gaps in identifiers, availability, seller or return fields make items incomplete or ineligible.",
+      "symptom": "A feed export built from a Google Shopping template is rejected or produces warnings, because ACP field names, required flags and value formats differ from Merchant Center's.",
+      "cause": "ACP's product feed specification defines its own fields, including flags such as enable_search and enable_checkout, item identity (id, item_group_id, gtin or mpn), content (title, description, link, image_link, brand), commerce (price, availability, inventory_quantity) and merchant data (seller name and URL, return policy). Some field names overlap with Merchant Center, but requirements and formats do not map one to one, and the specification is versioned.",
+      "detect_steps": [
+        "Compare your export columns with the current ACP product feed specification on OpenAI's developer site.",
+        "Check every item for a stable id, a GTIN or MPN where the spec requires one, price with currency, and a valid availability value.",
+        "Confirm seller and return policy fields point to live URLs that match your site.",
+        "Check variants share item_group_id and each has its own id."
+      ],
+      "fix_steps": [
+        "Map Shopify data explicitly: variant ID to id, product ID to item_group_id, barcode to gtin (only if valid), vendor or brand metafield to brand.",
+        "Format price and availability exactly as the spec requires, rather than reusing Merchant Center formatting.",
+        "Fill merchant-level fields (seller, policies) from confirmed policy pages.",
+        "Re-validate against the spec version you target whenever OpenAI publishes changes."
+      ],
+      "example_before": "id,title,price,availability\n111,\"Trail Jacket - S\",\"$129.00\",\"yes\"",
+      "example_after": "{\n  \"id\": \"111\",\n  \"item_group_id\": \"7712345\",\n  \"title\": \"Trail Jacket - S\",\n  \"link\": \"https://store.example/products/trail-jacket?variant=111\",\n  \"brand\": \"Ridgeline\",\n  \"gtin\": \"0614141000036\",\n  \"price\": \"129.00 USD\",\n  \"availability\": \"in_stock\",\n  \"enable_search\": true\n}",
+      "faq": [
+        {
+          "q": "Is ACP the same as Merchant Center's feed?",
+          "a": "No. Some fields look similar, but ACP is a separate specification published by OpenAI with its own requirements."
+        },
+        {
+          "q": "Does submitting a feed guarantee products appear in ChatGPT?",
+          "a": "No. Feed submission makes data available; eligibility and display are controlled by OpenAI."
+        },
+        {
+          "q": "Do I need ACP checkout to submit a product feed?",
+          "a": "The feed has separate flags for search and checkout eligibility. Check OpenAI's current documentation for the onboarding requirements of each."
+        }
+      ],
+      "related_slugs": [
+        "merchant-center-feed-vs-onpage-mismatch",
+        "identifier-exists-false-custom-goods",
+        "shopify-products-json-unavailable"
+      ],
+      "test_predicate": {
+        "type": "manual",
+        "detector_code": null,
+        "scope": null,
+        "expression": "not auto-detected by the passive scanner; apply the detect steps in order",
+        "steps": [
+          "Compare your export columns with the current ACP product feed specification on OpenAI's developer site.",
+          "Check every item for a stable id, a GTIN or MPN where the spec requires one, price with currency, and a valid availability value.",
+          "Confirm seller and return policy fields point to live URLs that match your site.",
+          "Check variants share item_group_id and each has its own id."
+        ]
+      },
+      "playbook_url": "https://agentcartfix.com/directory/openai-acp-product-feed-fields"
+    },
+    {
+      "id": "ACF-041",
+      "slug": "merchant-center-feed-vs-onpage-mismatch",
+      "title": "Fix mismatched value (page crawl) [availability] in Merchant Center",
+      "category": "agent-discovery",
+      "category_label": "Feeds & Agent Discovery",
+      "severity": "high",
+      "surfaces": [
+        "Google Merchant Center",
+        "Google Search",
+        "Google AI Mode"
+      ],
+      "summary": "Google compares your Merchant Center feed with the landing page. When feed price or availability disagrees with the page and its structured data, items can be flagged or disapproved until data agrees.",
+      "symptom": "Merchant Center shows item issues for mismatched price or availability found by crawling the landing page, items flip between approved and disapproved, or automatic item updates keep overwriting feed values.",
+      "cause": "Feeds sync on a schedule from the Shopify Google channel or a feed app, while the page reflects live prices, Markets currency, app discounts and inventory. Merchant Center can also use page structured data for automatic item updates of price and availability, so wrong markup can push wrong values into your listings. Variant links that land on the default variant compound the issue.",
+      "detect_steps": [
+        "In Merchant Center, open the affected item and compare feed price and availability with the landing page and its JSON-LD.",
+        "Check the item link: does it include ?variant= and does that page's markup describe that variant?",
+        "Check the feed's target country and currency against the URL's market.",
+        "Review whether automatic item updates are enabled and which values they changed."
+      ],
+      "fix_steps": [
+        "Make page structured data correct first; it is the reference Google checks.",
+        "Shorten feed sync intervals or trigger syncs after price and inventory changes.",
+        "Ensure each feed item links to a URL whose market, currency and variant match the item.",
+        "Keep sale pricing consistent: feed price plus sale_price, page price as current price."
+      ],
+      "example_before": "Feed:   id=shopify_US_7712345_111  price=149.00 USD  availability=in_stock\nPage:   \"price\": \"129.00\", \"priceCurrency\": \"USD\",\n        \"availability\": \"https://schema.org/OutOfStock\"",
+      "example_after": "Feed:   id=shopify_US_7712345_111  price=129.00 USD  availability=out_of_stock\nPage:   \"price\": \"129.00\", \"priceCurrency\": \"USD\",\n        \"availability\": \"https://schema.org/OutOfStock\"",
+      "faq": [
+        {
+          "q": "Which side should I fix first?",
+          "a": "Fix the page. Google treats the landing page as what the shopper sees, and automatic item updates read the page structured data."
+        },
+        {
+          "q": "Are automatic item updates good or bad?",
+          "a": "They help keep listings in sync when your page markup is correct, and spread errors when it is not."
+        },
+        {
+          "q": "Why does the feed ID look like shopify_US_...?",
+          "a": "Shopify's Google channel commonly builds item IDs from country, product ID and variant ID. Use it to find the exact variant to inspect."
+        }
+      ],
+      "related_slugs": [
+        "shopify-jsonld-offer-price-drift",
+        "sold-out-variants-marked-instock",
+        "variant-url-parameter-duplicate-offers"
+      ],
+      "test_predicate": {
+        "type": "automated",
+        "detector_code": "price_mismatch",
+        "scope": "sku",
+        "expression": "ld.present AND price present AND (exists variant paired to its own Offer (by ?variant= id, then SKU unique on both sides) with abs(catalog.variant.price - offer.price) > 0.005 OR (catalog.variant_prices non-empty AND no JSON-LD offer price is within 0.005 of any catalog variant price))",
+        "engine": "AgentCartFix passive scanner vf-score-1.1"
+      },
+      "playbook_url": "https://agentcartfix.com/directory/merchant-center-feed-vs-onpage-mismatch"
+    },
+    {
+      "id": "ACF-042",
+      "slug": "mcp-catalog-endpoint-for-agents",
+      "title": "MCP Catalog Endpoints for Shopping Agents",
+      "category": "agent-discovery",
+      "category_label": "Feeds & Agent Discovery",
+      "severity": "low",
+      "surfaces": [
+        "ChatGPT shopping",
+        "Microsoft Copilot"
+      ],
+      "summary": "The Model Context Protocol lets AI clients call tools such as catalog search over a defined interface. A catalog MCP server only helps if its data matches your pages and feeds, and if a client connects to it.",
+      "symptom": "A developer exposes a catalog search tool to an AI assistant, and it returns prices or availability that differ from the storefront, or returns products that are not published.",
+      "cause": "MCP is an open protocol for connecting AI applications to tools and data sources. Shopify has documented MCP servers for storefronts, and custom servers can wrap the Storefront API. Each is another copy of your catalog logic, so it inherits the same drift risks as JSON-LD and feeds: market currency, selling plans, sale prices and unpublished products.",
+      "detect_steps": [
+        "List which MCP servers or agent tools expose your catalog, whether platform-provided or custom.",
+        "Call the catalog search tool for a sample of products and compare price, currency and availability with the product page and JSON-LD.",
+        "Check that only products published to the intended channel are returned."
+      ],
+      "fix_steps": [
+        "Source MCP tool responses from the same catalog data and market context as the storefront.",
+        "Return the same identifiers (variant ID, SKU, GTIN) used in your feeds so agents can reconcile results.",
+        "Restrict tools to read-only catalog and policy data unless you deliberately support cart or checkout actions."
+      ],
+      "example_before": "{\"tool\": \"search_catalog\", \"result\": [\n  {\"title\": \"Trail Jacket\", \"price\": \"149.00\"}\n]}",
+      "example_after": "{\"tool\": \"search_catalog\", \"result\": [\n  {\"title\": \"Trail Jacket - S\", \"variant_id\": \"111\", \"sku\": \"TJ-S\",\n   \"price\": \"129.00\", \"currency\": \"USD\", \"available\": true,\n   \"url\": \"https://store.example/products/trail-jacket?variant=111\"}\n]}",
+      "faq": [
+        {
+          "q": "Does every AI shopping surface use MCP?",
+          "a": "No. MCP is one integration option; crawling, structured data and submitted feeds remain separate paths."
+        },
+        {
+          "q": "Does my Shopify store already have an MCP endpoint?",
+          "a": "Shopify has published documentation on storefront MCP; check Shopify's current developer docs for availability and scope on your plan."
+        },
+        {
+          "q": "Is an MCP server a replacement for structured data?",
+          "a": "No. It serves clients that connect to it, while structured data serves anything that reads your pages."
+        }
+      ],
+      "related_slugs": [
+        "shopify-products-json-unavailable",
+        "openai-acp-product-feed-fields",
+        "llms-txt-commerce-catalog-summary"
+      ],
+      "test_predicate": {
+        "type": "manual",
+        "detector_code": null,
+        "scope": null,
+        "expression": "not auto-detected by the passive scanner; apply the detect steps in order",
+        "steps": [
+          "List which MCP servers or agent tools expose your catalog, whether platform-provided or custom.",
+          "Call the catalog search tool for a sample of products and compare price, currency and availability with the product page and JSON-LD.",
+          "Check that only products published to the intended channel are returned."
+        ]
+      },
+      "playbook_url": "https://agentcartfix.com/directory/mcp-catalog-endpoint-for-agents"
+    }
+  ]
+}

@@ -1,0 +1,1280 @@
+{
+  "name": "florida_construction_dbpr_classification_guide_2026",
+  "title": "Florida Construction Licensing (DBPR) Classification Guide & Status Ratios 2026",
+  "version": "1.0.0",
+  "generated_at": "2026-12-12T03:31:28Z",
+  "status_evaluated_on": "2026-12-11",
+  "publisher": "Play Rockets LLC",
+  "license": "CC-BY-4.0",
+  "description": "Aggregate statistics for every Florida DBPR construction occupation code in the public licensee extract: record counts, effective active / inactive / expired / probation / suspended counts and ratios, 90-day expiry pipeline and license-age distribution, plus the county building-permit join schema used to reconcile permit and bid rosters against DBPR and OFAC. Aggregates only: no names, license numbers or addresses.",
+  "source": {
+    "agency": "Florida Department of Business and Professional Regulation (DBPR), Construction Industry Licensing Board",
+    "url": "https://www2.myfloridalicense.com/instant-public-records/",
+    "retrieved_at": [
+      "2026-12-11T19:30:23Z"
+    ],
+    "pipeline": "EntityWitness / VendorProof ETL (etl_official_sources.py); synthetic test fixtures excluded"
+  },
+  "privacy": {
+    "unit_of_analysis": "DBPR occupation code (and city for the active-license city table)",
+    "fields_never_published": [
+      "licensee name",
+      "business name",
+      "license number",
+      "address",
+      "phone",
+      "individual dates"
+    ],
+    "synthetic_fixture_rows_excluded": 2
+  },
+  "status_model": {
+    "source_field": "DBPR primary/secondary status letters as published, normalized by the ETL",
+    "effective_status": "etl.effective_license_status: primary S -> SUSPENDED, P -> PROBATION; else ACTIVE with an expiration date before status_evaluated_on -> EXPIRED",
+    "expiration_dates": "DBPR publishes no expiration date for many rows (see expiration_date_published_ratio per code); those rows keep their published status. Most certified and registered contractor licenses renew on a shared biennial cycle (see most_common_expiration_date).",
+    "statuses": [
+      "ACTIVE",
+      "INACTIVE",
+      "EXPIRED",
+      "PROBATION",
+      "SUSPENDED"
+    ]
+  },
+  "totals": {
+    "records": 264985,
+    "contractor_license_records": 241866,
+    "non_license_records": 23119,
+    "occupation_codes": 29,
+    "effective_status_counts_all": {
+      "ACTIVE": 251129,
+      "INACTIVE": 12794,
+      "EXPIRED": 623,
+      "PROBATION": 206,
+      "SUSPENDED": 233
+    },
+    "effective_status_counts_contractor_licenses": {
+      "ACTIVE": 228695,
+      "INACTIVE": 12794,
+      "EXPIRED": 4,
+      "PROBATION": 206,
+      "SUSPENDED": 167
+    },
+    "contractor_license_active_ratio": 0.9455,
+    "contractor_license_suspended_or_probation_per_1000": 1.54
+  },
+  "classifications": [
+    {
+      "dbpr_occupation_code": "QB",
+      "label": null,
+      "label_source": "unmapped: see the DBPR occupation code table",
+      "record_kind": "license",
+      "license_tier": null,
+      "records": 129275,
+      "effective_status_counts": {
+        "ACTIVE": 129248,
+        "INACTIVE": 0,
+        "EXPIRED": 0,
+        "PROBATION": 0,
+        "SUSPENDED": 27
+      },
+      "source_status_counts": {
+        "ACTIVE": 129248,
+        "INACTIVE": 0,
+        "EXPIRED": 0,
+        "PROBATION": 0,
+        "SUSPENDED": 27
+      },
+      "active_ratio": 0.9998,
+      "suspended_or_probation_ratio": 0.0002,
+      "suspended_or_probation_per_1000": 0.21,
+      "inactive_or_expired_ratio": 0.0,
+      "active_expiring_within_90_days": 0,
+      "expiration_date_published_ratio": 0.0,
+      "most_common_expiration_date": null,
+      "years_since_original_licensure": {
+        "n": 129275,
+        "median": 12.8,
+        "p25": 4.7,
+        "p75": 20.3
+      }
+    },
+    {
+      "dbpr_occupation_code": "CGC",
+      "label": "Certified General Contractor",
+      "label_source": "VendorProof ETL code table",
+      "record_kind": "license",
+      "license_tier": "certified (statewide)",
+      "records": 36559,
+      "effective_status_counts": {
+        "ACTIVE": 31409,
+        "INACTIVE": 5032,
+        "EXPIRED": 0,
+        "PROBATION": 67,
+        "SUSPENDED": 51
+      },
+      "source_status_counts": {
+        "ACTIVE": 31409,
+        "INACTIVE": 5032,
+        "EXPIRED": 0,
+        "PROBATION": 67,
+        "SUSPENDED": 51
+      },
+      "active_ratio": 0.8591,
+      "suspended_or_probation_ratio": 0.0032,
+      "suspended_or_probation_per_1000": 3.23,
+      "inactive_or_expired_ratio": 0.1376,
+      "active_expiring_within_90_days": 0,
+      "expiration_date_published_ratio": 1.0,
+      "most_common_expiration_date": "2028-08-31",
+      "years_since_original_licensure": {
+        "n": 36091,
+        "median": 13.7,
+        "p25": 4.2,
+        "p75": 22.6
+      }
+    },
+    {
+      "dbpr_occupation_code": "FRO",
+      "label": "Financially Responsible Officer",
+      "label_source": "VendorProof ETL code table",
+      "record_kind": "officer",
+      "license_tier": null,
+      "records": 19738,
+      "effective_status_counts": {
+        "ACTIVE": 19672,
+        "INACTIVE": 0,
+        "EXPIRED": 0,
+        "PROBATION": 0,
+        "SUSPENDED": 66
+      },
+      "source_status_counts": {
+        "ACTIVE": 19672,
+        "INACTIVE": 0,
+        "EXPIRED": 0,
+        "PROBATION": 0,
+        "SUSPENDED": 66
+      },
+      "active_ratio": 0.9967,
+      "suspended_or_probation_ratio": 0.0033,
+      "suspended_or_probation_per_1000": 3.34,
+      "inactive_or_expired_ratio": 0.0,
+      "active_expiring_within_90_days": 0,
+      "expiration_date_published_ratio": 0.0,
+      "most_common_expiration_date": null,
+      "years_since_original_licensure": {
+        "n": 19738,
+        "median": 7.3,
+        "p25": 2.8,
+        "p75": 14.7
+      }
+    },
+    {
+      "dbpr_occupation_code": "CBC",
+      "label": "Certified Building Contractor",
+      "label_source": "VendorProof ETL code table",
+      "record_kind": "license",
+      "license_tier": "certified (statewide)",
+      "records": 18318,
+      "effective_status_counts": {
+        "ACTIVE": 16110,
+        "INACTIVE": 2149,
+        "EXPIRED": 0,
+        "PROBATION": 33,
+        "SUSPENDED": 26
+      },
+      "source_status_counts": {
+        "ACTIVE": 16110,
+        "INACTIVE": 2149,
+        "EXPIRED": 0,
+        "PROBATION": 33,
+        "SUSPENDED": 26
+      },
+      "active_ratio": 0.8795,
+      "suspended_or_probation_ratio": 0.0032,
+      "suspended_or_probation_per_1000": 3.22,
+      "inactive_or_expired_ratio": 0.1173,
+      "active_expiring_within_90_days": 0,
+      "expiration_date_published_ratio": 1.0,
+      "most_common_expiration_date": "2028-08-31",
+      "years_since_original_licensure": {
+        "n": 18238,
+        "median": 11.7,
+        "p25": 4.0,
+        "p75": 21.9
+      }
+    },
+    {
+      "dbpr_occupation_code": "CAC",
+      "label": "Certified Air Conditioning Contractor",
+      "label_source": "VendorProof ETL code table",
+      "record_kind": "license",
+      "license_tier": "certified (statewide)",
+      "records": 11825,
+      "effective_status_counts": {
+        "ACTIVE": 10727,
+        "INACTIVE": 1068,
+        "EXPIRED": 1,
+        "PROBATION": 21,
+        "SUSPENDED": 8
+      },
+      "source_status_counts": {
+        "ACTIVE": 10727,
+        "INACTIVE": 1068,
+        "EXPIRED": 1,
+        "PROBATION": 21,
+        "SUSPENDED": 8
+      },
+      "active_ratio": 0.9071,
+      "suspended_or_probation_ratio": 0.0025,
+      "suspended_or_probation_per_1000": 2.45,
+      "inactive_or_expired_ratio": 0.0904,
+      "active_expiring_within_90_days": 0,
+      "expiration_date_published_ratio": 1.0,
+      "most_common_expiration_date": "2028-08-31",
+      "years_since_original_licensure": {
+        "n": 11792,
+        "median": 9.7,
+        "p25": 3.5,
+        "p75": 20.7
+      }
+    },
+    {
+      "dbpr_occupation_code": "CCC",
+      "label": "Certified Roofing Contractor",
+      "label_source": "VendorProof ETL code table",
+      "record_kind": "license",
+      "license_tier": "certified (statewide)",
+      "records": 10617,
+      "effective_status_counts": {
+        "ACTIVE": 9560,
+        "INACTIVE": 996,
+        "EXPIRED": 2,
+        "PROBATION": 34,
+        "SUSPENDED": 25
+      },
+      "source_status_counts": {
+        "ACTIVE": 9560,
+        "INACTIVE": 996,
+        "EXPIRED": 2,
+        "PROBATION": 34,
+        "SUSPENDED": 25
+      },
+      "active_ratio": 0.9004,
+      "suspended_or_probation_ratio": 0.0056,
+      "suspended_or_probation_per_1000": 5.56,
+      "inactive_or_expired_ratio": 0.094,
+      "active_expiring_within_90_days": 0,
+      "expiration_date_published_ratio": 1.0,
+      "most_common_expiration_date": "2028-08-31",
+      "years_since_original_licensure": {
+        "n": 10585,
+        "median": 7.3,
+        "p25": 2.8,
+        "p75": 18.8
+      }
+    },
+    {
+      "dbpr_occupation_code": "CFC",
+      "label": "Certified Plumbing Contractor",
+      "label_source": "VendorProof ETL code table",
+      "record_kind": "license",
+      "license_tier": "certified (statewide)",
+      "records": 9039,
+      "effective_status_counts": {
+        "ACTIVE": 8239,
+        "INACTIVE": 783,
+        "EXPIRED": 0,
+        "PROBATION": 9,
+        "SUSPENDED": 8
+      },
+      "source_status_counts": {
+        "ACTIVE": 8239,
+        "INACTIVE": 783,
+        "EXPIRED": 0,
+        "PROBATION": 9,
+        "SUSPENDED": 8
+      },
+      "active_ratio": 0.9115,
+      "suspended_or_probation_ratio": 0.0019,
+      "suspended_or_probation_per_1000": 1.88,
+      "inactive_or_expired_ratio": 0.0866,
+      "active_expiring_within_90_days": 0,
+      "expiration_date_published_ratio": 1.0,
+      "most_common_expiration_date": "2028-08-31",
+      "years_since_original_licensure": {
+        "n": 9027,
+        "median": 8.1,
+        "p25": 2.8,
+        "p75": 20.1
+      }
+    },
+    {
+      "dbpr_occupation_code": "CRC",
+      "label": "Certified Residential Contractor",
+      "label_source": "VendorProof ETL code table",
+      "record_kind": "license",
+      "license_tier": "certified (statewide)",
+      "records": 7735,
+      "effective_status_counts": {
+        "ACTIVE": 6634,
+        "INACTIVE": 1084,
+        "EXPIRED": 0,
+        "PROBATION": 12,
+        "SUSPENDED": 5
+      },
+      "source_status_counts": {
+        "ACTIVE": 6634,
+        "INACTIVE": 1084,
+        "EXPIRED": 0,
+        "PROBATION": 12,
+        "SUSPENDED": 5
+      },
+      "active_ratio": 0.8577,
+      "suspended_or_probation_ratio": 0.0022,
+      "suspended_or_probation_per_1000": 2.2,
+      "inactive_or_expired_ratio": 0.1401,
+      "active_expiring_within_90_days": 0,
+      "expiration_date_published_ratio": 1.0,
+      "most_common_expiration_date": "2028-08-31",
+      "years_since_original_licensure": {
+        "n": 7697,
+        "median": 9.1,
+        "p25": 2.9,
+        "p75": 21.4
+      }
+    },
+    {
+      "dbpr_occupation_code": "CPC",
+      "label": "Certified Pool/Spa Contractor",
+      "label_source": "VendorProof ETL code table",
+      "record_kind": "license",
+      "license_tier": "certified (statewide)",
+      "records": 4390,
+      "effective_status_counts": {
+        "ACTIVE": 4071,
+        "INACTIVE": 298,
+        "EXPIRED": 1,
+        "PROBATION": 12,
+        "SUSPENDED": 8
+      },
+      "source_status_counts": {
+        "ACTIVE": 4071,
+        "INACTIVE": 298,
+        "EXPIRED": 1,
+        "PROBATION": 12,
+        "SUSPENDED": 8
+      },
+      "active_ratio": 0.9273,
+      "suspended_or_probation_ratio": 0.0046,
+      "suspended_or_probation_per_1000": 4.56,
+      "inactive_or_expired_ratio": 0.0681,
+      "active_expiring_within_90_days": 0,
+      "expiration_date_published_ratio": 1.0,
+      "most_common_expiration_date": "2028-08-31",
+      "years_since_original_licensure": {
+        "n": 4378,
+        "median": 6.7,
+        "p25": 2.3,
+        "p75": 18.2
+      }
+    },
+    {
+      "dbpr_occupation_code": "SCC",
+      "label": "Certified Specialty Contractor",
+      "label_source": "VendorProof ETL code table",
+      "record_kind": "license",
+      "license_tier": "certified (statewide)",
+      "records": 3732,
+      "effective_status_counts": {
+        "ACTIVE": 3532,
+        "INACTIVE": 195,
+        "EXPIRED": 0,
+        "PROBATION": 5,
+        "SUSPENDED": 0
+      },
+      "source_status_counts": {
+        "ACTIVE": 3532,
+        "INACTIVE": 195,
+        "EXPIRED": 0,
+        "PROBATION": 5,
+        "SUSPENDED": 0
+      },
+      "active_ratio": 0.9464,
+      "suspended_or_probation_ratio": 0.0013,
+      "suspended_or_probation_per_1000": 1.34,
+      "inactive_or_expired_ratio": 0.0523,
+      "active_expiring_within_90_days": 0,
+      "expiration_date_published_ratio": 1.0,
+      "most_common_expiration_date": "2028-08-31",
+      "years_since_original_licensure": {
+        "n": 3731,
+        "median": 3.7,
+        "p25": 1.3,
+        "p75": 11.4
+      }
+    },
+    {
+      "dbpr_occupation_code": "CRS1",
+      "label": "Continuing Education Course",
+      "label_source": "VendorProof ETL code table",
+      "record_kind": "course",
+      "license_tier": null,
+      "records": 3055,
+      "effective_status_counts": {
+        "ACTIVE": 2436,
+        "INACTIVE": 0,
+        "EXPIRED": 619,
+        "PROBATION": 0,
+        "SUSPENDED": 0
+      },
+      "source_status_counts": {
+        "ACTIVE": 2436,
+        "INACTIVE": 0,
+        "EXPIRED": 619,
+        "PROBATION": 0,
+        "SUSPENDED": 0
+      },
+      "active_ratio": 0.7974,
+      "suspended_or_probation_ratio": 0.0,
+      "suspended_or_probation_per_1000": 0.0,
+      "inactive_or_expired_ratio": 0.2026,
+      "active_expiring_within_90_days": 149,
+      "expiration_date_published_ratio": 0.9993,
+      "most_common_expiration_date": "2029-06-15",
+      "years_since_original_licensure": {
+        "n": 3053,
+        "median": 6.4,
+        "p25": 2.7,
+        "p75": 12.2
+      }
+    },
+    {
+      "dbpr_occupation_code": "CUC",
+      "label": "Certified Underground Utility Contractor",
+      "label_source": "VendorProof ETL code table",
+      "record_kind": "license",
+      "license_tier": "certified (statewide)",
+      "records": 2845,
+      "effective_status_counts": {
+        "ACTIVE": 2524,
+        "INACTIVE": 317,
+        "EXPIRED": 0,
+        "PROBATION": 4,
+        "SUSPENDED": 0
+      },
+      "source_status_counts": {
+        "ACTIVE": 2524,
+        "INACTIVE": 317,
+        "EXPIRED": 0,
+        "PROBATION": 4,
+        "SUSPENDED": 0
+      },
+      "active_ratio": 0.8872,
+      "suspended_or_probation_ratio": 0.0014,
+      "suspended_or_probation_per_1000": 1.41,
+      "inactive_or_expired_ratio": 0.1114,
+      "active_expiring_within_90_days": 0,
+      "expiration_date_published_ratio": 1.0,
+      "most_common_expiration_date": "2028-08-31",
+      "years_since_original_licensure": {
+        "n": 2835,
+        "median": 11.9,
+        "p25": 3.6,
+        "p75": 21.7
+      }
+    },
+    {
+      "dbpr_occupation_code": "CMC",
+      "label": "Certified Mechanical Contractor",
+      "label_source": "VendorProof ETL code table",
+      "record_kind": "license",
+      "license_tier": "certified (statewide)",
+      "records": 2687,
+      "effective_status_counts": {
+        "ACTIVE": 2347,
+        "INACTIVE": 333,
+        "EXPIRED": 0,
+        "PROBATION": 5,
+        "SUSPENDED": 2
+      },
+      "source_status_counts": {
+        "ACTIVE": 2347,
+        "INACTIVE": 333,
+        "EXPIRED": 0,
+        "PROBATION": 5,
+        "SUSPENDED": 2
+      },
+      "active_ratio": 0.8735,
+      "suspended_or_probation_ratio": 0.0026,
+      "suspended_or_probation_per_1000": 2.61,
+      "inactive_or_expired_ratio": 0.1239,
+      "active_expiring_within_90_days": 0,
+      "expiration_date_published_ratio": 1.0,
+      "most_common_expiration_date": "2028-08-31",
+      "years_since_original_licensure": {
+        "n": 2666,
+        "median": 10.7,
+        "p25": 2.9,
+        "p75": 20.8
+      }
+    },
+    {
+      "dbpr_occupation_code": "RR",
+      "label": "Registered Residential Contractor",
+      "label_source": "VendorProof ETL code table",
+      "record_kind": "license",
+      "license_tier": "registered (local jurisdictions)",
+      "records": 699,
+      "effective_status_counts": {
+        "ACTIVE": 606,
+        "INACTIVE": 91,
+        "EXPIRED": 0,
+        "PROBATION": 0,
+        "SUSPENDED": 2
+      },
+      "source_status_counts": {
+        "ACTIVE": 606,
+        "INACTIVE": 91,
+        "EXPIRED": 0,
+        "PROBATION": 0,
+        "SUSPENDED": 2
+      },
+      "active_ratio": 0.867,
+      "suspended_or_probation_ratio": 0.0029,
+      "suspended_or_probation_per_1000": 2.86,
+      "inactive_or_expired_ratio": 0.1302,
+      "active_expiring_within_90_days": 0,
+      "expiration_date_published_ratio": 1.0,
+      "most_common_expiration_date": "2027-08-31",
+      "years_since_original_licensure": {
+        "n": 695,
+        "median": 10.4,
+        "p25": 3.6,
+        "p75": 25.2
+      }
+    },
+    {
+      "dbpr_occupation_code": "RF",
+      "label": "Registered Plumbing Contractor",
+      "label_source": "VendorProof ETL code table",
+      "record_kind": "license",
+      "license_tier": "registered (local jurisdictions)",
+      "records": 618,
+      "effective_status_counts": {
+        "ACTIVE": 559,
+        "INACTIVE": 59,
+        "EXPIRED": 0,
+        "PROBATION": 0,
+        "SUSPENDED": 0
+      },
+      "source_status_counts": {
+        "ACTIVE": 559,
+        "INACTIVE": 59,
+        "EXPIRED": 0,
+        "PROBATION": 0,
+        "SUSPENDED": 0
+      },
+      "active_ratio": 0.9045,
+      "suspended_or_probation_ratio": 0.0,
+      "suspended_or_probation_per_1000": 0.0,
+      "inactive_or_expired_ratio": 0.0955,
+      "active_expiring_within_90_days": 0,
+      "expiration_date_published_ratio": 1.0,
+      "most_common_expiration_date": "2027-08-31",
+      "years_since_original_licensure": {
+        "n": 615,
+        "median": 8.5,
+        "p25": 3.6,
+        "p75": 24.5
+      }
+    },
+    {
+      "dbpr_occupation_code": "RC",
+      "label": "Registered Roofing Contractor",
+      "label_source": "VendorProof ETL code table",
+      "record_kind": "license",
+      "license_tier": "registered (local jurisdictions)",
+      "records": 531,
+      "effective_status_counts": {
+        "ACTIVE": 475,
+        "INACTIVE": 53,
+        "EXPIRED": 0,
+        "PROBATION": 2,
+        "SUSPENDED": 1
+      },
+      "source_status_counts": {
+        "ACTIVE": 475,
+        "INACTIVE": 53,
+        "EXPIRED": 0,
+        "PROBATION": 2,
+        "SUSPENDED": 1
+      },
+      "active_ratio": 0.8945,
+      "suspended_or_probation_ratio": 0.0056,
+      "suspended_or_probation_per_1000": 5.65,
+      "inactive_or_expired_ratio": 0.0998,
+      "active_expiring_within_90_days": 0,
+      "expiration_date_published_ratio": 1.0,
+      "most_common_expiration_date": "2027-08-31",
+      "years_since_original_licensure": {
+        "n": 528,
+        "median": 8.9,
+        "p25": 3.8,
+        "p75": 28.7
+      }
+    },
+    {
+      "dbpr_occupation_code": "RP",
+      "label": null,
+      "label_source": "unmapped: see the DBPR occupation code table",
+      "record_kind": "license",
+      "license_tier": null,
+      "records": 496,
+      "effective_status_counts": {
+        "ACTIVE": 468,
+        "INACTIVE": 26,
+        "EXPIRED": 0,
+        "PROBATION": 1,
+        "SUSPENDED": 1
+      },
+      "source_status_counts": {
+        "ACTIVE": 468,
+        "INACTIVE": 26,
+        "EXPIRED": 0,
+        "PROBATION": 1,
+        "SUSPENDED": 1
+      },
+      "active_ratio": 0.9435,
+      "suspended_or_probation_ratio": 0.004,
+      "suspended_or_probation_per_1000": 4.03,
+      "inactive_or_expired_ratio": 0.0524,
+      "active_expiring_within_90_days": 0,
+      "expiration_date_published_ratio": 1.0,
+      "most_common_expiration_date": "2027-08-31",
+      "years_since_original_licensure": {
+        "n": 490,
+        "median": 15.1,
+        "p25": 6.3,
+        "p75": 26.4
+      }
+    },
+    {
+      "dbpr_occupation_code": "CVC",
+      "label": "Certified Solar Contractor",
+      "label_source": "VendorProof ETL code table",
+      "record_kind": "license",
+      "license_tier": "certified (statewide)",
+      "records": 456,
+      "effective_status_counts": {
+        "ACTIVE": 394,
+        "INACTIVE": 62,
+        "EXPIRED": 0,
+        "PROBATION": 0,
+        "SUSPENDED": 0
+      },
+      "source_status_counts": {
+        "ACTIVE": 394,
+        "INACTIVE": 62,
+        "EXPIRED": 0,
+        "PROBATION": 0,
+        "SUSPENDED": 0
+      },
+      "active_ratio": 0.864,
+      "suspended_or_probation_ratio": 0.0,
+      "suspended_or_probation_per_1000": 0.0,
+      "inactive_or_expired_ratio": 0.136,
+      "active_expiring_within_90_days": 0,
+      "expiration_date_published_ratio": 1.0,
+      "most_common_expiration_date": "2028-08-31",
+      "years_since_original_licensure": {
+        "n": 456,
+        "median": 9.1,
+        "p25": 3.8,
+        "p75": 15.7
+      }
+    },
+    {
+      "dbpr_occupation_code": "RG",
+      "label": "Registered General Contractor",
+      "label_source": "VendorProof ETL code table",
+      "record_kind": "license",
+      "license_tier": "registered (local jurisdictions)",
+      "records": 441,
+      "effective_status_counts": {
+        "ACTIVE": 395,
+        "INACTIVE": 45,
+        "EXPIRED": 0,
+        "PROBATION": 0,
+        "SUSPENDED": 1
+      },
+      "source_status_counts": {
+        "ACTIVE": 395,
+        "INACTIVE": 45,
+        "EXPIRED": 0,
+        "PROBATION": 0,
+        "SUSPENDED": 1
+      },
+      "active_ratio": 0.8957,
+      "suspended_or_probation_ratio": 0.0023,
+      "suspended_or_probation_per_1000": 2.27,
+      "inactive_or_expired_ratio": 0.102,
+      "active_expiring_within_90_days": 0,
+      "expiration_date_published_ratio": 1.0,
+      "most_common_expiration_date": "2027-08-31",
+      "years_since_original_licensure": {
+        "n": 400,
+        "median": 10.6,
+        "p25": 4.3,
+        "p75": 35.4
+      }
+    },
+    {
+      "dbpr_occupation_code": "RB",
+      "label": "Registered Building Contractor",
+      "label_source": "VendorProof ETL code table",
+      "record_kind": "license",
+      "license_tier": "registered (local jurisdictions)",
+      "records": 435,
+      "effective_status_counts": {
+        "ACTIVE": 388,
+        "INACTIVE": 46,
+        "EXPIRED": 0,
+        "PROBATION": 0,
+        "SUSPENDED": 1
+      },
+      "source_status_counts": {
+        "ACTIVE": 388,
+        "INACTIVE": 46,
+        "EXPIRED": 0,
+        "PROBATION": 0,
+        "SUSPENDED": 1
+      },
+      "active_ratio": 0.892,
+      "suspended_or_probation_ratio": 0.0023,
+      "suspended_or_probation_per_1000": 2.3,
+      "inactive_or_expired_ratio": 0.1057,
+      "active_expiring_within_90_days": 0,
+      "expiration_date_published_ratio": 1.0,
+      "most_common_expiration_date": "2027-08-31",
+      "years_since_original_licensure": {
+        "n": 424,
+        "median": 9.3,
+        "p25": 4.2,
+        "p75": 23.6
+      }
+    },
+    {
+      "dbpr_occupation_code": "PCC",
+      "label": null,
+      "label_source": "unmapped: see the DBPR occupation code table",
+      "record_kind": "license",
+      "license_tier": null,
+      "records": 343,
+      "effective_status_counts": {
+        "ACTIVE": 270,
+        "INACTIVE": 73,
+        "EXPIRED": 0,
+        "PROBATION": 0,
+        "SUSPENDED": 0
+      },
+      "source_status_counts": {
+        "ACTIVE": 270,
+        "INACTIVE": 73,
+        "EXPIRED": 0,
+        "PROBATION": 0,
+        "SUSPENDED": 0
+      },
+      "active_ratio": 0.7872,
+      "suspended_or_probation_ratio": 0.0,
+      "suspended_or_probation_per_1000": 0.0,
+      "inactive_or_expired_ratio": 0.2128,
+      "active_expiring_within_90_days": 0,
+      "expiration_date_published_ratio": 1.0,
+      "most_common_expiration_date": "2028-08-31",
+      "years_since_original_licensure": {
+        "n": 311,
+        "median": 20.8,
+        "p25": 9.6,
+        "p75": 31.7
+      }
+    },
+    {
+      "dbpr_occupation_code": "RA",
+      "label": "Registered Air Conditioning Contractor",
+      "label_source": "VendorProof ETL code table",
+      "record_kind": "license",
+      "license_tier": "registered (local jurisdictions)",
+      "records": 340,
+      "effective_status_counts": {
+        "ACTIVE": 301,
+        "INACTIVE": 39,
+        "EXPIRED": 0,
+        "PROBATION": 0,
+        "SUSPENDED": 0
+      },
+      "source_status_counts": {
+        "ACTIVE": 301,
+        "INACTIVE": 39,
+        "EXPIRED": 0,
+        "PROBATION": 0,
+        "SUSPENDED": 0
+      },
+      "active_ratio": 0.8853,
+      "suspended_or_probation_ratio": 0.0,
+      "suspended_or_probation_per_1000": 0.0,
+      "inactive_or_expired_ratio": 0.1147,
+      "active_expiring_within_90_days": 0,
+      "expiration_date_published_ratio": 1.0,
+      "most_common_expiration_date": "2027-08-31",
+      "years_since_original_licensure": {
+        "n": 324,
+        "median": 15.7,
+        "p25": 3.8,
+        "p75": 27.9
+      }
+    },
+    {
+      "dbpr_occupation_code": "PVDR",
+      "label": "Continuing Education Provider",
+      "label_source": "VendorProof ETL code table",
+      "record_kind": "provider",
+      "license_tier": null,
+      "records": 326,
+      "effective_status_counts": {
+        "ACTIVE": 326,
+        "INACTIVE": 0,
+        "EXPIRED": 0,
+        "PROBATION": 0,
+        "SUSPENDED": 0
+      },
+      "source_status_counts": {
+        "ACTIVE": 326,
+        "INACTIVE": 0,
+        "EXPIRED": 0,
+        "PROBATION": 0,
+        "SUSPENDED": 0
+      },
+      "active_ratio": 1.0,
+      "suspended_or_probation_ratio": 0.0,
+      "suspended_or_probation_per_1000": 0.0,
+      "inactive_or_expired_ratio": 0.0,
+      "active_expiring_within_90_days": 0,
+      "expiration_date_published_ratio": 1.0,
+      "most_common_expiration_date": "2027-05-31",
+      "years_since_original_licensure": {
+        "n": 326,
+        "median": 5.0,
+        "p25": 1.5,
+        "p75": 15.3
+      }
+    },
+    {
+      "dbpr_occupation_code": "RX",
+      "label": null,
+      "label_source": "unmapped: see the DBPR occupation code table",
+      "record_kind": "license",
+      "license_tier": null,
+      "records": 217,
+      "effective_status_counts": {
+        "ACTIVE": 207,
+        "INACTIVE": 9,
+        "EXPIRED": 0,
+        "PROBATION": 0,
+        "SUSPENDED": 1
+      },
+      "source_status_counts": {
+        "ACTIVE": 207,
+        "INACTIVE": 9,
+        "EXPIRED": 0,
+        "PROBATION": 0,
+        "SUSPENDED": 1
+      },
+      "active_ratio": 0.9539,
+      "suspended_or_probation_ratio": 0.0046,
+      "suspended_or_probation_per_1000": 4.61,
+      "inactive_or_expired_ratio": 0.0415,
+      "active_expiring_within_90_days": 0,
+      "expiration_date_published_ratio": 1.0,
+      "most_common_expiration_date": "2027-08-31",
+      "years_since_original_licensure": {
+        "n": 212,
+        "median": 26.9,
+        "p25": 21.3,
+        "p75": 35.1
+      }
+    },
+    {
+      "dbpr_occupation_code": "RM",
+      "label": "Registered Mechanical Contractor",
+      "label_source": "VendorProof ETL code table",
+      "record_kind": "license",
+      "license_tier": "registered (local jurisdictions)",
+      "records": 84,
+      "effective_status_counts": {
+        "ACTIVE": 71,
+        "INACTIVE": 13,
+        "EXPIRED": 0,
+        "PROBATION": 0,
+        "SUSPENDED": 0
+      },
+      "source_status_counts": {
+        "ACTIVE": 71,
+        "INACTIVE": 13,
+        "EXPIRED": 0,
+        "PROBATION": 0,
+        "SUSPENDED": 0
+      },
+      "active_ratio": 0.8452,
+      "suspended_or_probation_ratio": 0.0,
+      "suspended_or_probation_per_1000": 0.0,
+      "inactive_or_expired_ratio": 0.1548,
+      "active_expiring_within_90_days": 0,
+      "expiration_date_published_ratio": 1.0,
+      "most_common_expiration_date": "2027-08-31",
+      "years_since_original_licensure": {
+        "n": 74,
+        "median": 19.1,
+        "p25": 6.5,
+        "p75": 40.1
+      }
+    },
+    {
+      "dbpr_occupation_code": "CSC",
+      "label": null,
+      "label_source": "unmapped: see the DBPR occupation code table",
+      "record_kind": "license",
+      "license_tier": null,
+      "records": 79,
+      "effective_status_counts": {
+        "ACTIVE": 64,
+        "INACTIVE": 15,
+        "EXPIRED": 0,
+        "PROBATION": 0,
+        "SUSPENDED": 0
+      },
+      "source_status_counts": {
+        "ACTIVE": 64,
+        "INACTIVE": 15,
+        "EXPIRED": 0,
+        "PROBATION": 0,
+        "SUSPENDED": 0
+      },
+      "active_ratio": 0.8101,
+      "suspended_or_probation_ratio": 0.0,
+      "suspended_or_probation_per_1000": 0.0,
+      "inactive_or_expired_ratio": 0.1899,
+      "active_expiring_within_90_days": 0,
+      "expiration_date_published_ratio": 1.0,
+      "most_common_expiration_date": "2028-08-31",
+      "years_since_original_licensure": {
+        "n": 78,
+        "median": 20.0,
+        "p25": 10.5,
+        "p75": 30.5
+      }
+    },
+    {
+      "dbpr_occupation_code": "RU",
+      "label": null,
+      "label_source": "unmapped: see the DBPR occupation code table",
+      "record_kind": "license",
+      "license_tier": null,
+      "records": 67,
+      "effective_status_counts": {
+        "ACTIVE": 58,
+        "INACTIVE": 8,
+        "EXPIRED": 0,
+        "PROBATION": 1,
+        "SUSPENDED": 0
+      },
+      "source_status_counts": {
+        "ACTIVE": 58,
+        "INACTIVE": 8,
+        "EXPIRED": 0,
+        "PROBATION": 1,
+        "SUSPENDED": 0
+      },
+      "active_ratio": 0.8657,
+      "suspended_or_probation_ratio": 0.0149,
+      "suspended_or_probation_per_1000": 14.93,
+      "inactive_or_expired_ratio": 0.1194,
+      "active_expiring_within_90_days": 0,
+      "expiration_date_published_ratio": 1.0,
+      "most_common_expiration_date": "2027-08-31",
+      "years_since_original_licensure": {
+        "n": 67,
+        "median": 18.1,
+        "p25": 5.2,
+        "p75": 27.6
+      }
+    },
+    {
+      "dbpr_occupation_code": "RQ",
+      "label": null,
+      "label_source": "unmapped: see the DBPR occupation code table",
+      "record_kind": "license",
+      "license_tier": null,
+      "records": 28,
+      "effective_status_counts": {
+        "ACTIVE": 28,
+        "INACTIVE": 0,
+        "EXPIRED": 0,
+        "PROBATION": 0,
+        "SUSPENDED": 0
+      },
+      "source_status_counts": {
+        "ACTIVE": 28,
+        "INACTIVE": 0,
+        "EXPIRED": 0,
+        "PROBATION": 0,
+        "SUSPENDED": 0
+      },
+      "active_ratio": 1.0,
+      "suspended_or_probation_ratio": 0.0,
+      "suspended_or_probation_per_1000": 0.0,
+      "inactive_or_expired_ratio": 0.0,
+      "active_expiring_within_90_days": 0,
+      "expiration_date_published_ratio": 1.0,
+      "most_common_expiration_date": "2027-08-31",
+      "years_since_original_licensure": {
+        "n": 27,
+        "median": 18.9,
+        "p25": 5.4,
+        "p75": 26.4
+      }
+    },
+    {
+      "dbpr_occupation_code": "RS",
+      "label": null,
+      "label_source": "unmapped: see the DBPR occupation code table",
+      "record_kind": "license",
+      "license_tier": null,
+      "records": 10,
+      "effective_status_counts": {
+        "ACTIVE": 10,
+        "INACTIVE": 0,
+        "EXPIRED": 0,
+        "PROBATION": 0,
+        "SUSPENDED": 0
+      },
+      "source_status_counts": {
+        "ACTIVE": 10,
+        "INACTIVE": 0,
+        "EXPIRED": 0,
+        "PROBATION": 0,
+        "SUSPENDED": 0
+      },
+      "active_ratio": 1.0,
+      "suspended_or_probation_ratio": 0.0,
+      "suspended_or_probation_per_1000": 0.0,
+      "inactive_or_expired_ratio": 0.0,
+      "active_expiring_within_90_days": 0,
+      "expiration_date_published_ratio": 1.0,
+      "most_common_expiration_date": "2027-08-31",
+      "years_since_original_licensure": {
+        "n": 10,
+        "median": 29.8,
+        "p25": 4.2,
+        "p75": 38.6
+      }
+    }
+  ],
+  "top_cities_by_active_contractor_licenses": [
+    {
+      "city": "MIAMI",
+      "active_records": 14562
+    },
+    {
+      "city": "TAMPA",
+      "active_records": 7171
+    },
+    {
+      "city": "JACKSONVILLE",
+      "active_records": 6914
+    },
+    {
+      "city": "NAPLES",
+      "active_records": 6149
+    },
+    {
+      "city": "ORLANDO",
+      "active_records": 5980
+    },
+    {
+      "city": "CAPE CORAL",
+      "active_records": 4317
+    },
+    {
+      "city": "FORT MYERS",
+      "active_records": 4272
+    },
+    {
+      "city": "SARASOTA",
+      "active_records": 4081
+    },
+    {
+      "city": "WEST PALM BEACH",
+      "active_records": 2826
+    },
+    {
+      "city": "FORT LAUDERDALE",
+      "active_records": 2818
+    },
+    {
+      "city": "BOCA RATON",
+      "active_records": 2779
+    },
+    {
+      "city": "ST. PETERSBURG",
+      "active_records": 2455
+    },
+    {
+      "city": "BRADENTON",
+      "active_records": 2246
+    },
+    {
+      "city": "TALLAHASSEE",
+      "active_records": 2020
+    },
+    {
+      "city": "PENSACOLA",
+      "active_records": 1953
+    },
+    {
+      "city": "HIALEAH",
+      "active_records": 1948
+    },
+    {
+      "city": "OCALA",
+      "active_records": 1926
+    },
+    {
+      "city": "CLEARWATER",
+      "active_records": 1920
+    },
+    {
+      "city": "PORT ST LUCIE",
+      "active_records": 1868
+    },
+    {
+      "city": "POMPANO BEACH",
+      "active_records": 1834
+    },
+    {
+      "city": "LAKELAND",
+      "active_records": 1763
+    },
+    {
+      "city": "HOLLYWOOD",
+      "active_records": 1524
+    },
+    {
+      "city": "LAKE WORTH",
+      "active_records": 1517
+    },
+    {
+      "city": "JUPITER",
+      "active_records": 1500
+    },
+    {
+      "city": "VERO BEACH",
+      "active_records": 1458
+    }
+  ],
+  "county_permit_join_schema": {
+    "tool_url": "https://entitywitness.com/permits",
+    "api_endpoint": "POST https://entitywitness.com/v1/permits/preflight",
+    "accepted_input": {
+      "content_types": [
+        "text/csv or text/plain (raw CSV body)",
+        "application/json {\"csv\": \"...\"}",
+        "application/json {\"rows\": [{\"license_number\": \"...\", \"name\": \"...\"}] or [\"CGC1234567\", ...]}"
+      ],
+      "rate_limit": "20 requests per minute per client",
+      "max_rows_evaluated": 100,
+      "max_lines_read": 5000,
+      "max_body_bytes": 262144,
+      "csv_delimiters_sniffed": [
+        ",",
+        ";",
+        "\\t",
+        "|"
+      ],
+      "storage": "evaluated in memory, not stored"
+    },
+    "column_detection": {
+      "header_normalization": "lowercase, runs of non [a-z0-9] -> '_', trimmed",
+      "license_column": "first header containing 'lic', 'cert' or 'registration' and none of 'type', 'date', 'exp', 'status', 'class', 'issued', 'board'",
+      "name_column_tiers": [
+        "header contains 'contractor' and 'name'",
+        "header contains any of 'company', 'business', 'vendor', 'firm', 'subcontractor', 'bidder'",
+        "header contains 'contractor' and none of 'lic', 'cert', 'type', 'phone', 'addr'",
+        "header equals 'name', 'dba' or 'qualifier_business'"
+      ],
+      "headerless_fallback": "each row is scanned for the first FL license token; the first business-entity-looking cell is the name",
+      "fl_license_token_regex": "(?<![A-Z0-9])([A-Z]{2,3}[0-9][0-9]{2,9})(?![A-Z0-9])"
+    },
+    "join": {
+      "left": "county permit / bid-tab row {license, name}",
+      "right": "FL DBPR licensee extract (contractor_licenses, jurisdiction='FL')",
+      "key_normalization": "upper-case ASCII-folded alphanumerics only ('cgc-1234567' == 'CGC1234567')",
+      "match_order": [
+        "exact normalized license number",
+        "single strong business-name match when no license is given"
+      ],
+      "effective_status_rule": "DBPR primary status S -> SUSPENDED and P -> PROBATION override everything; otherwise ACTIVE past its expiration date -> EXPIRED",
+      "sanctions_screen": "matched business name (or input name) screened against OFAC SDN + aliases"
+    },
+    "output_buckets": {
+      "MATCHED_CURRENT": "resolved record, effective status ACTIVE, OFAC below the possible-match band, name consistent",
+      "ADVERSE_OR_PROBATION_OR_EXPIRED": "effective status not ACTIVE (SUSPENDED / PROBATION / EXPIRED / INACTIVE) or an OFAC strong potential match",
+      "UNRESOLVED": "not found, ambiguous name, license/name mismatch, OFAC possible match, or no identifier"
+    },
+    "output_row_fields": [
+      "row",
+      "input_license",
+      "input_name",
+      "bucket",
+      "reasons",
+      "match_basis",
+      "name_consistency",
+      "record.business_name (individual names masked)",
+      "record.license_number",
+      "record.classification",
+      "record.classification_code",
+      "record.status",
+      "record.source_status",
+      "record.expiration_date",
+      "record.source_observed_at",
+      "ofac.status",
+      "ofac.top_similarity",
+      "ofac.list_observed_at"
+    ],
+    "reason_codes": [
+      "license_number_not_in_fl_dbpr_loaded_coverage",
+      "name_not_found_in_fl_dbpr_loaded_coverage",
+      "ambiguous_name_review_required",
+      "no_license_or_contractor_name_detected",
+      "license_name_mismatch_review",
+      "ofac_possible_match_review",
+      "ofac_coverage_unavailable",
+      "ofac_strong_potential_match",
+      "license_suspended",
+      "license_probation",
+      "license_expired",
+      "license_inactive"
+    ],
+    "recommended_permit_csv_columns": [
+      "permit_number",
+      "job_city",
+      "work_description",
+      "contractor_name",
+      "contractor_license"
+    ],
+    "evidence_note": "Preflight reports what the loaded official-source snapshots contained at the stated observation dates. It is an evidence count, not an approval, clearance or hiring decision. Confirm every status with FL DBPR and OFAC before relying on it."
+  },
+  "roster_tool_url": "https://entitywitness.com/permits",
+  "related": {
+    "directory": "https://entitywitness.com/directory",
+    "mcp": "https://entitywitness.com/mcp"
+  }
+}
