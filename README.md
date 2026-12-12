@@ -22,3 +22,10 @@ Three machine-readable, zero-synthetic reference datasets exported directly from
 ## License & Citation (`CC BY 4.0`)
 
 Licensed under **Creative Commons Attribution 4.0 International (CC BY 4.0)**. Attribute **Play Rockets LLC** with a link to the corresponding source platform (`https://dutyoracle.com`, `https://agentcartfix.com`, or `https://entitywitness.com`).
+
+
+## New (v1.1.0): 2026 Top-100 Shopify & DTC Public Agent-Readiness Telemetry Dataset
+- **Files:** `shopify-top100-telemetry-2026/leaderboard_top100_2026.csv` & `.json`
+- **Live Explorer:** https://agentcartfix.com/leaderboard
+- **Agency GMC Variant Diagnostic:** https://agentcartfix.com/agency
+- **Key Finding:** `31.0%` missing per-variant JSON-LD Offer parity; `8.0%` stripping Product JSON-LD on headless/regional redirect.

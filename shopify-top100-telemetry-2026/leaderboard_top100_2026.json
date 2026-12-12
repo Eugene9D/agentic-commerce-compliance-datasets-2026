@@ -1,0 +1,2947 @@
+{
+  "name": "2026 Top-100 Shopify & DTC Public Agent-Readiness Telemetry Index",
+  "url": "https://agentcartfix.com/leaderboard",
+  "scope": "Public HTTP GET Storefront Telemetry Benchmark - records non-browser HTTP GET responses on public URLs (/robots.txt, /products.json, /llms.txt, and sampled PDP application/ld+json) at the stated UTC timestamp. Does not inspect private Google Merchant Center feeds or region-personalized browser sessions.",
+  "methodology": {
+    "score_max": 100,
+    "subscores": {
+      "crawler_pts": {
+        "label": "AI crawler access",
+        "max": 20
+      },
+      "feed_pts": {
+        "label": "Catalog feed",
+        "max": 10
+      },
+      "jsonld_pts": {
+        "label": "PDP JSON-LD",
+        "max": 60
+      },
+      "discovery_pts": {
+        "label": "Agent discovery",
+        "max": 10
+      }
+    },
+    "user_agent": "AgentCartFixBot/1.0 (+https://agentcartfix.com/agent; passive read-only storefront audit)",
+    "mode": "passive GET only; robots.txt honoured; no carts, forms or logins"
+  },
+  "summary": {
+    "storefronts_indexed": 100,
+    "median_score": 81.0,
+    "pct_blocking_ai_crawlers_or_stripping_jsonld": 8.0,
+    "pct_missing_variant_offer_parity": 31.0,
+    "categories": {
+      "Activewear & Apparel": 14,
+      "Footwear": 9,
+      "Beauty & Skincare": 16,
+      "Health & Supplements": 13,
+      "Home & Living": 27,
+      "Gear & Accessories": 21
+    },
+    "latest_scan_utc": "2026-12-12T19:09:55Z"
+  },
+  "storefronts": [
+    {
+      "rank": 1,
+      "domain": "outdoorvoices.com",
+      "brand_name": "Outdoor Voices",
+      "category": "Activewear & Apparel",
+      "resolved_host": "outdoorvoices.com",
+      "score": 95,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 60,
+        "discovery_pts": 5
+      },
+      "primary_finding": "All sampled checks pass: crawlers allowed, catalog public, PDP offers match each variant, llms.txt present.",
+      "scanned_at_utc": "2026-12-12T19:09:20Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 3,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 2,
+      "domain": "vessi.com",
+      "brand_name": "Vessi",
+      "category": "Footwear",
+      "resolved_host": "vessi.com",
+      "score": 95,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 60,
+        "discovery_pts": 5
+      },
+      "primary_finding": "Variant offer parity: 6 of 7 variants on /products/womens-alta-high-top-dune-beige have no own JSON-LD Offer with matching price and stock (6 no offer).",
+      "scanned_at_utc": "2026-12-12T19:09:25Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 3,
+        "variant_parity_missing": true,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 3,
+      "domain": "ghostlifestyle.com",
+      "brand_name": "Ghost Lifestyle",
+      "category": "Health & Supplements",
+      "resolved_host": "ghostlifestyle.com",
+      "score": 92,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 57,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_description on 3 of 3 sampled PDPs: No description in structured data; agents lack text to match shopper intent.",
+      "scanned_at_utc": "2026-12-12T19:09:34Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 0,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 4,
+      "domain": "aloyoga.com",
+      "brand_name": "Alo Yoga",
+      "category": "Activewear & Apparel",
+      "resolved_host": "aloyoga.com",
+      "score": 91,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 56,
+        "discovery_pts": 5
+      },
+      "primary_finding": "Variant offer parity: 7 of 7 variants on /products/u3056r-wool-cashmere-new-class-1-4-zip-pullover-oatmeal-heather-mens have no own JSON-LD Offer with matching price and stock (7 no offer).",
+      "scanned_at_utc": "2026-12-12T19:09:20Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 3,
+        "variant_parity_missing": true,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 5,
+      "domain": "playbackbone.com",
+      "brand_name": "Backbone",
+      "category": "Gear & Accessories",
+      "resolved_host": "playbackbone.com",
+      "score": 91,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 56,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_shipping_details on 3 of 3 sampled PDPs: No OfferShippingDetails; agents cannot state delivery cost or time.",
+      "scanned_at_utc": "2026-12-12T19:09:52Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 0,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 6,
+      "domain": "nomadgoods.com",
+      "brand_name": "Nomad Goods",
+      "category": "Gear & Accessories",
+      "resolved_host": "www.nomadgoods.com",
+      "score": 91,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 56,
+        "discovery_pts": 5
+      },
+      "primary_finding": "Variant offer parity: 1 of 1 variants on /products/titanium-band46-49mm-blk-hw-v3-black have no own JSON-LD Offer with matching price and stock (1 no offer).",
+      "scanned_at_utc": "2026-12-12T19:09:49Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 0,
+        "variant_parity_missing": true,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 7,
+      "domain": "stanley1913.com",
+      "brand_name": "Stanley",
+      "category": "Home & Living",
+      "resolved_host": "stanley1913.com",
+      "score": 91,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 56,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_shipping_details on 2 of 2 sampled PDPs: No OfferShippingDetails; agents cannot state delivery cost or time.",
+      "scanned_at_utc": "2026-12-12T19:09:37Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 2,
+        "pages_with_product_jsonld": 2,
+        "jsonld_stripped": false,
+        "multi_variant_products": 1,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 8,
+      "domain": "livemomentous.com",
+      "brand_name": "Momentous",
+      "category": "Health & Supplements",
+      "resolved_host": "livemomentous.com",
+      "score": 90,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 55,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_product_identifier on 2 of 3 sampled PDPs: No GTIN and no MPN; the SKU cannot be matched to a known product and is down-ranked.",
+      "scanned_at_utc": "2026-12-12T19:09:35Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 2,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 9,
+      "domain": "beardbrand.com",
+      "brand_name": "Beardbrand",
+      "category": "Beauty & Skincare",
+      "resolved_host": "beardbrand.com",
+      "score": 88,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 53,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_product_identifier on 3 of 3 sampled PDPs: No GTIN and no MPN; the SKU cannot be matched to a known product and is down-ranked.",
+      "scanned_at_utc": "2026-12-12T19:09:29Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 0,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 10,
+      "domain": "birdies.com",
+      "brand_name": "Birdies",
+      "category": "Footwear",
+      "resolved_host": "birdies.com",
+      "score": 88,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 53,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_return_policy on 3 of 3 sampled PDPs: No MerchantReturnPolicy markup; agents cannot state return terms.",
+      "scanned_at_utc": "2026-12-12T19:09:25Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 3,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 11,
+      "domain": "brumate.com",
+      "brand_name": "Brumate",
+      "category": "Gear & Accessories",
+      "resolved_host": "brumate.com",
+      "score": 88,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 53,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_product_identifier on 3 of 3 sampled PDPs: No GTIN and no MPN; the SKU cannot be matched to a known product and is down-ranked.",
+      "scanned_at_utc": "2026-12-12T19:09:51Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 0,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 12,
+      "domain": "goodamerican.com",
+      "brand_name": "Good American",
+      "category": "Activewear & Apparel",
+      "resolved_host": "goodamerican.com",
+      "score": 88,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 53,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_return_policy on 3 of 3 sampled PDPs: No MerchantReturnPolicy markup; agents cannot state return terms.",
+      "scanned_at_utc": "2026-12-12T19:09:20Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 3,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 13,
+      "domain": "keychron.com",
+      "brand_name": "Keychron",
+      "category": "Gear & Accessories",
+      "resolved_host": "keychron.com",
+      "score": 88,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 53,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_return_policy on 3 of 3 sampled PDPs: No MerchantReturnPolicy markup; agents cannot state return terms.",
+      "scanned_at_utc": "2026-12-12T19:09:53Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 2,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 14,
+      "domain": "koio.co",
+      "brand_name": "Koio",
+      "category": "Footwear",
+      "resolved_host": "koio.co",
+      "score": 88,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 53,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_return_policy on 3 of 3 sampled PDPs: No MerchantReturnPolicy markup; agents cannot state return terms.",
+      "scanned_at_utc": "2026-12-12T19:09:25Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 3,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 15,
+      "domain": "kytebaby.com",
+      "brand_name": "Kyte Baby",
+      "category": "Home & Living",
+      "resolved_host": "kytebaby.com",
+      "score": 88,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 53,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_return_policy on 3 of 3 sampled PDPs: No MerchantReturnPolicy markup; agents cannot state return terms.",
+      "scanned_at_utc": "2026-12-12T19:09:42Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 1,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 16,
+      "domain": "materialkitchen.com",
+      "brand_name": "Material Kitchen",
+      "category": "Home & Living",
+      "resolved_host": "materialkitchen.com",
+      "score": 88,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 53,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_return_policy on 3 of 3 sampled PDPs: No MerchantReturnPolicy markup; agents cannot state return terms.",
+      "scanned_at_utc": "2026-12-12T19:09:39Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 3,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 17,
+      "domain": "mvmt.com",
+      "brand_name": "MVMT",
+      "category": "Gear & Accessories",
+      "resolved_host": "mvmt.com",
+      "score": 88,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 53,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_return_policy on 3 of 3 sampled PDPs: No MerchantReturnPolicy markup; agents cannot state return terms.",
+      "scanned_at_utc": "2026-12-12T19:09:48Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 0,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 18,
+      "domain": "nisolo.com",
+      "brand_name": "Nisolo",
+      "category": "Footwear",
+      "resolved_host": "nisolo.com",
+      "score": 88,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 53,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_return_policy on 3 of 3 sampled PDPs: No MerchantReturnPolicy markup; agents cannot state return terms.",
+      "scanned_at_utc": "2026-12-12T19:09:25Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 3,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 19,
+      "domain": "olaplex.com",
+      "brand_name": "Olaplex",
+      "category": "Beauty & Skincare",
+      "resolved_host": "olaplex.com",
+      "score": 88,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 53,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_product_identifier on 3 of 3 sampled PDPs: No GTIN and no MPN; the SKU cannot be matched to a known product and is down-ranked.",
+      "scanned_at_utc": "2026-12-12T19:09:31Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 0,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 20,
+      "domain": "fromourplace.com",
+      "brand_name": "Our Place",
+      "category": "Home & Living",
+      "resolved_host": "fromourplace.com",
+      "score": 88,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 53,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_return_policy on 3 of 3 sampled PDPs: No MerchantReturnPolicy markup; agents cannot state return terms.",
+      "scanned_at_utc": "2026-12-12T19:09:35Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 3,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 21,
+      "domain": "poshpeanut.com",
+      "brand_name": "Posh Peanut",
+      "category": "Home & Living",
+      "resolved_host": "poshpeanut.com",
+      "score": 88,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 53,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_return_policy on 3 of 3 sampled PDPs: No MerchantReturnPolicy markup; agents cannot state return terms.",
+      "scanned_at_utc": "2026-12-12T19:09:42Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 1,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 22,
+      "domain": "puravidabracelets.com",
+      "brand_name": "Pura Vida",
+      "category": "Gear & Accessories",
+      "resolved_host": "puravidabracelets.com",
+      "score": 88,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 53,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_return_policy on 3 of 3 sampled PDPs: No MerchantReturnPolicy markup; agents cannot state return terms.",
+      "scanned_at_utc": "2026-12-12T19:09:47Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 0,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 23,
+      "domain": "rarebeauty.com",
+      "brand_name": "Rare Beauty",
+      "category": "Beauty & Skincare",
+      "resolved_host": "rarebeauty.com",
+      "score": 88,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 53,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_return_policy on 3 of 3 sampled PDPs: No MerchantReturnPolicy markup; agents cannot state return terms.",
+      "scanned_at_utc": "2026-12-12T19:09:29Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 3,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 24,
+      "domain": "rayconglobal.com",
+      "brand_name": "Raycon",
+      "category": "Gear & Accessories",
+      "resolved_host": "rayconglobal.com",
+      "score": 88,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 53,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_return_policy on 3 of 3 sampled PDPs: No MerchantReturnPolicy markup; agents cannot state return terms.",
+      "scanned_at_utc": "2026-12-12T19:09:52Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 2,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 25,
+      "domain": "rothys.com",
+      "brand_name": "Rothy's",
+      "category": "Footwear",
+      "resolved_host": "rothys.com",
+      "score": 88,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 53,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_return_policy on 3 of 3 sampled PDPs: No MerchantReturnPolicy markup; agents cannot state return terms.",
+      "scanned_at_utc": "2026-12-12T19:09:24Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 2,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 26,
+      "domain": "rumpl.com",
+      "brand_name": "Rumpl",
+      "category": "Gear & Accessories",
+      "resolved_host": "rumpl.com",
+      "score": 88,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 53,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_return_policy on 3 of 3 sampled PDPs: No MerchantReturnPolicy markup; agents cannot state return terms.",
+      "scanned_at_utc": "2026-12-12T19:09:55Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 2,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 27,
+      "domain": "summerfridays.com",
+      "brand_name": "Summer Fridays",
+      "category": "Beauty & Skincare",
+      "resolved_host": "summerfridays.com",
+      "score": 88,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 53,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_return_policy on 3 of 3 sampled PDPs: No MerchantReturnPolicy markup; agents cannot state return terms.",
+      "scanned_at_utc": "2026-12-12T19:09:28Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 2,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 28,
+      "domain": "taylorstitch.com",
+      "brand_name": "Taylor Stitch",
+      "category": "Activewear & Apparel",
+      "resolved_host": "taylorstitch.com",
+      "score": 88,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 53,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_product_identifier on 3 of 3 sampled PDPs: No GTIN and no MPN; the SKU cannot be matched to a known product and is down-ranked.",
+      "scanned_at_utc": "2026-12-12T19:09:20Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 3,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 29,
+      "domain": "tentree.com",
+      "brand_name": "Tentree",
+      "category": "Activewear & Apparel",
+      "resolved_host": "tentree.com",
+      "score": 88,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 53,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_return_policy on 3 of 3 sampled PDPs: No MerchantReturnPolicy markup; agents cannot state return terms.",
+      "scanned_at_utc": "2026-12-12T19:09:23Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 3,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 30,
+      "domain": "untuckit.com",
+      "brand_name": "Untuckit",
+      "category": "Activewear & Apparel",
+      "resolved_host": "untuckit.com",
+      "score": 88,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 53,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_return_policy on 3 of 3 sampled PDPs: No MerchantReturnPolicy markup; agents cannot state return terms.",
+      "scanned_at_utc": "2026-12-12T19:09:20Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 3,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 31,
+      "domain": "shop.momofuku.com",
+      "brand_name": "Momofuku",
+      "category": "Home & Living",
+      "resolved_host": "shop.momofuku.com",
+      "score": 87,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 52,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_return_policy on 3 of 3 sampled PDPs: No MerchantReturnPolicy markup; agents cannot state return terms.",
+      "scanned_at_utc": "2026-12-12T19:09:47Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 0,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 32,
+      "domain": "drinktrade.com",
+      "brand_name": "Trade Coffee",
+      "category": "Health & Supplements",
+      "resolved_host": "drinktrade.com",
+      "score": 87,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 52,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_product_identifier on 3 of 3 sampled PDPs: No GTIN and no MPN; the SKU cannot be matched to a known product and is down-ranked.",
+      "scanned_at_utc": "2026-12-12T19:09:35Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 1,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 33,
+      "domain": "buffy.co",
+      "brand_name": "Buffy",
+      "category": "Home & Living",
+      "resolved_host": "buffy.co",
+      "score": 86,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 51,
+        "discovery_pts": 5
+      },
+      "primary_finding": "Variant offer parity: 8 of 8 variants on /products/belgian-linen-duvet-cover have no own JSON-LD Offer with matching price and stock (8 price mismatch).",
+      "scanned_at_utc": "2026-12-12T19:09:40Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 2,
+        "variant_parity_missing": true,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 34,
+      "domain": "flybyjing.com",
+      "brand_name": "Fly By Jing",
+      "category": "Home & Living",
+      "resolved_host": "flybyjing.com",
+      "score": 86,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 51,
+        "discovery_pts": 5
+      },
+      "primary_finding": "Variant offer parity: 1 of 1 variants on /products/sichuan-flavor-set have no own JSON-LD Offer with matching price and stock (1 no offer).",
+      "scanned_at_utc": "2026-12-12T19:09:47Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 0,
+        "variant_parity_missing": true,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 35,
+      "domain": "iliabeauty.com",
+      "brand_name": "Ilia Beauty",
+      "category": "Beauty & Skincare",
+      "resolved_host": "iliabeauty.com",
+      "score": 86,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 51,
+        "discovery_pts": 5
+      },
+      "primary_finding": "Variant offer parity: 1 of 1 variants on /products/the-sunscreen-color-routine have no own JSON-LD Offer with matching price and stock (1 no offer).",
+      "scanned_at_utc": "2026-12-12T19:09:29Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 0,
+        "variant_parity_missing": true,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 36,
+      "domain": "stevemadden.com",
+      "brand_name": "Steve Madden",
+      "category": "Footwear",
+      "resolved_host": "stevemadden.com",
+      "score": 86,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 51,
+        "discovery_pts": 5
+      },
+      "primary_finding": "Variant offer parity: 13 of 13 variants on /products/daley-cognac-leather have no own JSON-LD Offer with matching price and stock (13 price mismatch).",
+      "scanned_at_utc": "2026-12-12T19:09:25Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 3,
+        "variant_parity_missing": true,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 37,
+      "domain": "trueclassictees.com",
+      "brand_name": "True Classic",
+      "category": "Activewear & Apparel",
+      "resolved_host": "trueclassictees.com",
+      "score": 86,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 51,
+        "discovery_pts": 5
+      },
+      "primary_finding": "invalid_jsonld on 3 of 3 sampled PDPs: A JSON-LD block on the page is not valid JSON and is discarded by parsers.",
+      "scanned_at_utc": "2026-12-12T19:09:20Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 3,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 38,
+      "domain": "marinelayer.com",
+      "brand_name": "Marine Layer",
+      "category": "Activewear & Apparel",
+      "resolved_host": "marinelayer.com",
+      "score": 85,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 50,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_description on 3 of 3 sampled PDPs: No description in structured data; agents lack text to match shopper intent.",
+      "scanned_at_utc": "2026-12-12T19:09:20Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 3,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 39,
+      "domain": "drinkolipop.com",
+      "brand_name": "Olipop",
+      "category": "Health & Supplements",
+      "resolved_host": "drinkolipop.com",
+      "score": 85,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 50,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_return_policy on 3 of 3 sampled PDPs: No MerchantReturnPolicy markup; agents cannot state return terms.",
+      "scanned_at_utc": "2026-12-12T19:09:32Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 3,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 40,
+      "domain": "bioliteenergy.com",
+      "brand_name": "BioLite",
+      "category": "Gear & Accessories",
+      "resolved_host": "bioliteenergy.com",
+      "score": 84,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 49,
+        "discovery_pts": 5
+      },
+      "primary_finding": "Variant offer parity: 1 of 1 variants on /products/goal-zero-yeti-1500-400w-solar-generator have no own JSON-LD Offer with matching price and stock (1 no offer).",
+      "scanned_at_utc": "2026-12-12T19:09:50Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 0,
+        "variant_parity_missing": true,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 41,
+      "domain": "gorjana.com",
+      "brand_name": "Gorjana",
+      "category": "Gear & Accessories",
+      "resolved_host": "gorjana.com",
+      "score": 84,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 49,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_product_identifier on 3 of 3 sampled PDPs: No GTIN and no MPN; the SKU cannot be matched to a known product and is down-ranked.",
+      "scanned_at_utc": "2026-12-12T19:09:47Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 1,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 42,
+      "domain": "jonesroadbeauty.com",
+      "brand_name": "Jones Road",
+      "category": "Beauty & Skincare",
+      "resolved_host": "jonesroadbeauty.com",
+      "score": 84,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 49,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_product_identifier on 3 of 3 sampled PDPs: No GTIN and no MPN; the SKU cannot be matched to a known product and is down-ranked.",
+      "scanned_at_utc": "2026-12-12T19:09:29Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 1,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 43,
+      "domain": "nuggetcomfort.com",
+      "brand_name": "Nugget",
+      "category": "Home & Living",
+      "resolved_host": "nuggetcomfort.com",
+      "score": 83,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 48,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_product_identifier on 2 of 3 sampled PDPs: No GTIN and no MPN; the SKU cannot be matched to a known product and is down-ranked.",
+      "scanned_at_utc": "2026-12-12T19:09:42Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 0,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 44,
+      "domain": "skims.com",
+      "brand_name": "Skims",
+      "category": "Activewear & Apparel",
+      "resolved_host": "www.skims.com",
+      "score": 83,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 53,
+        "discovery_pts": 0
+      },
+      "primary_finding": "missing_return_policy on 3 of 3 sampled PDPs: No MerchantReturnPolicy markup; agents cannot state return terms.",
+      "scanned_at_utc": "2026-12-12T19:09:20Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 3,
+        "variant_parity_missing": false,
+        "llms_txt": false,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 45,
+      "domain": "drsquatch.com",
+      "brand_name": "Dr. Squatch",
+      "category": "Beauty & Skincare",
+      "resolved_host": "drsquatch.com",
+      "score": 82,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 52,
+        "discovery_pts": 0
+      },
+      "primary_finding": "missing_product_identifier on 3 of 3 sampled PDPs: No GTIN and no MPN; the SKU cannot be matched to a known product and is down-ranked.",
+      "scanned_at_utc": "2026-12-12T19:09:31Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 0,
+        "variant_parity_missing": false,
+        "llms_txt": false,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 46,
+      "domain": "stasherbag.com",
+      "brand_name": "Stasher",
+      "category": "Home & Living",
+      "resolved_host": "stasherbag.com",
+      "score": 82,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 47,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_return_policy on 3 of 3 sampled PDPs: No MerchantReturnPolicy markup; agents cannot state return terms.",
+      "scanned_at_utc": "2026-12-12T19:09:45Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 0,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 47,
+      "domain": "blueland.com",
+      "brand_name": "Blueland",
+      "category": "Home & Living",
+      "resolved_host": "blueland.com",
+      "score": 81,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 46,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_product_identifier on 1 of 1 sampled PDPs: No GTIN and no MPN; the SKU cannot be matched to a known product and is down-ranked.",
+      "scanned_at_utc": "2026-12-12T19:09:45Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 1,
+        "pages_with_product_jsonld": 1,
+        "jsonld_stripped": false,
+        "multi_variant_products": 1,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 48,
+      "domain": "brightland.co",
+      "brand_name": "Brightland",
+      "category": "Home & Living",
+      "resolved_host": "brightland.co",
+      "score": 81,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 46,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_product_identifier on 3 of 3 sampled PDPs: No GTIN and no MPN; the SKU cannot be matched to a known product and is down-ranked.",
+      "scanned_at_utc": "2026-12-12T19:09:47Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 0,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 49,
+      "domain": "cotopaxi.com",
+      "brand_name": "Cotopaxi",
+      "category": "Activewear & Apparel",
+      "resolved_host": "cotopaxi.com",
+      "score": 81,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 46,
+        "discovery_pts": 5
+      },
+      "primary_finding": "Variant offer parity: 9 of 10 variants on /products/fuego-max-fleece-down-jacket-mens have no own JSON-LD Offer with matching price and stock (9 no offer).",
+      "scanned_at_utc": "2026-12-12T19:09:20Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 2,
+        "variant_parity_missing": true,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 50,
+      "domain": "cozyearth.com",
+      "brand_name": "Cozy Earth",
+      "category": "Home & Living",
+      "resolved_host": "cozyearth.com",
+      "score": 81,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 46,
+        "discovery_pts": 5
+      },
+      "primary_finding": "Variant offer parity: 36 of 36 variants on /products/womens-cityscape-quarter-zip-sweatpant-set have no own JSON-LD Offer with matching price and stock (36 price mismatch).",
+      "scanned_at_utc": "2026-12-12T19:09:40Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 3,
+        "variant_parity_missing": true,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 51,
+      "domain": "deathwishcoffee.com",
+      "brand_name": "Death Wish Coffee",
+      "category": "Health & Supplements",
+      "resolved_host": "deathwishcoffee.com",
+      "score": 81,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 46,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_product_identifier on 3 of 3 sampled PDPs: No GTIN and no MPN; the SKU cannot be matched to a known product and is down-ranked.",
+      "scanned_at_utc": "2026-12-12T19:09:35Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 3,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 52,
+      "domain": "fellowproducts.com",
+      "brand_name": "Fellow",
+      "category": "Home & Living",
+      "resolved_host": "fellowproducts.com",
+      "score": 81,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 46,
+        "discovery_pts": 5
+      },
+      "primary_finding": "Variant offer parity: 1 of 2 variants on /products/mixology-set have no own JSON-LD Offer with matching price and stock (1 no offer).",
+      "scanned_at_utc": "2026-12-12T19:09:37Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 1,
+        "variant_parity_missing": true,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 53,
+      "domain": "foursigmatic.com",
+      "brand_name": "Four Sigmatic",
+      "category": "Health & Supplements",
+      "resolved_host": "foursigmatic.com",
+      "score": 81,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 46,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_product_identifier on 3 of 3 sampled PDPs: No GTIN and no MPN; the SKU cannot be matched to a known product and is down-ranked.",
+      "scanned_at_utc": "2026-12-12T19:09:34Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 0,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 54,
+      "domain": "graza.co",
+      "brand_name": "Graza",
+      "category": "Home & Living",
+      "resolved_host": "graza.co",
+      "score": 81,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 46,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_product_identifier on 3 of 3 sampled PDPs: No GTIN and no MPN; the SKU cannot be matched to a known product and is down-ranked.",
+      "scanned_at_utc": "2026-12-12T19:09:47Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 0,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 55,
+      "domain": "thehydrojug.com",
+      "brand_name": "HydroJug",
+      "category": "Gear & Accessories",
+      "resolved_host": "thehydrojug.com",
+      "score": 81,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 51,
+        "discovery_pts": 0
+      },
+      "primary_finding": "missing_return_policy on 3 of 3 sampled PDPs: No MerchantReturnPolicy markup; agents cannot state return terms.",
+      "scanned_at_utc": "2026-12-12T19:09:52Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 0,
+        "variant_parity_missing": false,
+        "llms_txt": false,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 56,
+      "domain": "kachava.com",
+      "brand_name": "Kachava",
+      "category": "Health & Supplements",
+      "resolved_host": "kachava.com",
+      "score": 81,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 51,
+        "discovery_pts": 0
+      },
+      "primary_finding": "Variant offer parity: 1 of 1 variants on /products/five-flavor-bundle have no own JSON-LD Offer with matching price and stock (1 no offer).",
+      "scanned_at_utc": "2026-12-12T19:09:34Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 1,
+        "pages_with_product_jsonld": 1,
+        "jsonld_stripped": false,
+        "multi_variant_products": 0,
+        "variant_parity_missing": true,
+        "llms_txt": false,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 57,
+      "domain": "kith.com",
+      "brand_name": "Kith",
+      "category": "Activewear & Apparel",
+      "resolved_host": "kith.com",
+      "score": 81,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 46,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_product_identifier on 3 of 3 sampled PDPs: No GTIN and no MPN; the SKU cannot be matched to a known product and is down-ranked.",
+      "scanned_at_utc": "2026-12-12T19:09:20Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 3,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 58,
+      "domain": "kyliecosmetics.com",
+      "brand_name": "Kylie Cosmetics",
+      "category": "Beauty & Skincare",
+      "resolved_host": "kyliecosmetics.com",
+      "score": 81,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 46,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_product_identifier on 3 of 3 sampled PDPs: No GTIN and no MPN; the SKU cannot be matched to a known product and is down-ranked.",
+      "scanned_at_utc": "2026-12-12T19:09:29Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 0,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 59,
+      "domain": "meetlalo.com",
+      "brand_name": "Lalo",
+      "category": "Home & Living",
+      "resolved_host": "meetlalo.com",
+      "score": 81,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 46,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_product_identifier on 3 of 3 sampled PDPs: No GTIN and no MPN; the SKU cannot be matched to a known product and is down-ranked.",
+      "scanned_at_utc": "2026-12-12T19:09:41Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 2,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 60,
+      "domain": "nguyencoffeesupply.com",
+      "brand_name": "Nguyen Coffee Supply",
+      "category": "Health & Supplements",
+      "resolved_host": "nguyencoffeesupply.com",
+      "score": 81,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 46,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_product_identifier on 3 of 3 sampled PDPs: No GTIN and no MPN; the SKU cannot be matched to a known product and is down-ranked.",
+      "scanned_at_utc": "2026-12-12T19:09:35Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 3,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 61,
+      "domain": "olivercabell.com",
+      "brand_name": "Oliver Cabell",
+      "category": "Footwear",
+      "resolved_host": "olivercabell.com",
+      "score": 81,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 46,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_product_identifier on 3 of 3 sampled PDPs: No GTIN and no MPN; the SKU cannot be matched to a known product and is down-ranked.",
+      "scanned_at_utc": "2026-12-12T19:09:26Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 3,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 62,
+      "domain": "rhodeskin.com",
+      "brand_name": "Rhode",
+      "category": "Beauty & Skincare",
+      "resolved_host": "rhodeskin.com",
+      "score": 81,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 46,
+        "discovery_pts": 5
+      },
+      "primary_finding": "Variant offer parity: 3 of 4 variants on /products/hb-windbreaker have no own JSON-LD Offer with matching price and stock (3 no offer).",
+      "scanned_at_utc": "2026-12-12T19:09:28Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 1,
+        "variant_parity_missing": true,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 63,
+      "domain": "ridge.com",
+      "brand_name": "Ridge",
+      "category": "Gear & Accessories",
+      "resolved_host": "ridge.com",
+      "score": 81,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 46,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_product_identifier on 3 of 3 sampled PDPs: No GTIN and no MPN; the SKU cannot be matched to a known product and is down-ranked.",
+      "scanned_at_utc": "2026-12-12T19:09:47Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 0,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 64,
+      "domain": "thursdayboots.com",
+      "brand_name": "Thursday Boots",
+      "category": "Footwear",
+      "resolved_host": "thursdayboots.com",
+      "score": 81,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 46,
+        "discovery_pts": 5
+      },
+      "primary_finding": "Variant offer parity: 18 of 19 variants on /products/mens-brawler-lace-up-boot-waxed-butter-suede have no own JSON-LD Offer with matching price and stock (18 no offer).",
+      "scanned_at_utc": "2026-12-12T19:09:25Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 3,
+        "variant_parity_missing": true,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 65,
+      "domain": "tuftandneedle.com",
+      "brand_name": "Tuft & Needle",
+      "category": "Home & Living",
+      "resolved_host": "tuftandneedle.com",
+      "score": 81,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 46,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_product_identifier on 3 of 3 sampled PDPs: No GTIN and no MPN; the SKU cannot be matched to a known product and is down-ranked.",
+      "scanned_at_utc": "2026-12-12T19:09:41Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 3,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 66,
+      "domain": "ugmonk.com",
+      "brand_name": "Ugmonk",
+      "category": "Gear & Accessories",
+      "resolved_host": "ugmonk.com",
+      "score": 81,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 46,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_product_identifier on 2 of 3 sampled PDPs: No GTIN and no MPN; the SKU cannot be matched to a known product and is down-ranked.",
+      "scanned_at_utc": "2026-12-12T19:09:54Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 0,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 67,
+      "domain": "whogivesacrap.org",
+      "brand_name": "Who Gives A Crap",
+      "category": "Home & Living",
+      "resolved_host": "whogivesacrap.org",
+      "score": 81,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 46,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_product_identifier on 3 of 3 sampled PDPs: No GTIN and no MPN; the SKU cannot be matched to a known product and is down-ranked.",
+      "scanned_at_utc": "2026-12-12T19:09:46Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 3,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 68,
+      "domain": "wildone.com",
+      "brand_name": "Wild One",
+      "category": "Home & Living",
+      "resolved_host": "wildone.com",
+      "score": 81,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 46,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_product_identifier on 3 of 3 sampled PDPs: No GTIN and no MPN; the SKU cannot be matched to a known product and is down-ranked.",
+      "scanned_at_utc": "2026-12-12T19:09:44Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 0,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 69,
+      "domain": "liquiddeath.com",
+      "brand_name": "Liquid Death",
+      "category": "Health & Supplements",
+      "resolved_host": "liquiddeath.com",
+      "score": 80,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 45,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_product_identifier on 3 of 3 sampled PDPs: No GTIN and no MPN; the SKU cannot be matched to a known product and is down-ranked.",
+      "scanned_at_utc": "2026-12-12T19:09:33Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 0,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 70,
+      "domain": "tower28beauty.com",
+      "brand_name": "Tower 28",
+      "category": "Beauty & Skincare",
+      "resolved_host": "tower28beauty.com",
+      "score": 80,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 45,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_product_identifier on 3 of 3 sampled PDPs: No GTIN and no MPN; the SKU cannot be matched to a known product and is down-ranked.",
+      "scanned_at_utc": "2026-12-12T19:09:28Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 0,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 71,
+      "domain": "allbirds.com",
+      "brand_name": "Allbirds",
+      "category": "Footwear",
+      "resolved_host": "allbirds.com",
+      "score": 79,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 44,
+        "discovery_pts": 5
+      },
+      "primary_finding": "Variant offer parity: 7 of 7 variants on /products/womens-wool-runner-mizzles-natural-black-1 have no own JSON-LD Offer with matching price and stock (7 no offer).",
+      "scanned_at_utc": "2026-12-12T19:09:23Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 3,
+        "variant_parity_missing": true,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 72,
+      "domain": "glossier.com",
+      "brand_name": "Glossier",
+      "category": "Beauty & Skincare",
+      "resolved_host": "glossier.com",
+      "score": 79,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 44,
+        "discovery_pts": 5
+      },
+      "primary_finding": "Variant offer parity: 1 of 1 variants on /products/glossier-holiday-you-duo have no own JSON-LD Offer with matching price and stock (1 no offer).",
+      "scanned_at_utc": "2026-12-12T19:09:26Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 0,
+        "variant_parity_missing": true,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 73,
+      "domain": "greatjonesgoods.com",
+      "brand_name": "Great Jones",
+      "category": "Home & Living",
+      "resolved_host": "greatjonesgoods.com",
+      "score": 79,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 44,
+        "discovery_pts": 5
+      },
+      "primary_finding": "Variant offer parity: 6 of 6 variants on /products/family-style-2 have no own JSON-LD Offer with matching price and stock (6 no offer).",
+      "scanned_at_utc": "2026-12-12T19:09:38Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 1,
+        "variant_parity_missing": true,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 74,
+      "domain": "matadorup.com",
+      "brand_name": "Matador",
+      "category": "Gear & Accessories",
+      "resolved_host": "matadorup.com",
+      "score": 79,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 44,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_product_identifier on 3 of 3 sampled PDPs: No GTIN and no MPN; the SKU cannot be matched to a known product and is down-ranked.",
+      "scanned_at_utc": "2026-12-12T19:09:55Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 0,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 75,
+      "domain": "meritbeauty.com",
+      "brand_name": "Merit",
+      "category": "Beauty & Skincare",
+      "resolved_host": "meritbeauty.com",
+      "score": 79,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 44,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_product_identifier on 3 of 3 sampled PDPs: No GTIN and no MPN; the SKU cannot be matched to a known product and is down-ranked.",
+      "scanned_at_utc": "2026-12-12T19:09:29Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 0,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 76,
+      "domain": "mudwtr.com",
+      "brand_name": "Mudwtr",
+      "category": "Health & Supplements",
+      "resolved_host": "mudwtr.com",
+      "score": 79,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 44,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_product_identifier on 3 of 3 sampled PDPs: No GTIN and no MPN; the SKU cannot be matched to a known product and is down-ranked.",
+      "scanned_at_utc": "2026-12-12T19:09:33Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 0,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 77,
+      "domain": "nativecos.com",
+      "brand_name": "Native",
+      "category": "Beauty & Skincare",
+      "resolved_host": "nativecos.com",
+      "score": 79,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 44,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_product_identifier on 3 of 3 sampled PDPs: No GTIN and no MPN; the SKU cannot be matched to a known product and is down-ranked.",
+      "scanned_at_utc": "2026-12-12T19:09:26Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 2,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 78,
+      "domain": "ritual.com",
+      "brand_name": "Ritual",
+      "category": "Health & Supplements",
+      "resolved_host": "ritual.com",
+      "score": 79,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 44,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_product_identifier on 3 of 3 sampled PDPs: No GTIN and no MPN; the SKU cannot be matched to a known product and is down-ranked.",
+      "scanned_at_utc": "2026-12-12T19:09:32Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 0,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 79,
+      "domain": "mackweldon.com",
+      "brand_name": "Mack Weldon",
+      "category": "Activewear & Apparel",
+      "resolved_host": "mackweldon.com",
+      "score": 78,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 43,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_product_identifier on 2 of 2 sampled PDPs: No GTIN and no MPN; the SKU cannot be matched to a known product and is down-ranked.",
+      "scanned_at_utc": "2026-12-12T19:09:22Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 2,
+        "pages_with_product_jsonld": 2,
+        "jsonld_stripped": false,
+        "multi_variant_products": 0,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 80,
+      "domain": "casper.com",
+      "brand_name": "Casper",
+      "category": "Home & Living",
+      "resolved_host": "casper.com",
+      "score": 76,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 41,
+        "discovery_pts": 5
+      },
+      "primary_finding": "Variant offer parity: 1 of 1 variants on /products/cloud-one-adjustable-bundle-split-king have no own JSON-LD Offer with matching price and stock (1 price mismatch).",
+      "scanned_at_utc": "2026-12-12T19:09:40Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 0,
+        "variant_parity_missing": true,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 81,
+      "domain": "colourpop.com",
+      "brand_name": "ColourPop",
+      "category": "Beauty & Skincare",
+      "resolved_host": "colourpop.com",
+      "score": 76,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 41,
+        "discovery_pts": 5
+      },
+      "primary_finding": "invalid_gtin on 3 of 3 sampled PDPs: GTIN fails its check digit; product matching against shopping graphs fails.",
+      "scanned_at_utc": "2026-12-12T19:09:29Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 0,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 82,
+      "domain": "gloriousgaming.com",
+      "brand_name": "Glorious",
+      "category": "Gear & Accessories",
+      "resolved_host": "gloriousgaming.com",
+      "score": 76,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 41,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_product_identifier on 3 of 3 sampled PDPs: No GTIN and no MPN; the SKU cannot be matched to a known product and is down-ranked.",
+      "scanned_at_utc": "2026-12-12T19:09:53Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 1,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 83,
+      "domain": "hexclad.com",
+      "brand_name": "HexClad",
+      "category": "Home & Living",
+      "resolved_host": "hexclad.com",
+      "score": 76,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 46,
+        "discovery_pts": 0
+      },
+      "primary_finding": "missing_product_identifier on 3 of 3 sampled PDPs: No GTIN and no MPN; the SKU cannot be matched to a known product and is down-ranked.",
+      "scanned_at_utc": "2026-12-12T19:09:36Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 0,
+        "variant_parity_missing": false,
+        "llms_txt": false,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 84,
+      "domain": "loopearplugs.com",
+      "brand_name": "Loop Earplugs",
+      "category": "Gear & Accessories",
+      "resolved_host": "loopearplugs.com",
+      "score": 76,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 41,
+        "discovery_pts": 5
+      },
+      "primary_finding": "Variant offer parity: 1 of 1 variants on /products/travel-bundle have no own JSON-LD Offer with matching price and stock (1 price mismatch).",
+      "scanned_at_utc": "2026-12-12T19:09:52Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 0,
+        "variant_parity_missing": true,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 85,
+      "domain": "parachutehome.com",
+      "brand_name": "Parachute",
+      "category": "Home & Living",
+      "resolved_host": "parachutehome.com",
+      "score": 76,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 41,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_product_identifier on 3 of 3 sampled PDPs: No GTIN and no MPN; the SKU cannot be matched to a known product and is down-ranked.",
+      "scanned_at_utc": "2026-12-12T19:09:39Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 1,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 86,
+      "domain": "cutsclothing.com",
+      "brand_name": "Cuts Clothing",
+      "category": "Activewear & Apparel",
+      "resolved_host": "cutsclothing.com",
+      "score": 75,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 45,
+        "discovery_pts": 0
+      },
+      "primary_finding": "missing_product_identifier on 3 of 3 sampled PDPs: No GTIN and no MPN; the SKU cannot be matched to a known product and is down-ranked.",
+      "scanned_at_utc": "2026-12-12T19:09:20Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 0,
+        "variant_parity_missing": false,
+        "llms_txt": false,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 87,
+      "domain": "harrys.com",
+      "brand_name": "Harry's",
+      "category": "Beauty & Skincare",
+      "resolved_host": "harrys.com",
+      "score": 75,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 45,
+        "discovery_pts": 0
+      },
+      "primary_finding": "missing_product_identifier on 3 of 3 sampled PDPs: No GTIN and no MPN; the SKU cannot be matched to a known product and is down-ranked.",
+      "scanned_at_utc": "2026-12-12T19:09:30Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 1,
+        "variant_parity_missing": false,
+        "llms_txt": false,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 88,
+      "domain": "mous.co",
+      "brand_name": "Mous",
+      "category": "Gear & Accessories",
+      "resolved_host": "mous.co",
+      "score": 74,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 39,
+        "discovery_pts": 5
+      },
+      "primary_finding": "missing_product_identifier on 3 of 3 sampled PDPs: No GTIN and no MPN; the SKU cannot be matched to a known product and is down-ranked.",
+      "scanned_at_utc": "2026-12-12T19:09:50Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 0,
+        "variant_parity_missing": false,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 89,
+      "domain": "mejuri.com",
+      "brand_name": "Mejuri",
+      "category": "Gear & Accessories",
+      "resolved_host": "www.mejuri.com",
+      "score": 73,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 43,
+        "discovery_pts": 0
+      },
+      "primary_finding": "Variant offer parity: 2 of 2 variants on /products/linked-pave-diamond-pearl-necklace have no own JSON-LD Offer with matching price and stock (1 no offer, 1 price mismatch).",
+      "scanned_at_utc": "2026-12-12T19:09:47Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 2,
+        "pages_with_product_jsonld": 2,
+        "jsonld_stripped": false,
+        "multi_variant_products": 2,
+        "variant_parity_missing": true,
+        "llms_txt": false,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 90,
+      "domain": "peakdesign.com",
+      "brand_name": "Peak Design",
+      "category": "Gear & Accessories",
+      "resolved_host": "peakdesign.com",
+      "score": 72,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 42,
+        "discovery_pts": 0
+      },
+      "primary_finding": "Variant offer parity: 1 of 1 variants on /products/roller-lite-trunk-95l-bundle-2-black have no own JSON-LD Offer with matching price and stock (1 no offer).",
+      "scanned_at_utc": "2026-12-12T19:09:50Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 0,
+        "variant_parity_missing": true,
+        "llms_txt": false,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 91,
+      "domain": "transparentlabs.com",
+      "brand_name": "Transparent Labs",
+      "category": "Health & Supplements",
+      "resolved_host": "transparentlabs.com",
+      "score": 69,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 34,
+        "discovery_pts": 5
+      },
+      "primary_finding": "1 of 3 sampled PDPs serve no Product JSON-LD to a non-browser GET after a redirect.",
+      "scanned_at_utc": "2026-12-12T19:09:34Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 2,
+        "jsonld_stripped": true,
+        "multi_variant_products": 2,
+        "variant_parity_missing": true,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 92,
+      "domain": "bollandbranch.com",
+      "brand_name": "Boll & Branch",
+      "category": "Home & Living",
+      "resolved_host": "bollandbranch.com",
+      "score": 55,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 25,
+        "discovery_pts": 0
+      },
+      "primary_finding": "Variant offer parity: 3 of 3 variants on /products/2-free-turkish-ultra-plush-bath-towels-slippers-set-white_ have no own JSON-LD Offer with matching price and stock (3 no offer).",
+      "scanned_at_utc": "2026-12-12T19:09:40Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 2,
+        "variant_parity_missing": true,
+        "llms_txt": false,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 93,
+      "domain": "branchbasics.com",
+      "brand_name": "Branch Basics",
+      "category": "Home & Living",
+      "resolved_host": "branchbasics.com",
+      "score": 52,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 17,
+        "discovery_pts": 5
+      },
+      "primary_finding": "2 of 3 sampled PDPs serve no Product JSON-LD to a non-browser GET.",
+      "scanned_at_utc": "2026-12-12T19:09:45Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 1,
+        "jsonld_stripped": true,
+        "multi_variant_products": 1,
+        "variant_parity_missing": true,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 94,
+      "domain": "kosas.com",
+      "brand_name": "Kosas",
+      "category": "Beauty & Skincare",
+      "resolved_host": "kosas.com",
+      "score": 45,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 10,
+        "discovery_pts": 5
+      },
+      "primary_finding": "Variant offer parity: 1 of 1 variants on /products/lit-from-within-set have no own JSON-LD Offer with matching price and stock (1 no offer).",
+      "scanned_at_utc": "2026-12-12T19:09:29Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 3,
+        "jsonld_stripped": false,
+        "multi_variant_products": 0,
+        "variant_parity_missing": true,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 95,
+      "domain": "brooklinen.com",
+      "brand_name": "Brooklinen",
+      "category": "Home & Living",
+      "resolved_host": "brooklinen.com",
+      "score": 35,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 0,
+        "discovery_pts": 5
+      },
+      "primary_finding": "3 of 3 sampled PDPs serve no Product JSON-LD to a non-browser GET after a redirect.",
+      "scanned_at_utc": "2026-12-12T19:09:39Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 0,
+        "jsonld_stripped": true,
+        "multi_variant_products": 3,
+        "variant_parity_missing": true,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 96,
+      "domain": "drop.com",
+      "brand_name": "Drop",
+      "category": "Gear & Accessories",
+      "resolved_host": "drop.com",
+      "score": 35,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 0,
+        "discovery_pts": 5
+      },
+      "primary_finding": "1 of 1 sampled PDPs serve no Product JSON-LD to a non-browser GET.",
+      "scanned_at_utc": "2026-12-12T19:09:53Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 1,
+        "pages_with_product_jsonld": 0,
+        "jsonld_stripped": true,
+        "multi_variant_products": 0,
+        "variant_parity_missing": true,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 97,
+      "domain": "frida.com",
+      "brand_name": "Frida",
+      "category": "Home & Living",
+      "resolved_host": "frida.com",
+      "score": 35,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 0,
+        "discovery_pts": 5
+      },
+      "primary_finding": "3 of 3 sampled PDPs serve no Product JSON-LD to a non-browser GET.",
+      "scanned_at_utc": "2026-12-12T19:09:43Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 0,
+        "jsonld_stripped": true,
+        "multi_variant_products": 0,
+        "variant_parity_missing": true,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 98,
+      "domain": "gymshark.com",
+      "brand_name": "Gymshark",
+      "category": "Activewear & Apparel",
+      "resolved_host": "gymshark.com",
+      "score": 35,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 0,
+        "discovery_pts": 5
+      },
+      "primary_finding": "3 of 3 sampled PDPs serve no Product JSON-LD to a non-browser GET after a redirect.",
+      "scanned_at_utc": "2026-12-12T19:09:20Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 0,
+        "jsonld_stripped": true,
+        "multi_variant_products": 3,
+        "variant_parity_missing": true,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 99,
+      "domain": "huel.com",
+      "brand_name": "Huel",
+      "category": "Health & Supplements",
+      "resolved_host": "www.huel.com",
+      "score": 35,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 0,
+        "discovery_pts": 5
+      },
+      "primary_finding": "3 of 3 sampled PDPs serve no Product JSON-LD to a non-browser GET after a redirect.",
+      "scanned_at_utc": "2026-12-12T19:09:34Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 0,
+        "jsonld_stripped": true,
+        "multi_variant_products": 3,
+        "variant_parity_missing": true,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    },
+    {
+      "rank": 100,
+      "domain": "vincerowatches.com",
+      "brand_name": "Vincero",
+      "category": "Gear & Accessories",
+      "resolved_host": "vincerowatches.com",
+      "score": 35,
+      "subscores": {
+        "crawler_pts": 20,
+        "feed_pts": 10,
+        "jsonld_pts": 0,
+        "discovery_pts": 5
+      },
+      "primary_finding": "3 of 3 sampled PDPs serve no Product JSON-LD to a non-browser GET after a redirect.",
+      "scanned_at_utc": "2026-12-12T19:09:49Z",
+      "telemetry": {
+        "robots_status": 200,
+        "catalog_status": 200,
+        "ai_crawlers_blocked": [],
+        "pages_sampled": 3,
+        "pages_with_product_jsonld": 0,
+        "jsonld_stripped": true,
+        "multi_variant_products": 0,
+        "variant_parity_missing": true,
+        "llms_txt": true,
+        "agent_commerce_manifest": false,
+        "http_200": true
+      }
+    }
+  ],
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "publisher": "Play Rockets LLC"
+}
